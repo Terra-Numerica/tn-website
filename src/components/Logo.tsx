@@ -1,0 +1,25 @@
+import Image from "next/image";
+import Link from "next/link";
+
+type Props = { variant?: "light" | "dark"; className?: string; href?: string | null };
+
+/** Logo officiel (vectorisé depuis la charte). `dark` = pour fond bleu marine. */
+export function Logo({ variant = "dark", className = "h-10 w-auto", href = "/" }: Props) {
+  const img = (
+    <Image
+      src={variant === "dark" ? "/brand/logo-dark.svg" : "/brand/logo.svg"}
+      alt="Terra Numerica"
+      width={512}
+      height={138}
+      priority
+      unoptimized
+      className={className}
+    />
+  );
+  if (!href) return img;
+  return (
+    <Link href={href} aria-label="Terra Numerica — accueil" className="inline-flex shrink-0">
+      {img}
+    </Link>
+  );
+}
