@@ -10,13 +10,14 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { objectives, pageVideos, values } from "@/content/site";
 import effects from "@/styles/effects.module.css";
+import { cx } from "@/lib/cx";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Bienvenue à Terra Numerica",
   description: "Terra Numerica innove et agit pour la culture scientifique et l’éducation au numérique, de manière ludique et participative.",
 };
 
-const link = "font-semibold text-tn-navy underline decoration-tn-yellow decoration-2 underline-offset-4";
 
 export default function Project() {
   return (
@@ -31,24 +32,24 @@ export default function Project() {
       </PageHero>
 
       <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className={styles.split}>
           <div>
             <SectionHeading eyebrow="Le consortium" title="Un consortium fédérateur" />
-            <Reveal delay={0.1} className="mt-6 space-y-5 text-lg leading-relaxed text-tn-muted">
+            <Reveal delay={0.1} className={styles.story}>
               <p>
-                Terra Numerica émane du <strong className="text-tn-navy">CNRS</strong>, d’<strong className="text-tn-navy">Inria</strong> et d’
-                <strong className="text-tn-navy">Université Côte d’Azur</strong>. Il regroupe une cinquantaine de{" "}
-                <Link className={link} href="/partners">partenaires et financeurs</Link> comme l’Éducation nationale, et une{" "}
-                <Link className={link} href="/members">centaine de membres</Link>.
+                Terra Numerica émane du <strong className={styles.strong}>CNRS</strong>, d’<strong className={styles.strong}>Inria</strong> et d’
+                <strong className={styles.strong}>Université Côte d’Azur</strong>. Il regroupe une cinquantaine de{" "}
+                <Link className={effects.accentLink} href="/partners">partenaires et financeurs</Link> comme l’Éducation nationale, et une{" "}
+                <Link className={effects.accentLink} href="/members">centaine de membres</Link>.
               </p>
               <p>
-                Nous développons des <Link className={link} href="/resources">ressources ludiques</Link> qui favorisent la manipulation et
-                l’interactivité, et une <Link className={link} href="/offers">offre pédagogique</Link> pour tous les publics et
+                Nous développons des <Link className={effects.accentLink} href="/resources">ressources ludiques</Link> qui favorisent la manipulation et
+                l’interactivité, et une <Link className={effects.accentLink} href="/offers">offre pédagogique</Link> pour tous les publics et
                 tous les niveaux : fondements, applications, enjeux, patrimoine informatique et métiers du numérique.
               </p>
               <p>
                 Des centaines d’événements chaque année, et plus de{" "}
-                <Link className={link} href="/key-figures">172 000 personnes</Link> sensibilisées ou formées.
+                <Link className={effects.accentLink} href="/key-figures">172 000 personnes</Link> sensibilisées ou formées.
               </p>
             </Reveal>
           </div>
@@ -60,11 +61,11 @@ export default function Project() {
 
       <Section tone="navy">
         <SectionHeading dark eyebrow="Nos valeurs" title="Ce qui nous anime" />
-        <div className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={styles.values}>
           {values.map((v, i) => (
-            <Reveal key={v.title} delay={i * 0.08} className="bg-tn-navy p-8">
-              <p className="text-3xl font-bold text-gradient">{v.title}</p>
-              <p className="mt-3 text-white/70">{v.text}</p>
+            <Reveal key={v.title} delay={i * 0.08} className={styles.value}>
+              <p className={cx(styles.valueTitle, effects.textGradient)}>{v.title}</p>
+              <p className={styles.valueText}>{v.text}</p>
             </Reveal>
           ))}
         </div>
@@ -72,14 +73,14 @@ export default function Project() {
 
       <Section>
         <SectionHeading eyebrow="Nos objectifs" title="Quatre engagements" />
-        <ol className="mt-14 grid gap-5 md:grid-cols-2">
+        <ol className={styles.objectives}>
           {objectives.map((o, i) => (
             <Reveal as="li" key={o.title} delay={(i % 2) * 0.08}>
-              <div className="flex h-full gap-6 rounded-[1.75rem] bg-white p-8 ring-1 ring-tn-navy/10">
-                <span className="text-5xl font-bold text-gradient">{String(i + 1).padStart(2, "0")}</span>
+              <div className={styles.objective}>
+                <span className={cx(styles.objectiveNumber, effects.textGradient)}>{String(i + 1).padStart(2, "0")}</span>
                 <div>
-                  <h3 className="text-xl font-semibold text-tn-navy">{o.title}</h3>
-                  <p className="mt-2 leading-relaxed text-tn-muted">{o.text}</p>
+                  <h3 className={styles.objectiveTitle}>{o.title}</h3>
+                  <p className={styles.objectiveText}>{o.text}</p>
                 </div>
               </div>
             </Reveal>
@@ -89,13 +90,13 @@ export default function Project() {
 
       <Section id="awards" flush="top">
         <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] bg-tn-gradient p-px">
-            <div className="flex flex-col gap-8 rounded-[calc(2rem-1px)] bg-tn-navy p-8 text-white sm:flex-row sm:items-center sm:p-12">
-              <span className="grid size-20 shrink-0 place-items-center rounded-3xl bg-tn-yellow text-tn-navy"><Award className="size-10" aria-hidden /></span>
+          <div className={styles.awardFrame}>
+            <div className={styles.award}>
+              <span className={styles.awardIcon}><Award className={styles.awardIconSvg} aria-hidden /></span>
               <div>
-                <p className="text-sm font-semibold uppercase tracking-wider text-tn-yellow">Distinction 2026</p>
-                <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Prix Gilles Dowek de médiation en informatique</h2>
-                <p className="mt-3 text-white/70">Décerné par la Société informatique de France, en partenariat avec Inria et le CNRS.</p>
+                <p className={styles.awardLabel}>Distinction 2026</p>
+                <h2 className={styles.awardTitle}>Prix Gilles Dowek de médiation en informatique</h2>
+                <p className={styles.valueText}>Décerné par la Société informatique de France, en partenariat avec Inria et le CNRS.</p>
               </div>
             </div>
           </div>

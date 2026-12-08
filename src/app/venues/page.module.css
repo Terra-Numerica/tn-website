@@ -1,0 +1,241 @@
+.split {
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+}
+
+.video {
+  margin-top: 2rem;
+}
+
+.sophia {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  background-color: var(--tn-navy);
+  padding: 2.5rem;
+  color: #fff;
+}
+
+.sophiaGlow {
+  position: absolute;
+  top: -5rem;
+  right: -5rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 9999px;
+  background-image: var(--tn-gradient);
+  opacity: 0.3;
+  filter: blur(64px);
+}
+
+.sophiaIcon {
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--tn-yellow);
+}
+
+.sophiaArea {
+  margin-top: 2rem;
+  font-size: 4.5rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.sophiaAreaText {
+  margin-top: 0.5rem;
+  color: rgb(255 255 255 / 70%);
+}
+
+.sophiaLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 2rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 600;
+  color: var(--tn-yellow);
+}
+
+.smallIcon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.media {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+
+.stats {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.stat {
+  border-radius: 1.5rem;
+  background-color: var(--tn-paper);
+  padding: 1.5rem;
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 5%);
+}
+
+.statValue {
+  font-size: 2.25rem;
+  line-height: calc(2.5 / 2.25);
+  font-weight: 700;
+  color: var(--tn-navy);
+}
+
+.statLabel {
+  margin-top: 0.25rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--tn-muted);
+}
+
+.spaces {
+  margin-top: 2.5rem;
+}
+
+.spaceGrid {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: rgb(26 24 45 / 10%);
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
+}
+
+.space {
+  background-color: #fff;
+  padding: 1.5rem;
+}
+
+.spaceName {
+  font-weight: 600;
+  line-height: 1.375;
+  color: var(--tn-navy);
+}
+
+.spaceAddress {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--tn-muted);
+}
+
+.pinIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+}
+
+.spaceActivities {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--tn-muted);
+}
+
+.note {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--tn-muted);
+}
+
+.tourSplit {
+  display: grid;
+  gap: 3rem;
+}
+
+.tourCard {
+  height: 100%;
+  border-radius: 2rem;
+  background-color: var(--tn-navy);
+  padding: 2rem;
+  color: #fff;
+}
+
+.tourIcon {
+  width: 2rem;
+  height: 2rem;
+  color: var(--tn-yellow);
+}
+
+.tourLabel {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgb(255 255 255 / 55%);
+}
+
+.tourStops {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.tourStop {
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 8%);
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
+}
+
+.tourNote {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: rgb(255 255 255 / 60%);
+}
+
+@media (hover: hover) {
+  .sophiaLink:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (min-width: 40rem) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tourCard {
+    padding: 2.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .spaceGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .split,
+  .media {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .tourSplit {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}

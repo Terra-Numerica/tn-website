@@ -1,0 +1,164 @@
+.split {
+  display: grid;
+  align-items: center;
+  gap: 3rem;
+}
+
+.story {
+  margin-top: 1.5rem;
+  font-size: 1.125rem;
+  line-height: 1.625;
+  color: var(--tn-muted);
+}
+
+.story > :not(:last-child) {
+  margin-bottom: 1.25rem;
+}
+
+.strong {
+  color: var(--tn-navy);
+}
+
+.values {
+  display: grid;
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background-color: rgb(255 255 255 / 10%);
+  margin-top: 3.5rem;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
+}
+
+.value {
+  background-color: var(--tn-navy);
+  padding: 2rem;
+}
+
+.valueTitle {
+  font-size: 1.875rem;
+  line-height: calc(2.25 / 1.875);
+  font-weight: 700;
+}
+
+.valueText {
+  margin-top: 0.75rem;
+  color: rgb(255 255 255 / 70%);
+}
+
+.objectives {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.objective {
+  display: flex;
+  height: 100%;
+  gap: 1.5rem;
+  border-radius: 1.75rem;
+  background-color: #fff;
+  padding: 2rem;
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
+}
+
+.objectiveNumber {
+  font-size: 3rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.objectiveTitle {
+  font-size: 1.25rem;
+  line-height: calc(1.75 / 1.25);
+  font-weight: 600;
+  color: var(--tn-navy);
+}
+
+.objectiveText {
+  margin-top: 0.5rem;
+  line-height: 1.625;
+  color: var(--tn-muted);
+}
+
+.awardFrame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2rem;
+  background-image: var(--tn-gradient);
+  padding: 1px;
+}
+
+.award {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  border-radius: calc(2rem - 1px);
+  background-color: var(--tn-navy);
+  padding: 2rem;
+  color: #fff;
+}
+
+.awardIcon {
+  display: grid;
+  width: 5rem;
+  height: 5rem;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 1.5rem;
+  background-color: var(--tn-yellow);
+  color: var(--tn-navy);
+}
+
+.awardIconSvg {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.awardLabel {
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--tn-yellow);
+}
+
+.awardTitle {
+  margin-top: 0.5rem;
+  font-size: 1.5rem;
+  line-height: calc(2 / 1.5);
+  font-weight: 700;
+}
+
+@media (min-width: 40rem) {
+  .values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .award {
+    flex-direction: row;
+    align-items: center;
+    padding: 3rem;
+  }
+
+  .awardTitle {
+    font-size: 1.875rem;
+    line-height: calc(2.25 / 1.875);
+  }
+}
+
+@media (min-width: 48rem) {
+  .objectives {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .values {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

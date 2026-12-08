@@ -1,6 +1,6 @@
 # Terra Numerica — site web
 
-Refonte du site [terra-numerica.org](https://terra-numerica.org) : Next.js 16 (App Router, export statique), React, Tailwind CSS 4, Motion.
+Refonte du site [terra-numerica.org](https://terra-numerica.org) : Next.js 16 (App Router, export statique), React, Motion. Styles en CSS Modules (aucune bibliothèque CSS).
 Respecte la charte graphique Terra Numerica (sept. 2020) : Poppins, jaune `#F9BB12`, vert `#00A19A`, bleu `#24A1EB`, bleu marine `#1A182D` et le dégradé linéaire.
 
 ## Lancer en local
@@ -18,11 +18,21 @@ Puis ouvrir http://localhost:3000.
 | --- | --- |
 | Textes, agenda, partenaires, presse, FAQ… | `src/content/site.ts` |
 | Rosette thématique (domaines, thématiques, ODD) | `src/content/rosette.ts` |
-| Couleurs, typo, animations globales | `src/app/globals.css` |
+| Couleurs de la charte (variables `--tn-*`), reset CSS, typographie de base | `src/app/globals.css` |
+| Style d'un composant ou d'une page | le fichier `*.module.css` placé à côté (ex. `Header.module.css`, `page.module.css`) |
+| Effets partagés (dégradé de texte, grille…), conteneur centré | `src/styles/effects.module.css`, `src/styles/layout.module.css` |
 | Page d'accueil | `src/app/page.tsx` |
 | Autres pages | `src/app/<page>/page.tsx` |
 | Composants (en-tête, rosace, animations…) | `src/components/` (icônes SVG : `icons.tsx`) |
 | Logos (extraits de la charte, vectoriels) | `public/brand/` |
+
+## Conventions de style
+
+- Un fichier `X.module.css` par composant, et un `page.module.css` par page, à côté du fichier TSX.
+- Noms de classes en camelCase, qui décrivent le rôle (`.card`, `.cardTitle`), pas l'apparence ; importés avec `import styles from "./X.module.css"`.
+- Plusieurs classes conditionnelles : `cx(styles.card, actif && styles.cardActive)` (`src/lib/cx.ts`).
+- Approche mobile d'abord : les règles de base valent pour les petits écrans, puis `@media (min-width: 40rem | 48rem | 64rem | 80rem)`.
+- Les couleurs viennent des variables CSS `--tn-*` de `globals.css`, jamais en dur.
 
 ## Pages
 

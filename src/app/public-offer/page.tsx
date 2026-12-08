@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { calendar, pageVideos, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Offre pour le grand public",
@@ -29,7 +30,7 @@ export default function PublicOffer() {
       </PageHero>
 
       <Section>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={styles.tiers}>
           {[
             { Icon: CalendarDays, t: "1er samedi du mois", d: "Toute l’année, y compris l’été" },
             { Icon: Clock, t: "14h–18h", d: "Créneaux 14h–16h ou 16h–18h, sur inscription" },
@@ -37,37 +38,37 @@ export default function PublicOffer() {
             { Icon: House, t: "Valbonne", d: "18 rue Frédéric Mistral" },
           ].map(({ Icon, t, d }, i) => (
             <Reveal key={t} delay={i * 0.06}>
-              <div className="h-full rounded-3xl bg-white p-6 ring-1 ring-tn-navy/10">
-                <Icon className="size-6 text-tn-green" aria-hidden />
-                <p className="mt-4 font-semibold text-tn-navy">{t}</p>
-                <p className="text-sm text-tn-muted">{d}</p>
+              <div className={styles.tier}>
+                <Icon className={styles.tierIcon} aria-hidden />
+                <p className={styles.tierTitle}>{t}</p>
+                <p className={styles.tierText}>{d}</p>
               </div>
             </Reveal>
           ))}
         </div>
-        <p className="mt-6 text-sm text-tn-muted">Les inscriptions ouvrent environ un mois avant chaque date.</p>
+        <p className={styles.note}>Les inscriptions ouvrent environ un mois avant chaque date.</p>
       </Section>
 
       <Section tone="white">
         <SectionHeading eyebrow="Au programme cette saison" title="Un thème, une aventure" />
-        <ul className="mt-12 flex flex-wrap gap-3">
+        <ul className={styles.months}>
           {calendar.map((m, i) => (
             <Reveal as="li" key={m.month} delay={i * 0.03}>
-              <span className="inline-flex items-center gap-2 rounded-full bg-tn-paper px-4 py-2.5 text-sm ring-1 ring-tn-navy/10">
-                <span className="font-semibold text-tn-navy">{m.month.split(" ")[0]}</span>
-                <span className="text-tn-muted">{m.theme}</span>
+              <span className={styles.month}>
+                <span className={styles.monthName}>{m.month.split(" ")[0]}</span>
+                <span className={styles.monthTheme}>{m.theme}</span>
               </span>
             </Reveal>
           ))}
         </ul>
-        <div className="mt-14">
+        <div className={styles.upcoming}>
           <UpcomingEvents />
         </div>
       </Section>
 
       <Section>
         <SectionHeading eyebrow="Et aussi" title="D’autres façons de nous retrouver" />
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        <div className={styles.extras}>
           <FeatureCard Icon={MessagesSquare} title="Terra Numerica Connect" kicker="S’informer, partager et penser ensemble le numérique de demain">
             Venez à la rencontre de professionnels, chercheurs et citoyens. Des sujets multiples, abordés à travers des formats interactifs et ludiques tout au long de l’année, à Terra Numerica Sophia et dans les territoires de la région.
           </FeatureCard>
@@ -75,16 +76,16 @@ export default function PublicOffer() {
             Un parcours d’ateliers et/ou de conférences interactives personnalisé pour explorer le numérique, dont l’intelligence artificielle, en groupe, le temps d’une demi-journée ou d’une journée.
           </FeatureCard>
         </div>
-        <Reveal className="mt-6">
-          <div className="flex flex-col gap-4 rounded-[1.75rem] bg-tn-navy p-7 text-white sm:flex-row sm:items-center sm:p-9">
-            <TrainFront className="size-8 shrink-0 text-tn-yellow" aria-hidden />
-            <p className="text-white/80">
-              Vous croiserez aussi Terra Numerica à la <strong className="text-white">Fête de la science</strong>, aux{" "}
-              <strong className="text-white">Journées européennes du patrimoine</strong> et dans de nombreux villages des sciences de la région.
+        <Reveal className={styles.outro}>
+          <div className={styles.outroPanel}>
+            <TrainFront className={styles.outroIcon} aria-hidden />
+            <p className={styles.outroText}>
+              Vous croiserez aussi Terra Numerica à la <strong className={styles.outroStrong}>Fête de la science</strong>, aux{" "}
+              <strong className={styles.outroStrong}>Journées européennes du patrimoine</strong> et dans de nombreux villages des sciences de la région.
             </p>
           </div>
         </Reveal>
-        <Reveal className="mt-14 mx-auto max-w-4xl">
+        <Reveal className={styles.video}>
           <YouTubeLite id={pageVideos.publicOffer} title="Terra Numerica Connect" />
         </Reveal>
       </Section>

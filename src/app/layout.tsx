@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={`${poppins.variable} antialiased`}>
+    <html lang="fr" className={poppins.variable}>
       <body className={styles.body}>
         <a href="#content" className={styles.skipLink}>
           Aller au contenu
