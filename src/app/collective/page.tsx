@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Le collectif",
@@ -37,7 +38,7 @@ export default function Collective() {
       </PageHero>
 
       <Section>
-        <div className="grid items-center gap-12 lg:grid-cols-2">
+        <div className={styles.split}>
           <div>
             <SectionHeading
               eyebrow="S’engager"
@@ -49,10 +50,10 @@ export default function Collective() {
             <YouTubeLite id={pageVideos.collective} title="Le collectif Terra Numerica" />
           </Reveal>
         </div>
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className={styles.features}>
           <FeatureCard Icon={FlaskConical} title="Créer des contenus">
             Rejoignez l’un des groupes de travail du{" "}
-            <Link className="font-semibold text-tn-navy underline decoration-tn-yellow decoration-2 underline-offset-4" href="/lab">Lab Créativité</Link> : IA, robotique, magie, quantique…
+            <Link className={effects.accentLink} href="/lab">Lab Créativité</Link> : IA, robotique, magie, quantique…
           </FeatureCard>
           <FeatureCard Icon={Megaphone} title="Animer des ateliers" delay={0.08}>
             Partagez votre passion lors des samedis, de la Fête de la science ou des visites scolaires.
@@ -65,18 +66,18 @@ export default function Collective() {
 
       <Section tone="white">
         <SectionHeading eyebrow="Le collectif en détail" title="Qui fait Terra Numerica ?" />
-        <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className={styles.links}>
           {pages.map(({ Icon, href, title, text }, i) => (
             <Reveal as="li" key={href} delay={(i % 3) * 0.06}>
               <Link
                 href={href}
-                className="group flex h-full flex-col rounded-[1.75rem] bg-tn-paper p-7 ring-1 ring-tn-navy/5 transition duration-500 hover:-translate-y-1 hover:bg-white hover:shadow-[0_30px_60px_-30px_rgba(26,24,45,0.4)]"
+                className={styles.link}
               >
-                <Icon className="size-6 text-tn-green" aria-hidden />
-                <span className="mt-4 text-lg font-semibold text-tn-navy">{title}</span>
-                <span className="mt-1 flex-1 text-sm leading-relaxed text-tn-muted">{text}</span>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-tn-navy">
-                  Voir <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
+                <Icon className={styles.linkIcon} aria-hidden />
+                <span className={styles.linkTitle}>{title}</span>
+                <span className={styles.linkText}>{text}</span>
+                <span className={styles.linkAction}>
+                  Voir <ArrowRight className={styles.linkArrow} aria-hidden />
                 </span>
               </Link>
             </Reveal>

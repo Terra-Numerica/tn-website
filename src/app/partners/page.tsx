@@ -10,6 +10,8 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, partners, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
+import { cx } from "@/lib/cx";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Partenaires et financeurs",
@@ -31,16 +33,16 @@ export default function Partners() {
 
       <Section>
         <SectionHeading eyebrow="Votre impact" title="Ce que nous avons déjà accompli ensemble" />
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className={styles.stats}>
           {[
             { v: 172000, s: "+", l: "personnes sensibilisées ou formées" },
             { v: 288, s: "", l: "lieux d’action différents" },
             { v: 26, s: "", l: "Espaces Partenaires dans 4 départements" },
             { v: 100, s: "+", l: "partenaires mobilisés par le Science Tour" },
           ].map((x, i) => (
-            <Reveal key={x.l} delay={i * 0.06} className="rounded-3xl bg-white p-7 ring-1 ring-tn-navy/10">
-              <Counter value={x.v} suffix={x.s} className="text-4xl font-bold text-gradient" />
-              <p className="mt-2 text-sm text-tn-muted">{x.l}</p>
+            <Reveal key={x.l} delay={i * 0.06} className={styles.stat}>
+              <Counter value={x.v} suffix={x.s} className={cx(styles.statValue, effects.textGradient)} />
+              <p className={styles.statLabel}>{x.l}</p>
             </Reveal>
           ))}
         </div>
@@ -48,7 +50,7 @@ export default function Partners() {
 
       <Section tone="white">
         <SectionHeading eyebrow="Des partenariats structurants" title="Dialoguer avec le grand public, créer de nouvelles ressources" intro="Nous proposons des partenariats structurants pour nouer le dialogue avec le grand public autour de cas d’usage, et créer de nouvelles ressources ludiques autour des recherches et des innovations des territoires." />
-        <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        <div className={styles.forms}>
           <FeatureCard Icon={Rocket} title="Préparer vos futurs talents">Stages de 2nde, forums métiers, rencontres : vous inspirez la relève, filles et garçons.</FeatureCard>
           <FeatureCard Icon={School} title="Réduire les fractures" delay={0.06}>Nous allons là où la culture scientifique arrive peu : zones rurales, quartiers prioritaires.</FeatureCard>
           <FeatureCard Icon={Lightbulb} title="Faire rayonner vos innovations" delay={0.12}>Vos sujets de R&D deviennent des ateliers grand public, en dialogue avec les citoyens.</FeatureCard>
@@ -58,31 +60,31 @@ export default function Partners() {
 
       <Section id="support-types">
         <SectionHeading eyebrow="Comment agir" title="Choisissez votre façon de contribuer" />
-        <div className="mt-14 grid gap-5 lg:grid-cols-2">
+        <div className={styles.options}>
           <FeatureCard Icon={Coins} title="Mécénat financier" kicker="Fondations, entreprises">Financez un dispositif (Science Tour, stages, nouvelles ressources) ou soutenez le fonctionnement global du lieu.</FeatureCard>
           <FeatureCard Icon={Hammer} title="Sponsoring d’un programme" kicker="Exemple : Orange & le Trophée des Makers" delay={0.08}>Associez votre marque à un dispositif emblématique et à ses lauréats.</FeatureCard>
           <FeatureCard Icon={HeartHandshake} title="Partenariat structurant" kicker="Laboratoires, collectivités, associations">Co-créez des ateliers autour de vos recherches et de vos innovations, et dialoguez avec le grand public.</FeatureCard>
           <FeatureCard Icon={Gift} title="Mécénat de compétences & matériel" kicker="Toutes structures" delay={0.08}>Prêtez vos experts, accueillez des stagiaires, donnez du matériel pour nos ateliers.</FeatureCard>
         </div>
-        <p className="mt-6 text-sm text-tn-muted">Les modalités (convention, contreparties, cadre fiscal) sont étudiées au cas par cas avec nos établissements porteurs.</p>
+        <p className={styles.note}>Les modalités (convention, contreparties, cadre fiscal) sont étudiées au cas par cas avec nos établissements porteurs.</p>
       </Section>
 
       <Section tone="navy" id="partners">
         <SectionHeading dark eyebrow="Ils construisent Terra Numerica avec nous" title="Nos partenaires et nos financeurs" />
-        <div className="mt-12 grid gap-6 lg:grid-cols-2">
+        <div className={styles.columns}>
           <Reveal>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-tn-yellow">Nos partenaires</p>
+            <p className={styles.columnLabel}>Nos partenaires</p>
             <YouTubeLite id={pageVideos.partners} title="Les partenaires de Terra Numerica" />
           </Reveal>
           <Reveal delay={0.08}>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-tn-yellow">Nos financeurs</p>
+            <p className={styles.columnLabel}>Nos financeurs</p>
             <YouTubeLite id={pageVideos.funders} title="Les financeurs de Terra Numerica" />
           </Reveal>
         </div>
-        <Reveal className="mt-12">
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] bg-white/10 ring-1 ring-white/10 sm:grid-cols-3 lg:grid-cols-4">
+        <Reveal className={styles.logos}>
+          <ul className={styles.logoGrid}>
             {partners.map((p) => (
-              <li key={p} className="grid min-h-24 place-items-center bg-tn-navy p-4 text-center text-sm font-semibold text-white/75 transition hover:bg-tn-navy-2 hover:text-white sm:text-base">{p}</li>
+              <li key={p} className={styles.logo}>{p}</li>
             ))}
           </ul>
         </Reveal>

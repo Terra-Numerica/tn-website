@@ -9,6 +9,8 @@ import { videoArchive } from "@/content/archives";
 import { site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import layout from "@/styles/layout.module.css";
+import { cx } from "@/lib/cx";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Vidéothèque",
@@ -31,40 +33,40 @@ export default function VideoLibrary() {
       {featured?.youtubeId && (
         <Section flush="bottom">
           <Reveal className={layout.narrow}>
-            <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-tn-green">Dernière vidéo · {featured.date}</p>
+            <p className={styles.label}>Dernière vidéo · {featured.date}</p>
             <YouTubeLite id={featured.youtubeId} title={featured.title} />
           </Reveal>
         </Section>
       )}
 
       <Section>
-        <div className="space-y-12">
+        <div className={styles.years}>
           {videoArchive.map((y) => (
-            <Reveal key={y.year} className="grid gap-6 lg:grid-cols-[8rem_1fr]">
-              <h2 className="text-3xl font-bold text-gradient">{y.year}</h2>
-              <ul className="grid gap-2 sm:grid-cols-2">
+            <Reveal key={y.year} className={styles.year}>
+              <h2 className={cx(styles.yearLabel, effects.textGradient)}>{y.year}</h2>
+              <ul className={styles.list}>
                 {y.items.map((v) => {
                   const href = v.youtubeId ? `https://www.youtube.com/watch?v=${v.youtubeId}` : v.url;
                   const inner = (
                     <>
-                      <PlayCircle className="mt-0.5 size-5 shrink-0 text-tn-yellow" aria-hidden />
-                      <span className="min-w-0 flex-1">
-                        <span className="block text-sm font-semibold text-tn-navy">{v.title}</span>
-                        <span className="text-xs text-tn-muted">
+                      <PlayCircle className={styles.cardIcon} aria-hidden />
+                      <span className={styles.cardBody}>
+                        <span className={styles.cardTitle}>{v.title}</span>
+                        <span className={styles.cardMeta}>
                           {[v.date, ...v.tags].filter(Boolean).join(" · ")}
                         </span>
                       </span>
-                      {href && <ArrowUpRight className="mt-0.5 size-4 shrink-0 text-tn-muted transition group-hover:text-tn-navy" aria-hidden />}
+                      {href && <ArrowUpRight className={styles.cardArrow} aria-hidden />}
                     </>
                   );
                   return (
                     <li key={v.title + v.date}>
                       {href ? (
-                        <a href={href} target="_blank" rel="noopener noreferrer" className="group flex h-full items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-tn-navy/10 transition hover:ring-tn-navy/30">
+                        <a href={href} target="_blank" rel="noopener noreferrer" className={cx(styles.card, styles.cardLink)}>
                           {inner}
                         </a>
                       ) : (
-                        <div className="flex h-full items-start gap-3 rounded-2xl bg-white p-4 ring-1 ring-tn-navy/10">{inner}</div>
+                        <div className={styles.card}>{inner}</div>
                       )}
                     </li>
                   );

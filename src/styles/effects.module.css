@@ -35,3 +35,13 @@
   white-space: nowrap;
   border-width: 0;
 }
+
+/* Inline link emphasised with a yellow underline. */
+.accentLink {
+  font-weight: 600;
+  color: var(--tn-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--tn-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}

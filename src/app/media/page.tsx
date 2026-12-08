@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { letterArchive, pressArchive, videoArchive } from "@/content/archives";
 import { pagePlaylists, site, tvReports } from "@/content/site";
 import effects from "@/styles/effects.module.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Médias",
@@ -39,39 +40,39 @@ export default function Media() {
       </PageHero>
 
       <Section>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className={styles.cards}>
           {sections.map(({ Icon, href, title, meta }, i) => (
             <Reveal as="li" key={href} delay={(i % 3) * 0.06}>
               <Link
                 href={href}
-                className="group flex h-full flex-col rounded-[1.75rem] bg-white p-7 ring-1 ring-tn-navy/10 transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(26,24,45,0.4)]"
+                className={styles.card}
               >
-                <Icon className="size-6 text-tn-blue" aria-hidden />
-                <span className="mt-4 text-lg font-semibold text-tn-navy">{title}</span>
-                <span className="mt-1 flex-1 text-sm text-tn-muted">{meta}</span>
-                <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-tn-navy">
-                  Ouvrir <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
+                <Icon className={styles.cardIcon} aria-hidden />
+                <span className={styles.cardTitle}>{title}</span>
+                <span className={styles.cardText}>{meta}</span>
+                <span className={styles.cardAction}>
+                  Ouvrir <ArrowRight className={styles.cardArrow} aria-hidden />
                 </span>
               </Link>
             </Reveal>
           ))}
         </ul>
-        <Reveal className="mt-14 mx-auto max-w-4xl">
+        <Reveal className={styles.playlist}>
           <YouTubeLite playlist={pagePlaylists.media} title="Les actions marquantes de Terra Numerica (liste de lecture)" />
         </Reveal>
       </Section>
 
       <Section tone="white">
         <SectionHeading eyebrow="Réseaux sociaux" title="Suivez-nous" />
-        <Reveal className="mt-10">
-          <ul className="flex flex-wrap gap-3">
+        <Reveal className={styles.socials}>
+          <ul className={styles.socialList}>
             {site.socials.map((s) => (
               <li key={s.name}>
                 <a
                   href={s.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-block rounded-full bg-tn-paper px-5 py-2.5 text-sm font-semibold text-tn-navy ring-1 ring-tn-navy/10 transition hover:bg-tn-yellow"
+                  className={styles.social}
                 >
                   {s.name}
                 </a>

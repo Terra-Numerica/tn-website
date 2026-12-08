@@ -1,0 +1,132 @@
+.stats {
+  display: grid;
+  gap: 1rem;
+  margin-top: 3rem;
+}
+
+.stat {
+  border-radius: 1.5rem;
+  background-color: #fff;
+  padding: 1.75rem;
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
+}
+
+.statValue {
+  font-size: 2.25rem;
+  line-height: calc(2.5 / 2.25);
+  font-weight: 700;
+}
+
+.statLabel {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--tn-muted);
+}
+
+.forms {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.options {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 3.5rem;
+}
+
+.note {
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--tn-muted);
+}
+
+.columns {
+  display: grid;
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+.columnLabel {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--tn-yellow);
+}
+
+.logos {
+  margin-top: 3rem;
+}
+
+.logoGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background-color: rgb(255 255 255 / 10%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
+}
+
+.logo {
+  display: grid;
+  min-height: 6rem;
+  place-items: center;
+  background-color: var(--tn-navy);
+  padding: 1rem;
+  text-align: center;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 600;
+  color: rgb(255 255 255 / 75%);
+  transition: all 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .logo:hover {
+    background-color: var(--tn-navy-2);
+    color: #fff;
+  }
+}
+
+@media (min-width: 40rem) {
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .logoGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .logo {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}
+
+@media (min-width: 48rem) {
+  .forms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .stats,
+  .forms {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .options,
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .logoGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

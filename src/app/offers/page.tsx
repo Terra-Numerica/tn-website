@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Nos offres",
@@ -53,41 +54,41 @@ export default function Offers() {
       </PageHero>
 
       <Section>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className={styles.cards}>
           {offers.map(({ Icon, href, kicker, title, text }, i) => (
             <Reveal key={href} delay={i * 0.08}>
               <Link
                 href={href}
-                className="group relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-white p-8 ring-1 ring-tn-navy/10 transition duration-500 hover:-translate-y-1 hover:shadow-[0_30px_60px_-30px_rgba(26,24,45,0.4)] sm:p-10"
+                className={styles.card}
               >
-                <span className="grid size-14 place-items-center rounded-2xl bg-tn-navy text-tn-yellow transition duration-500 group-hover:bg-tn-gradient group-hover:text-white">
-                  <Icon className="size-6" aria-hidden />
+                <span className={styles.cardIcon}>
+                  <Icon className={styles.cardIconSvg} aria-hidden />
                 </span>
-                <p className="mt-6 text-xs font-semibold uppercase tracking-[0.14em] text-tn-green">{kicker}</p>
-                <h2 className="mt-2 text-2xl font-bold text-tn-navy">{title}</h2>
-                <p className="mt-3 flex-1 leading-relaxed text-tn-muted">{text}</p>
-                <span className="mt-6 inline-flex items-center gap-1 font-semibold text-tn-navy">
-                  Voir l’offre <ArrowRight className="size-4 transition group-hover:translate-x-0.5" aria-hidden />
+                <p className={styles.cardKicker}>{kicker}</p>
+                <h2 className={styles.cardTitle}>{title}</h2>
+                <p className={styles.cardText}>{text}</p>
+                <span className={styles.cardAction}>
+                  Voir l’offre <ArrowRight className={styles.cardArrow} aria-hidden />
                 </span>
               </Link>
             </Reveal>
           ))}
         </div>
-        <Reveal className="mt-14 mx-auto max-w-4xl">
+        <Reveal className={styles.video}>
           <YouTubeLite id={pageVideos.offers} title="Les offres Terra Numerica" />
         </Reveal>
       </Section>
 
       <Section tone="white">
         <SectionHeading eyebrow="Dispositifs spécifiques" title="Ils complètent notre offre" />
-        <div className="mt-12 grid gap-5 lg:grid-cols-2">
+        <div className={styles.extras}>
           <FeatureCard Icon={Truck} title="Le Science Tour Terra Numerica" kicker="Sur tout le territoire">
             Avec Les Petits Débrouillards, des consortiums éducatifs locaux, souvent en milieu rural.{" "}
-            <Link className="font-semibold text-tn-navy underline decoration-tn-yellow decoration-2 underline-offset-4" href="/venues#science-tour">En savoir plus</Link>
+            <Link className={effects.accentLink} href="/venues#science-tour">En savoir plus</Link>
           </FeatureCard>
           <FeatureCard Icon={Hammer} title="Le Trophée des Makers du numérique" kicker="Avec Telecom Valley · sponsor Orange" delay={0.08}>
             Chaque année, des équipes fabriquent l’atelier de médiation de demain.{" "}
-            <a className="font-semibold text-tn-navy underline decoration-tn-yellow decoration-2 underline-offset-4" href="https://terra-numerica.org/trophees-des-makers-du-numerique/" target="_blank" rel="noopener noreferrer">En savoir plus</a>
+            <a className={effects.accentLink} href="https://terra-numerica.org/trophees-des-makers-du-numerique/" target="_blank" rel="noopener noreferrer">En savoir plus</a>
           </FeatureCard>
         </div>
       </Section>

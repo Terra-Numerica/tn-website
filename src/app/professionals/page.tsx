@@ -9,6 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Offre pour les professionnels",
@@ -47,14 +48,14 @@ export default function Professionals() {
       </PageHero>
 
       <Section id="team-building">
-        <div className="grid items-center gap-14 lg:grid-cols-2">
+        <div className={styles.intro}>
           <div>
             <SectionHeading
               eyebrow="Visite découverte & team building"
               title="Pour une équipe de travail, de collaborateurs"
             />
             <Reveal delay={0.1}>
-              <p className="mt-5 text-lg leading-relaxed text-tn-muted">
+              <p className={styles.lead}>
                 Des parcours d’ateliers ludiques et de conférences interactives personnalisés, combinés à la programmation de votre
                 entreprise, sur une demi-journée ou une journée d’expérimentation et de connexion avec la recherche actuelle dans le domaine
                 du numérique, dont l’intelligence artificielle.
@@ -62,20 +63,20 @@ export default function Professionals() {
             </Reveal>
           </div>
           <Reveal delay={0.1}>
-            <div className="rounded-[2rem] bg-tn-navy p-8 text-white sm:p-10">
-              <p className="text-sm font-semibold text-tn-yellow">Les objectifs</p>
-              <div className="mt-6">
+            <div className={styles.objectives}>
+              <p className={styles.objectivesLabel}>Les objectifs</p>
+              <div className={styles.objectivesList}>
                 <CheckList dark items={["La démystification des notions techniques", "L’accompagnement au changement", "La cohésion d’équipe"]} />
               </div>
             </div>
           </Reveal>
         </div>
-        <div className="mt-14 grid gap-5 lg:grid-cols-3">
+        <div className={styles.modules}>
           <FeatureCard Icon={Users} title="Team building & visite découverte">Parcours d’ateliers ludiques et conférences interactives pour vos collaborateurs.</FeatureCard>
           <FeatureCard Icon={Building2} title="Privatisation d’espaces" delay={0.08}>Organisez vos réunions et événements à Terra Numerica Sophia, un lieu de 500 m² dédié au numérique.</FeatureCard>
           <FeatureCard Icon={GraduationCap} title="Formations personnalisées" delay={0.16}>Pour sensibiliser vos équipes aux sciences et aux horizons du numérique, dont l’IA.</FeatureCard>
         </div>
-        <Reveal className="mt-14 mx-auto max-w-4xl">
+        <Reveal className={styles.video}>
           <YouTubeLite id={pageVideos.teamBuilding} title="Visite découverte et team building" />
         </Reveal>
       </Section>
@@ -86,27 +87,27 @@ export default function Professionals() {
           title="Pour les professionnels de l’éducation et de la médiation scientifique"
           intro="Enseignants, personnels de médiathèques, d’associations et de structures intéressées par la diffusion de la culture du numérique."
         />
-        <div className="mt-14 grid gap-5 md:grid-cols-2">
+        <div className={styles.sessions}>
           {sessions.map((s, i) => (
             <FeatureCard key={s.title} Icon={[Unplug, Cpu, BookOpen, School][i]} kicker={s.level} title={s.title} delay={(i % 2) * 0.08}>
               <p>{s.text}</p>
-              <p className="mt-3 text-sm font-medium text-tn-navy">{s.where}</p>
+              <p className={styles.sessionPlace}>{s.where}</p>
             </FeatureCard>
           ))}
         </div>
-        <Reveal className="mt-14">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-tn-green">Les formations des années précédentes</p>
-          <ul className="mt-5 flex flex-wrap gap-3">
+        <Reveal className={styles.past}>
+          <p className={styles.pastLabel}>Les formations des années précédentes</p>
+          <ul className={styles.pastList}>
             {archives.map(([l, u]) => (
               <li key={u}>
-                <a href={u} target="_blank" rel="noopener noreferrer" className="inline-block rounded-full bg-tn-paper px-5 py-2.5 text-sm font-semibold text-tn-navy ring-1 ring-tn-navy/10 transition hover:bg-tn-yellow">
+                <a href={u} target="_blank" rel="noopener noreferrer" className={styles.pastLink}>
                   {l}
                 </a>
               </li>
             ))}
           </ul>
         </Reveal>
-        <Reveal className="mt-14 mx-auto max-w-4xl">
+        <Reveal className={styles.video}>
           <YouTubeLite id={pageVideos.trainings} title="Formations pour les professionnels de l’éducation" />
         </Reveal>
       </Section>
