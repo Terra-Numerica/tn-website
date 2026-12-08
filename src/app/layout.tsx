@@ -32,7 +32,7 @@ export const viewport: Viewport = {
   themeColor: "#1A182D",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${poppins.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
