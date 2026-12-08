@@ -1,14 +1,12 @@
 import type { ReactNode } from "react";
+import { cx } from "@/lib/cx";
 import { Reveal } from "./Reveal";
+import styles from "./SectionHeading.module.css";
 
 export function Eyebrow({ children, dark }: { children: ReactNode; dark?: boolean }) {
   return (
-    <span
-      className={`inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] ${
-        dark ? "bg-white/8 text-tn-yellow ring-1 ring-white/10" : "bg-tn-navy/5 text-tn-green ring-1 ring-tn-navy/10"
-      }`}
-    >
-      <span className="size-1.5 rounded-full bg-tn-gradient" aria-hidden />
+    <span className={cx(styles.eyebrow, dark && styles.eyebrowDark)}>
+      <span className={styles.eyebrowDot} aria-hidden />
       {children}
     </span>
   );
@@ -28,18 +26,12 @@ export function SectionHeading({
   center?: boolean;
 }) {
   return (
-    <Reveal className={`max-w-3xl ${center ? "mx-auto text-center" : ""}`}>
+    <Reveal className={cx(styles.heading, center && styles.headingCentered)}>
       {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
-      <h2
-        className={`mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-balance sm:text-4xl lg:text-5xl ${
-          dark ? "text-white" : "text-tn-navy"
-        }`}
-      >
+      <h2 className={cx(styles.title, dark && styles.titleDark)}>
         {title}
       </h2>
-      {intro && (
-        <p className={`mt-5 text-lg leading-relaxed text-pretty ${dark ? "text-white/70" : "text-tn-muted"}`}>{intro}</p>
-      )}
+      {intro && <p className={cx(styles.intro, dark && styles.introDark)}>{intro}</p>}
     </Reveal>
   );
 }

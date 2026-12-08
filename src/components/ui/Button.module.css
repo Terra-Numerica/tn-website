@@ -1,0 +1,77 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+  font-weight: 600;
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--tn-yellow);
+  outline-offset: 2px;
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.primary {
+  background-color: var(--tn-yellow);
+  color: var(--tn-navy);
+  box-shadow: 0 8px 30px -8px rgba(249, 187, 18, 0.6);
+}
+
+.secondary {
+  background-color: rgb(255 255 255 / 10%);
+  color: #fff;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 20%);
+  backdrop-filter: blur(8px);
+}
+
+.ghost {
+  color: rgb(255 255 255 / 80%);
+}
+
+.dark {
+  background-color: var(--tn-navy);
+  color: #fff;
+}
+
+.outline {
+  background-color: #fff;
+  color: var(--tn-navy);
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 15%);
+}
+
+@media (hover: hover) {
+  .button:hover .icon {
+    transform: translateX(0.125rem);
+  }
+
+  .primary:hover {
+    background-color: #ffc933;
+  }
+
+  .secondary:hover {
+    background-color: rgb(255 255 255 / 15%);
+  }
+
+  .ghost:hover {
+    color: #fff;
+  }
+
+  .dark:hover {
+    background-color: var(--tn-navy-3);
+  }
+
+  .outline:hover {
+    box-shadow: 0 0 0 1px rgb(26 24 45 / 40%);
+  }
+}

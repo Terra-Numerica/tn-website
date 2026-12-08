@@ -1,0 +1,74 @@
+.band {
+  padding-block: 5rem;
+}
+
+.panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2.25rem;
+  background-color: var(--tn-navy);
+  padding: 4rem 1.5rem;
+  text-align: center;
+  color: #fff;
+}
+
+.canvas {
+  opacity: 0.5;
+}
+
+.glow {
+  position: absolute;
+  inset-inline: 0;
+  bottom: -10rem;
+  z-index: -10;
+  width: 80%;
+  height: 18rem;
+  margin-inline: auto;
+  border-radius: 9999px;
+  background-image: var(--tn-gradient);
+  opacity: 0.3;
+  filter: blur(100px);
+}
+
+.title {
+  position: relative;
+  max-width: 48rem;
+  margin-inline: auto;
+  font-size: 1.875rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-wrap: balance;
+}
+
+.text {
+  position: relative;
+  max-width: 42rem;
+  margin: 1.25rem auto 0;
+  font-size: 1.125rem;
+  line-height: calc(1.75 / 1.125);
+  color: rgb(255 255 255 / 70%);
+}
+
+.actions {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 2.25rem;
+}
+
+@media (min-width: 40rem) {
+  .band {
+    padding-block: 7rem;
+  }
+
+  .panel {
+    padding: 5rem 3rem;
+  }
+
+  .title {
+    font-size: 3rem;
+  }
+}

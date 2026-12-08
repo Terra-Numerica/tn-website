@@ -27,7 +27,7 @@ export default function VideoLibrary() {
       </PageHero>
 
       {featured?.youtubeId && (
-        <Section className="pb-0 sm:pb-0">
+        <Section flush="bottom">
           <Reveal className="mx-auto max-w-4xl">
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-tn-green">Dernière vidéo · {featured.date}</p>
             <YouTubeLite id={featured.youtubeId} title={featured.title} />

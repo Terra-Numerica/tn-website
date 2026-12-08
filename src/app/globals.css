@@ -34,6 +34,15 @@
 }
 
 :root {
+  --tn-yellow: #f9bb12;
+  --tn-green: #00a19a;
+  --tn-blue: #24a1eb;
+  --tn-navy: #1a182d;
+  --tn-navy-2: #232038;
+  --tn-navy-3: #2e2b47;
+  --tn-ink: #1a182d;
+  --tn-paper: #f6f6f9;
+  --tn-muted: #5d5a73;
   --tn-gradient: linear-gradient(110deg, #f9bb12 0%, #00a19a 50%, #24a1eb 100%);
 }
 

@@ -1,9 +1,11 @@
 import type { ReactNode } from "react";
+import { cx } from "@/lib/cx";
+import styles from "./Marquee.module.css";
 
 export function Marquee({
   items,
   reverse,
-  className = "",
+  className,
   render,
 }: {
   items: string[];
@@ -13,12 +15,8 @@ export function Marquee({
 }) {
   const list = [...items, ...items];
   return (
-    <div
-      className={`group relative flex overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] ${className}`}
-    >
-      <ul
-        className={`flex w-max shrink-0 gap-3 py-1 ${reverse ? "animate-marquee-rev" : "animate-marquee"} group-hover:[animation-play-state:paused]`}
-      >
+    <div className={cx(styles.marquee, className)}>
+      <ul className={cx(styles.track, reverse && styles.trackReverse)}>
         {list.map((item, i) => (
           <li key={i} aria-hidden={i >= items.length}>
             {render ? render(item, i) : item}

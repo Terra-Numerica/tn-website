@@ -86,7 +86,7 @@ export default function Project() {
         </ol>
       </Section>
 
-      <Section id="awards" className="pt-0 sm:pt-0">
+      <Section id="awards" flush="top">
         <Reveal>
           <div className="relative overflow-hidden rounded-[2rem] bg-tn-gradient p-px">
             <div className="flex flex-col gap-8 rounded-[calc(2rem-1px)] bg-tn-navy p-8 text-white sm:flex-row sm:items-center sm:p-12">
