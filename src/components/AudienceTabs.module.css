@@ -1,0 +1,181 @@
+.tabs {
+  margin-top: 3rem;
+}
+
+.tabList {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scrollbar-width: none;
+}
+
+.tab {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.75rem 1.25rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 600;
+  color: var(--tn-muted);
+  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.tabSelected {
+  color: var(--tn-navy);
+}
+
+.tabPill {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #fff;
+  box-shadow:
+    0 0 0 1px rgb(26 24 45 / 10%),
+    0 8px 30px -10px rgba(26, 24, 45, 0.35);
+}
+
+.tabIcon {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+}
+
+.tabLabel {
+  position: relative;
+}
+
+.panelFrame {
+  position: relative;
+  margin-top: 1.5rem;
+  overflow: hidden;
+  border-radius: 2rem;
+  background-color: #fff;
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
+}
+
+.panel {
+  display: grid;
+  gap: 2.5rem;
+  padding: 1.5rem;
+}
+
+.audienceIcon {
+  display: inline-grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 1rem;
+}
+
+.accentSchools {
+  background-image: linear-gradient(to bottom right, rgb(249 187 18 / 30%), transparent);
+}
+
+.accentFamilies {
+  background-image: linear-gradient(to bottom right, rgb(0 161 154 / 30%), transparent);
+}
+
+.accentCompanies {
+  background-image: linear-gradient(to bottom right, rgb(36 161 235 / 30%), transparent);
+}
+
+.accentTeachers {
+  background-image: linear-gradient(to bottom right, rgb(249 187 18 / 25%), transparent);
+}
+
+.audienceIconSvg {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--tn-navy);
+}
+
+.title {
+  margin-top: 1.5rem;
+  font-size: 1.5rem;
+  line-height: 1.25;
+  font-weight: 700;
+  text-wrap: balance;
+  color: var(--tn-navy);
+}
+
+.promise {
+  margin-top: 1rem;
+  line-height: 1.625;
+  color: var(--tn-muted);
+}
+
+.cta {
+  margin-top: 2rem;
+}
+
+.points {
+  display: grid;
+  align-content: center;
+  gap: 0.75rem;
+}
+
+.point {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  background-color: var(--tn-paper);
+  padding: 1rem;
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 5%);
+}
+
+.pointBadge {
+  display: grid;
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  place-items: center;
+  margin-top: 0.125rem;
+  border-radius: 9999px;
+  background-image: var(--tn-gradient);
+}
+
+.pointIcon {
+  width: 0.875rem;
+  height: 0.875rem;
+  color: #fff;
+}
+
+.pointText {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--tn-navy);
+}
+
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--tn-navy);
+  }
+}
+
+@media (min-width: 40rem) {
+  .panel {
+    padding: 2.5rem;
+  }
+
+  .title {
+    font-size: 1.875rem;
+    line-height: 1.25;
+  }
+
+  .promise {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .panel {
+    grid-template-columns: 1.1fr 1fr;
+    padding: 3.5rem;
+  }
+}

@@ -1,0 +1,148 @@
+.shell {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background-color: var(--tn-navy-2);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
+}
+
+.iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.trigger {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+}
+
+.thumbnail {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.7;
+  transition: all 700ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glow {
+  position: absolute;
+  top: -4rem;
+  right: -4rem;
+  width: 18rem;
+  height: 18rem;
+  border-radius: 9999px;
+  background-image: var(--tn-gradient);
+  opacity: 0.3;
+  filter: blur(64px);
+  transition: opacity 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to top, var(--tn-navy), rgb(26 24 45 / 30%), transparent);
+}
+
+.badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  display: grid;
+  width: 5rem;
+  height: 5rem;
+  translate: -50% -50%;
+  place-items: center;
+  border-radius: 9999px;
+  background-color: var(--tn-yellow);
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.playBadge {
+  box-shadow: 0 0 0 12px rgba(249, 187, 18, 0.2);
+}
+
+.mapBadge {
+  color: var(--tn-navy);
+  transition-duration: 150ms;
+}
+
+.playIcon {
+  width: 2rem;
+  height: 2rem;
+  margin-left: 0.25rem;
+  fill: var(--tn-navy);
+  color: var(--tn-navy);
+}
+
+.mapIcon {
+  width: 2rem;
+  height: 2rem;
+}
+
+.title {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  text-align: left;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 600;
+  color: #fff;
+}
+
+.caption {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  color: #fff;
+}
+
+.captionTitle {
+  display: block;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 600;
+}
+
+.captionSource {
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  color: rgb(255 255 255 / 60%);
+}
+
+@media (hover: hover) {
+  .trigger:hover .thumbnail {
+    transform: scale(1.05);
+    opacity: 0.85;
+  }
+
+  .trigger:hover .glow {
+    opacity: 0.45;
+  }
+
+  .trigger:hover .badge {
+    scale: 1.1;
+  }
+
+  .trigger:hover .playBadge {
+    box-shadow: 0 0 0 18px rgba(249, 187, 18, 0.15);
+  }
+}
+
+@media (min-width: 40rem) {
+  .title,
+  .captionTitle {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+}

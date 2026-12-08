@@ -2,13 +2,13 @@
 
 import { useState } from "react";
 import { MapPinned, Play } from "@/components/icons";
-
-const shell = "relative aspect-video overflow-hidden rounded-[1.75rem] bg-tn-navy-2 ring-1 ring-white/10";
+import { cx } from "@/lib/cx";
+import styles from "./YouTubeLite.module.css";
 
 function PlayBadge() {
   return (
-    <span className="absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-tn-yellow shadow-[0_0_0_12px_rgba(249,187,18,0.2)] transition duration-300 group-hover:scale-110 group-hover:shadow-[0_0_0_18px_rgba(249,187,18,0.15)]">
-      <Play className="ml-1 size-8 fill-tn-navy text-tn-navy" aria-hidden />
+    <span className={cx(styles.badge, styles.playBadge)}>
+      <Play className={styles.playIcon} aria-hidden />
     </span>
   );
 }
@@ -23,10 +23,10 @@ export function YouTubeLite({ id, playlist, title }: { id?: string; playlist?: s
     ? `https://www.youtube-nocookie.com/embed/videoseries?list=${encodeURIComponent(playlist)}&autoplay=1&rel=0`
     : `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
   return (
-    <div className={shell}>
+    <div className={styles.shell}>
       {play ? (
         <iframe
-          className="absolute inset-0 h-full w-full"
+          className={styles.iframe}
           src={src}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -36,7 +36,7 @@ export function YouTubeLite({ id, playlist, title }: { id?: string; playlist?: s
         <button
           type="button"
           onClick={() => setPlay(true)}
-          className="group absolute inset-0 h-full w-full"
+          className={styles.trigger}
           aria-label={`Lire la vidéo : ${title}`}
         >
           {id ? (
@@ -45,14 +45,14 @@ export function YouTubeLite({ id, playlist, title }: { id?: string; playlist?: s
               src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
               alt=""
               loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover opacity-70 transition duration-700 group-hover:scale-105 group-hover:opacity-85"
+              className={styles.thumbnail}
             />
           ) : (
-            <span className="absolute -right-16 -top-16 size-72 rounded-full bg-tn-gradient opacity-30 blur-3xl" aria-hidden />
+            <span className={styles.glow} aria-hidden />
           )}
-          <span className="absolute inset-0 bg-gradient-to-t from-tn-navy via-tn-navy/30 to-transparent" />
+          <span className={styles.shade} />
           <PlayBadge />
-          <span className="absolute bottom-5 left-6 right-6 text-left text-sm font-semibold text-white sm:text-base">{title}</span>
+          <span className={styles.title}>{title}</span>
         </button>
       )}
     </div>
@@ -76,10 +76,10 @@ export function EmbedLite({
 }) {
   const [show, setShow] = useState(false);
   return (
-    <div className={shell}>
+    <div className={styles.shell}>
       {show ? (
         <iframe
-          className="absolute inset-0 h-full w-full"
+          className={styles.iframe}
           src={src}
           title={title}
           allow="autoplay; encrypted-media; fullscreen; picture-in-picture"
@@ -90,20 +90,20 @@ export function EmbedLite({
         <button
           type="button"
           onClick={() => setShow(true)}
-          className="group absolute inset-0 h-full w-full text-left"
+          className={styles.trigger}
           aria-label={`${kind === "map" ? "Afficher la carte" : "Lire la vidéo"} : ${title}`}
         >
-          <span className="absolute -right-16 -top-16 size-72 rounded-full bg-tn-gradient opacity-30 blur-3xl transition group-hover:opacity-45" aria-hidden />
+          <span className={styles.glow} aria-hidden />
           {kind === "map" ? (
-            <span className="absolute left-1/2 top-1/2 grid size-20 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-tn-yellow text-tn-navy transition group-hover:scale-110">
-              <MapPinned className="size-8" aria-hidden />
+            <span className={cx(styles.badge, styles.mapBadge)}>
+              <MapPinned className={styles.mapIcon} aria-hidden />
             </span>
           ) : (
             <PlayBadge />
           )}
-          <span className="absolute bottom-5 left-6 right-6 text-white">
-            <span className="block text-sm font-semibold sm:text-base">{title}</span>
-            <span className="text-xs text-white/60">Contenu hébergé par {source}, chargé au clic</span>
+          <span className={styles.caption}>
+            <span className={styles.captionTitle}>{title}</span>
+            <span className={styles.captionSource}>Contenu hébergé par {source}, chargé au clic</span>
           </span>
         </button>
       )}

@@ -7,6 +7,9 @@ import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Menu, X } from "@/components/icons";
 import { Logo } from "./Logo";
 import { nav } from "@/content/site";
+import { cx } from "@/lib/cx";
+import layout from "@/styles/layout.module.css";
+import styles from "./Header.module.css";
 
 export function Header() {
   const pathname = usePathname();
@@ -33,21 +36,17 @@ export function Header() {
   }, [open]);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled ? "bg-tn-navy/85 shadow-[0_10px_40px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl" : "bg-transparent"
-      }`}
-    >
-      <div className="container-tn flex h-18 items-center justify-between gap-6 py-3">
-        <Logo variant="dark" className="h-9 w-auto sm:h-10" />
+    <header className={cx(styles.header, scrolled && styles.headerScrolled)}>
+      <div className={cx(layout.container, styles.bar)}>
+        <Logo variant="dark" className={styles.logo} />
 
-        <nav aria-label="Navigation principale" className="hidden xl:block">
-          <ul className="flex items-center gap-1">
+        <nav aria-label="Navigation principale" className={styles.desktopNav}>
+          <ul className={styles.navList}>
             {nav.map((item) =>
               "items" in item ? (
                 <li
                   key={item.label}
-                  className="relative"
+                  className={styles.menuItem}
                   onMouseEnter={() => setMenu(item.label)}
                   onMouseLeave={() => setMenu(null)}
                 >
@@ -55,10 +54,10 @@ export function Header() {
                     type="button"
                     aria-expanded={menu === item.label}
                     onClick={() => setMenu(menu === item.label ? null : item.label)}
-                    className="flex items-center gap-1 whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium text-white/80 transition hover:text-white"
+                    className={styles.trigger}
                   >
                     {item.label}
-                    <ChevronDown className={`size-4 transition ${menu === item.label ? "rotate-180" : ""}`} aria-hidden />
+                    <ChevronDown className={cx(styles.chevron, menu === item.label && styles.chevronOpen)} aria-hidden />
                   </button>
                   <AnimatePresence>
                     {menu === item.label && (
@@ -67,20 +66,20 @@ export function Header() {
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, y: 8 }}
                         transition={{ duration: 0.18 }}
-                        className="absolute left-1/2 top-full w-[22rem] -translate-x-1/2 pt-3"
+                        className={styles.dropdown}
                       >
-                        <ul className="rounded-2xl bg-tn-navy-2/95 p-2 shadow-2xl ring-1 ring-white/10 backdrop-blur-xl">
+                        <ul className={styles.dropdownList}>
                           {item.items.map((sub) => (
                             <li key={sub.href}>
                               <Link
                                 href={sub.href}
-                                className="group block rounded-xl px-4 py-3 transition hover:bg-white/5"
+                                className={styles.subLink}
                               >
-                                <span className="flex items-center gap-2 text-sm font-semibold text-white">
-                                  <span className="size-1.5 rounded-full bg-tn-gradient" aria-hidden />
+                                <span className={styles.subLabel}>
+                                  <span className={styles.subDot} aria-hidden />
                                   {sub.label}
                                 </span>
-                                <span className="mt-0.5 block pl-3.5 text-xs text-white/55">{sub.desc}</span>
+                                <span className={styles.subDesc}>{sub.desc}</span>
                               </Link>
                             </li>
                           ))}
@@ -93,9 +92,7 @@ export function Header() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className={`whitespace-nowrap rounded-full px-3 py-2 text-sm font-medium transition ${
-                      pathname === item.href ? "text-tn-yellow" : "text-white/80 hover:text-white"
-                    }`}
+                    className={cx(styles.topLink, pathname === item.href && styles.topLinkActive)}
                   >
                     {item.label}
                   </Link>
@@ -105,10 +102,10 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className="hidden shrink-0 items-center gap-2 xl:flex">
+        <div className={styles.cta}>
           <Link
             href="/contact"
-            className="whitespace-nowrap rounded-full bg-tn-yellow px-5 py-2 text-sm font-semibold text-tn-navy transition hover:bg-[#ffc933]"
+            className={styles.ctaLink}
           >
             Nous contacter
           </Link>
@@ -116,12 +113,12 @@ export function Header() {
 
         <button
           type="button"
-          className="grid size-11 place-items-center rounded-full text-white ring-1 ring-white/15 xl:hidden"
+          className={styles.burger}
           aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
           aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
-          {open ? <X className="size-5" /> : <Menu className="size-5" />}
+          {open ? <X className={styles.burgerIcon} /> : <Menu className={styles.burgerIcon} />}
         </button>
       </div>
 
@@ -132,17 +129,17 @@ export function Header() {
             animate={{ opacity: 1, height: "100dvh" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-y-auto bg-tn-navy xl:hidden"
+            className={styles.mobilePanel}
           >
-            <nav aria-label="Navigation mobile" className="container-tn pb-32 pt-4">
+            <nav aria-label="Navigation mobile" className={cx(layout.container, styles.mobileNav)}>
               {nav.map((item) =>
                 "items" in item ? (
-                  <div key={item.label} className="border-b border-white/10 py-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tn-yellow">{item.label}</p>
-                    <ul className="mt-3 space-y-1">
+                  <div key={item.label} className={styles.group}>
+                    <p className={styles.groupTitle}>{item.label}</p>
+                    <ul className={styles.groupList}>
                       {item.items.map((sub) => (
                         <li key={sub.href}>
-                          <Link href={sub.href} className="block py-2 text-lg font-semibold text-white">
+                          <Link href={sub.href} className={styles.mobileLink}>
                             {sub.label}
                           </Link>
                         </li>
@@ -153,14 +150,14 @@ export function Header() {
                   <Link
                     key={item.href}
                     href={item.href}
-                    className="block border-b border-white/10 py-4 text-lg font-semibold text-white"
+                    className={styles.mobileTopLink}
                   >
                     {item.label}
                   </Link>
                 ),
               )}
-              <div className="mt-8 grid gap-3">
-                <Link href="/contact" className="rounded-full bg-tn-yellow py-3.5 text-center font-semibold text-tn-navy">
+              <div className={styles.mobileActions}>
+                <Link href="/contact" className={styles.mobileCta}>
                   Nous contacter
                 </Link>
               </div>

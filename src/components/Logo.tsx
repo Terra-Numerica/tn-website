@@ -1,10 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import styles from "./Logo.module.css";
 
 type Props = { variant?: "light" | "dark"; className?: string; href?: string | null };
 
 /** Logo officiel (vectorisé depuis la charte). `dark` = pour fond bleu marine. */
-export function Logo({ variant = "dark", className = "h-10 w-auto", href = "/" }: Props) {
+export function Logo({ variant = "dark", className, href = "/" }: Props) {
   const img = (
     <Image
       src={variant === "dark" ? "/brand/logo-dark.svg" : "/brand/logo.svg"}
@@ -18,7 +19,7 @@ export function Logo({ variant = "dark", className = "h-10 w-auto", href = "/" }
   );
   if (!href) return img;
   return (
-    <Link href={href} aria-label="Terra Numerica — accueil" className="inline-flex shrink-0">
+    <Link href={href} aria-label="Terra Numerica — accueil" className={styles.link}>
       {img}
     </Link>
   );
