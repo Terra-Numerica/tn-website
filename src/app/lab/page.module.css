@@ -1,0 +1,40 @@
+.groups {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.split {
+  display: grid;
+  gap: 3rem;
+}
+
+.video {
+  margin-top: 2rem;
+}
+
+.keywords {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+}
+
+.keyword {
+  border-radius: 9999px;
+  background-color: var(--tn-paper);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 500;
+  color: var(--tn-navy);
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
+}
+
+@media (min-width: 64rem) {
+  .groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .split {
+    grid-template-columns: 1fr 1.2fr;
+  }
+}

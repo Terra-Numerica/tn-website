@@ -52,9 +52,9 @@ export function CheckList({ items, dark }: { items: ReactNode[]; dark?: boolean 
 }
 
 /** `flush` removes the vertical padding on one side, to chain two sections without a gap. */
-export function Section({ children, className, id, flush }: { children: ReactNode; className?: string; id?: string; flush?: "top" | "bottom" }) {
+export function Section({ children, className, id, flush, tone }: { children: ReactNode; className?: string; id?: string; flush?: "top" | "bottom"; tone?: "white" | "navy" }) {
   return (
-    <section id={id} className={cx(styles.section, flush === "top" && styles.flushTop, flush === "bottom" && styles.flushBottom, className)}>
+    <section id={id} className={cx(styles.section, flush === "top" && styles.flushTop, flush === "bottom" && styles.flushBottom, tone === "white" && styles.toneWhite, tone === "navy" && styles.toneNavy, className)}>
       <div className={layout.container}>{children}</div>
     </section>
   );

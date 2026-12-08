@@ -4,6 +4,8 @@ import { EmbedLite, YouTubeLite } from "@/components/YouTubeLite";
 import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { tvReports } from "@/content/site";
+import effects from "@/styles/effects.module.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Reportages TV",
@@ -13,10 +15,10 @@ export const metadata: Metadata = {
 export default function TvReports() {
   return (
     <>
-      <PageHero eyebrow="Médias" title={<>Terra Numerica <span className="text-gradient">à la télévision</span></>} />
+      <PageHero eyebrow="Médias" title={<>Terra Numerica <span className={effects.textGradient}>à la télévision</span></>} />
 
       <Section>
-        <ul className="grid gap-6 md:grid-cols-2">
+        <ul className={styles.reports}>
           {tvReports.map((r, i) => (
             <Reveal as="li" key={r.kind === "youtube" ? r.id : r.url} delay={(i % 2) * 0.06}>
               {r.kind === "youtube" ? (

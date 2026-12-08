@@ -9,6 +9,7 @@ import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { objectives, pageVideos, values } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Bienvenue à Terra Numerica",
@@ -22,7 +23,7 @@ export default function Project() {
     <>
       <PageHero
         eyebrow="Bienvenue à Terra Numerica"
-        title={<>Innover et agir pour <span className="text-gradient">l’éducation au numérique</span></>}
+        title={<>Innover et agir pour <span className={effects.textGradient}>l’éducation au numérique</span></>}
         intro="De manière ludique et participative, pour relever les défis de demain."
       >
         <Button href="/offers">Découvrir nos offres</Button>
@@ -57,7 +58,7 @@ export default function Project() {
         </div>
       </Section>
 
-      <Section className="bg-tn-navy text-white">
+      <Section tone="navy">
         <SectionHeading dark eyebrow="Nos valeurs" title="Ce qui nous anime" />
         <div className="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] bg-white/10 ring-1 ring-white/10 sm:grid-cols-2 lg:grid-cols-4">
           {values.map((v, i) => (
@@ -101,7 +102,7 @@ export default function Project() {
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Faites partie de <span className="text-gradient">l’aventure</span></>}>
+      <CtaBand title={<>Faites partie de <span className={effects.textGradient}>l’aventure</span></>}>
         <Button href="/collective">Rejoindre le collectif</Button>
         <Button href="/partners" variant="secondary">Devenir partenaire</Button>
       </CtaBand>

@@ -1,5 +1,7 @@
 "use client";
 
+import { cx } from "@/lib/cx";
+import styles from "./NetworkCanvas.module.css";
 import { useEffect, useRef } from "react";
 
 const STOPS = [
@@ -18,7 +20,7 @@ function colorAt(t: number) {
 }
 
 /** Constellation animée de nœuds reliés : écho au globe-réseau du logo. */
-export function NetworkCanvas({ className = "", density = 1 }: { className?: string; density?: number }) {
+export function NetworkCanvas({ className, density = 1 }: { className?: string; density?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -135,5 +137,5 @@ export function NetworkCanvas({ className = "", density = 1 }: { className?: str
     };
   }, [density]);
 
-  return <canvas ref={ref} className={`pointer-events-none absolute inset-0 h-full w-full ${className}`} aria-hidden />;
+  return <canvas ref={ref} className={cx(styles.canvas, className)} aria-hidden />;
 }

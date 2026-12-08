@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { pressArchive } from "@/content/archives";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Articles sur Terra Numerica",
@@ -16,7 +17,7 @@ export default function Press() {
     <>
       <PageHero
         eyebrow="Médias"
-        title={<>Articles sur <span className="text-gradient">Terra Numerica</span></>}
+        title={<>Articles sur <span className={effects.textGradient}>Terra Numerica</span></>}
         intro="Ce que la presse, les institutions et nos partenaires disent de nos actions, de 2018 à aujourd’hui."
       >
         <Button href="/contact">Contact presse</Button>

@@ -8,6 +8,8 @@ import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { labGroups, pageVideos, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Lab Créativité Terra Numerica",
@@ -19,7 +21,7 @@ export default function Lab() {
     <>
       <PageHero
         eyebrow="Lab Créativité"
-        title={<>Le laboratoire où <span className="text-gradient">naissent nos ateliers</span></>}
+        title={<>Le laboratoire où <span className={effects.textGradient}>naissent nos ateliers</span></>}
         intro="Le Lab Créativité oriente les développements scientifiques, pédagogiques et techniques menés dans les groupes de travail."
       >
         <Button href={`mailto:${site.email}?subject=Groupes%20de%20travail`}>Rejoindre un groupe</Button>
@@ -27,7 +29,7 @@ export default function Lab() {
       </PageHero>
 
       <Section>
-        <div className="grid gap-5 lg:grid-cols-3">
+        <div className={styles.groups}>
           <FeatureCard Icon={FlaskConical} title="Créer des ressources">
             Susciter et accompagner les projets : réflexion, conception, réalisation, expérimentation.
           </FeatureCard>
@@ -40,18 +42,18 @@ export default function Lab() {
         </div>
       </Section>
 
-      <Section className="bg-white">
-        <div className="grid gap-12 lg:grid-cols-[1fr_1.2fr]">
+      <Section tone="white">
+        <div className={styles.split}>
           <div>
             <SectionHeading eyebrow={`${labGroups.length} groupes de travail`} title="Les groupes de travail actuels" />
-            <Reveal delay={0.1} className="mt-8">
+            <Reveal delay={0.1} className={styles.video}>
               <YouTubeLite id={pageVideos.lab} title="Lab Créativité Terra Numerica" />
             </Reveal>
           </div>
           <Reveal delay={0.1}>
-            <ul className="flex flex-wrap gap-2.5">
+            <ul className={styles.keywords}>
               {labGroups.map((g) => (
-                <li key={g} className="rounded-full bg-tn-paper px-4 py-2 text-sm font-medium text-tn-navy ring-1 ring-tn-navy/10">
+                <li key={g} className={styles.keyword}>
                   {g}
                 </li>
               ))}
@@ -60,7 +62,7 @@ export default function Lab() {
         </div>
       </Section>
 
-      <CtaBand title={<>Un sujet qui vous passionne ? <span className="text-gradient">Créons l’atelier.</span></>}>
+      <CtaBand title={<>Un sujet qui vous passionne ? <span className={effects.textGradient}>Créons l’atelier.</span></>}>
         <Button href={`mailto:${site.email}?subject=Groupes%20de%20travail`}>Écrire à l’équipe</Button>
       </CtaBand>
     </>

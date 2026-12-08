@@ -6,6 +6,7 @@ import { ContactForm } from "@/components/ContactForm";
 import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMaps, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Contact et mentions légales",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <>
-      <PageHero eyebrow="Contact et mentions légales" title={<>Une question ? <span className="text-gradient">Une demande ?</span></>} intro="Visite scolaire, événement d’entreprise, partenariat, presse : l’équipe vous répond rapidement." />
+      <PageHero eyebrow="Contact et mentions légales" title={<>Une question ? <span className={effects.textGradient}>Une demande ?</span></>} intro="Visite scolaire, événement d’entreprise, partenariat, presse : l’équipe vous répond rapidement." />
       <Section>
         <div className="grid gap-8 lg:grid-cols-[1fr_1.4fr]">
           <Reveal className="space-y-4">
@@ -48,7 +49,7 @@ export default function Contact() {
           <EmbedLite kind="map" src={pageMaps.sophia} title="Terra Numerica Sophia, 18 rue Frédéric Mistral, Valbonne" source="Google Maps" />
         </Reveal>
       </Section>
-      <Section className="bg-white" id="legal-notice">
+      <Section tone="white" id="legal-notice">
         <div className="max-w-3xl">
           <h2 className="text-2xl font-bold text-tn-navy">Mentions légales</h2>
           <div className="mt-5 space-y-4 leading-relaxed text-tn-muted">

@@ -1,19 +1,21 @@
 "use client";
 
 import { motion, useReducedMotion } from "motion/react";
+import effects from "@/styles/effects.module.css";
+import styles from "./HeroTitle.module.css";
 
 const words = ["Le", "numérique,", "ça", "s’apprend"];
 
 export function HeroTitle() {
   const reduce = useReducedMotion();
   return (
-    <h1 className="text-[2.6rem] font-bold leading-[1.02] tracking-tight text-white sm:text-6xl lg:text-7xl">
-      <span className="sr-only">Le numérique, ça s’apprend en jouant.</span>
+    <h1 className={styles.title}>
+      <span className={effects.srOnly}>Le numérique, ça s’apprend en jouant.</span>
       <span aria-hidden>
         {words.map((w, i) => (
           <motion.span
             key={i}
-            className="mr-[0.25em] inline-block"
+            className={styles.word}
             initial={reduce ? false : { opacity: 0, y: 40, filter: "blur(8px)" }}
             animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
             transition={{ delay: 0.15 + i * 0.09, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
@@ -23,7 +25,7 @@ export function HeroTitle() {
         ))}
         <br />
         <motion.span
-          className="relative inline-block text-gradient"
+          className={`${styles.highlight} ${effects.textGradient}`}
           initial={reduce ? false : { opacity: 0, y: 40, filter: "blur(8px)" }}
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           transition={{ delay: 0.6, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
@@ -31,7 +33,7 @@ export function HeroTitle() {
           en jouant.
           <motion.svg
             viewBox="0 0 300 20"
-            className="absolute -bottom-2 left-0 h-3 w-full sm:-bottom-3 sm:h-4"
+            className={styles.underline}
             preserveAspectRatio="none"
           >
             <motion.path

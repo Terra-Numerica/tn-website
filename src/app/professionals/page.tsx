@@ -8,6 +8,7 @@ import { CheckList, FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Offre pour les professionnels",
@@ -38,7 +39,7 @@ export default function Professionals() {
     <>
       <PageHero
         eyebrow="Offre pour les professionnels"
-        title={<>Un team building qui <span className="text-gradient">démystifie l’IA</span></>}
+        title={<>Un team building qui <span className={effects.textGradient}>démystifie l’IA</span></>}
         intro="Sensibiliser vos équipes aux sciences et horizons du numérique, organiser réunions et événements en privatisant nos espaces, organiser des formations personnalisées."
       >
         <Button href={mail}>Organiser un événement</Button>
@@ -79,7 +80,7 @@ export default function Professionals() {
         </Reveal>
       </Section>
 
-      <Section className="bg-white" id="trainings">
+      <Section tone="white" id="trainings">
         <SectionHeading
           eyebrow="Formation"
           title="Pour les professionnels de l’éducation et de la médiation scientifique"
@@ -110,7 +111,7 @@ export default function Professionals() {
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Parlons de votre <span className="text-gradient">prochain événement</span></>} text="Dates, nombre de participants, objectifs : on construit la journée avec vous.">
+      <CtaBand title={<>Parlons de votre <span className={effects.textGradient}>prochain événement</span></>} text="Dates, nombre de participants, objectifs : on construit la journée avec vous.">
         <Button href={mail}>Écrire à l’équipe</Button>
         <Button href="/partners" variant="secondary">Devenir partenaire</Button>
       </CtaBand>

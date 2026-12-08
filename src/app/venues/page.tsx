@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { partnerSpaces } from "@/content/archives";
 import { pageMaps, pageVideos, sciencetourTowns, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Espaces de Culture Numérique",
@@ -28,7 +29,7 @@ export default function Venues() {
     <>
       <PageHero
         eyebrow="Espaces de Culture Numérique"
-        title={<>La science va <span className="text-gradient">à la rencontre de tous</span></>}
+        title={<>La science va <span className={effects.textGradient}>à la rencontre de tous</span></>}
         intro="Nos dispositifs sont déployés au sein du lieu-totem Terra Numerica Sophia, du réseau d’Espaces Partenaires Terra Numerica et de toute la Région Sud."
       >
         <Button href={site.address.mapsUrl}>Venir à Terra Numerica Sophia</Button>
@@ -60,7 +61,7 @@ export default function Venues() {
         </div>
       </Section>
 
-      <Section className="bg-white" id="partner-spaces">
+      <Section tone="white" id="partner-spaces">
         <SectionHeading eyebrow="Réseau" title="Le réseau d’Espaces Partenaires Terra Numerica" intro="Un Espace Partenaire est un lieu, avec son territoire d’action, géré par une structure comme un établissement scolaire, une association ou une médiathèque, et chargé d’y mener des activités régulières de médiation scientifique. Terra Numerica en compte 26." />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {depts.map((d, i) => (
@@ -119,7 +120,7 @@ export default function Venues() {
         </div>
       </Section>
 
-      <CtaBand title={<>Et si le Science Tour passait <span className="text-gradient">chez vous</span> ?</>} text="Collectivités, associations, établissements : construisons ensemble un projet pour votre territoire.">
+      <CtaBand title={<>Et si le Science Tour passait <span className={effects.textGradient}>chez vous</span> ?</>} text="Collectivités, associations, établissements : construisons ensemble un projet pour votre territoire.">
         <Button href={`mailto:${site.email}?subject=Science%20Tour`}>Proposer mon territoire</Button>
       </CtaBand>
     </>

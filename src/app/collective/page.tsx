@@ -9,6 +9,7 @@ import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Le collectif",
@@ -28,7 +29,7 @@ export default function Collective() {
     <>
       <PageHero
         eyebrow="Le collectif"
-        title={<>Une centaine de passionné(e)s, <span className="text-gradient">et pourquoi pas vous ?</span></>}
+        title={<>Une centaine de passionné(e)s, <span className={effects.textGradient}>et pourquoi pas vous ?</span></>}
         intro="Terra Numerica est porté par une centaine de membres et une cinquantaine de partenaires et financeurs."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Rejoindre le collectif</Button>
@@ -62,7 +63,7 @@ export default function Collective() {
         </div>
       </Section>
 
-      <Section className="bg-white">
+      <Section tone="white">
         <SectionHeading eyebrow="Le collectif en détail" title="Qui fait Terra Numerica ?" />
         <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {pages.map(({ Icon, href, title, text }, i) => (
@@ -83,7 +84,7 @@ export default function Collective() {
         </ul>
       </Section>
 
-      <CtaBand title={<>Une idée d’atelier ? <span className="text-gradient">Parlons-en.</span></>}>
+      <CtaBand title={<>Une idée d’atelier ? <span className={effects.textGradient}>Parlons-en.</span></>}>
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Écrire à l’équipe</Button>
       </CtaBand>
     </>

@@ -7,6 +7,7 @@ import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { jobs, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Offres d’emploi",
@@ -19,7 +20,7 @@ export default function Jobs() {
     <>
       <PageHero
         eyebrow="Offres d’emploi"
-        title={<>Travailler à <span className="text-gradient">Terra Numerica</span></>}
+        title={<>Travailler à <span className={effects.textGradient}>Terra Numerica</span></>}
         intro="Nous vous invitons à envoyer vos candidatures spontanées à contact@terra-numerica.org."
       >
         <Button href={spontaneous}>Candidature spontanée</Button>
@@ -59,7 +60,7 @@ export default function Jobs() {
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Envie de nous rejoindre ? <span className="text-gradient">Écrivez-nous.</span></>}>
+      <CtaBand title={<>Envie de nous rejoindre ? <span className={effects.textGradient}>Écrivez-nous.</span></>}>
         <Button href={spontaneous}>Candidature spontanée</Button>
         <Button href="/collective" variant="secondary">Devenir membre bénévole</Button>
       </CtaBand>

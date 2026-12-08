@@ -8,6 +8,9 @@ import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, stats } from "@/content/site";
+import effects from "@/styles/effects.module.css";
+import { cx } from "@/lib/cx";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Terra Numerica en chiffres",
@@ -19,26 +22,26 @@ export default function KeyFigures() {
     <>
       <PageHero
         eyebrow="Terra Numerica en chiffres"
-        title={<>Depuis 2018, <span className="text-gradient">172 000 personnes</span> sensibilisées ou formées</>}
+        title={<>Depuis 2018, <span className={effects.textGradient}>172 000 personnes</span> sensibilisées ou formées</>}
         intro="Au numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
       />
 
       <Section>
-        <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <dl className={styles.stats}>
           {stats.map((s, i) => (
-            <Reveal key={s.label} delay={i * 0.06} className="rounded-3xl bg-white p-7 ring-1 ring-tn-navy/10">
-              <dt className="sr-only">{s.label}</dt>
+            <Reveal key={s.label} delay={i * 0.06} className={styles.stat}>
+              <dt className={effects.srOnly}>{s.label}</dt>
               <dd>
-                <Counter value={s.value} suffix={s.suffix} className="text-5xl font-bold text-gradient" />
-                <p className="mt-2 text-sm text-tn-muted">{s.label}</p>
+                <Counter value={s.value} suffix={s.suffix} className={cx(styles.statValue, effects.textGradient)} />
+                <p className={styles.statLabel}>{s.label}</p>
               </dd>
             </Reveal>
           ))}
         </dl>
       </Section>
 
-      <Section className="bg-white">
-        <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.3fr]">
+      <Section tone="white">
+        <div className={styles.split}>
           <SectionHeading
             eyebrow="Sur le terrain"
             title="En Région Sud et sur tout le territoire"
@@ -50,7 +53,7 @@ export default function KeyFigures() {
         </div>
       </Section>
 
-      <CtaBand title={<>Et si le prochain lieu, <span className="text-gradient">c’était chez vous</span> ?</>}>
+      <CtaBand title={<>Et si le prochain lieu, <span className={effects.textGradient}>c’était chez vous</span> ?</>}>
         <Button href="/offers">Découvrir nos offres</Button>
         <Button href="/venues" variant="secondary">Nos Espaces de Culture Numérique</Button>
       </CtaBand>

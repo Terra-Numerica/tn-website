@@ -1,0 +1,41 @@
+.body {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+}
+
+.skipLink {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skipLink:focus {
+  position: fixed;
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  border-radius: 9999px;
+  background-color: var(--tn-yellow);
+  padding: 0.5rem 1rem;
+  color: var(--tn-navy);
+}
+
+.headerFallback {
+  position: fixed;
+  inset-inline: 0;
+  top: 0;
+  z-index: 50;
+  height: 4.5rem;
+}
+
+.main {
+  flex: 1;
+}

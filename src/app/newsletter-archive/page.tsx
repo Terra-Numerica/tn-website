@@ -6,6 +6,9 @@ import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { letterArchive } from "@/content/archives";
 import { site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
+import { cx } from "@/lib/cx";
+import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "La lettre Terra Numerica",
@@ -17,14 +20,14 @@ export default function NewsletterArchive() {
     <>
       <PageHero
         eyebrow="Médias"
-        title={<>La lettre <span className="text-gradient">Terra Numerica</span></>}
+        title={<>La lettre <span className={effects.textGradient}>Terra Numerica</span></>}
         intro={`Agenda, nouveaux ateliers, coulisses de la recherche : ${letterArchive.length} lettres depuis décembre 2020.`}
       >
         <Button href={site.newsletterUrl}>S’abonner à la lettre</Button>
       </PageHero>
 
       <Section>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className={styles.letters}>
           {letterArchive.map((l, i) => {
             const latest = i === 0;
             return (
@@ -33,14 +36,12 @@ export default function NewsletterArchive() {
                   href={l.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`group flex h-full flex-col rounded-3xl p-6 ring-1 transition hover:-translate-y-1 ${
-                    latest ? "bg-tn-navy text-white ring-white/10" : "bg-white text-tn-navy ring-tn-navy/10"
-                  }`}
+                  className={cx(styles.letter, latest && styles.letterLatest)}
                 >
-                  <FileText className={`size-6 ${latest ? "text-tn-yellow" : "text-tn-blue"}`} aria-hidden />
-                  {latest && <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-tn-yellow">Dernière lettre</p>}
-                  <p className={`${latest ? "mt-1" : "mt-4"} font-semibold`}>{l.label}</p>
-                  <span className={`mt-auto pt-4 text-sm font-semibold ${latest ? "text-tn-yellow" : "text-tn-green"}`}>
+                  <FileText className={styles.letterIcon} aria-hidden />
+                  {latest && <p className={styles.latestLabel}>Dernière lettre</p>}
+                  <p className={styles.letterTitle}>{l.label}</p>
+                  <span className={styles.letterAction}>
                     {l.url.endsWith(".pdf") ? "Lire le PDF →" : "Lire la lettre →"}
                   </span>
                 </a>

@@ -1,0 +1,97 @@
+.rise {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+  mask-image: linear-gradient(to bottom, #000 55%, transparent 95%);
+}
+
+.planet {
+  position: absolute;
+  top: 12%;
+  right: -10rem;
+  width: 30rem;
+  height: 30rem;
+}
+
+.ring {
+  position: absolute;
+  top: calc(12% - 6rem);
+  right: -16rem;
+  width: 42rem;
+  height: 42rem;
+  border: 1px dashed rgb(26 24 45 / 15%);
+  border-radius: 9999px;
+}
+
+.image {
+  object-fit: contain;
+}
+
+.orbit {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: -10;
+  display: none;
+}
+
+.orbitSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.traveler {
+  position: absolute;
+  width: 3.5rem;
+  height: 3.5rem;
+  translate: -50% -50%;
+}
+
+.travelerGlow {
+  position: absolute;
+  inset: -40%;
+  border-radius: 9999px;
+  background-image: var(--tn-gradient);
+  opacity: 0.4;
+  filter: blur(40px);
+}
+
+.travelerSpin {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.travelerImage {
+  object-fit: contain;
+  filter: drop-shadow(0 10px 30px rgba(36, 161, 235, 0.5));
+}
+
+@media (min-width: 40rem) {
+  .planet {
+    right: -6rem;
+    width: 38rem;
+    height: 38rem;
+  }
+
+  .ring {
+    right: -12rem;
+    width: 50rem;
+    height: 50rem;
+  }
+
+  .traveler {
+    width: 5rem;
+    height: 5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .orbit {
+    display: block;
+  }
+}

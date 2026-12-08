@@ -9,6 +9,7 @@ import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { calendar, pageVideos, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Offre pour le grand public",
@@ -20,7 +21,7 @@ export default function PublicOffer() {
     <>
       <PageHero
         eyebrow="Offre pour le grand public"
-        title={<>Vivez l’expérience du numérique <span className="text-gradient">chaque premier samedi du mois</span></>}
+        title={<>Vivez l’expérience du numérique <span className={effects.textGradient}>chaque premier samedi du mois</span></>}
         intro="Le rendez-vous de divertissement et de partage autour du numérique à Terra Numerica Sophia. Jeune explorateur (dès 7 ans), jeune adulte, particulier ou professionnel : expérimentez le numérique à travers son histoire, ses fondements, ses enjeux, ses applications et ses innovations."
       >
         <Button href="/calendar">Agenda 2026-2027</Button>
@@ -47,7 +48,7 @@ export default function PublicOffer() {
         <p className="mt-6 text-sm text-tn-muted">Les inscriptions ouvrent environ un mois avant chaque date.</p>
       </Section>
 
-      <Section className="bg-white">
+      <Section tone="white">
         <SectionHeading eyebrow="Au programme cette saison" title="Un thème, une aventure" />
         <ul className="mt-12 flex flex-wrap gap-3">
           {calendar.map((m, i) => (
@@ -88,7 +89,7 @@ export default function PublicOffer() {
         </Reveal>
       </Section>
 
-      <CtaBand title={<>On vous garde <span className="text-gradient">une place</span> ?</>} text="Écrivez-nous en indiquant le nom et le prénom de chaque participant.">
+      <CtaBand title={<>On vous garde <span className={effects.textGradient}>une place</span> ?</>} text="Écrivez-nous en indiquant le nom et le prénom de chaque participant.">
         <Button href="/contact">Réserver</Button>
         <Button href={site.newsletterUrl} variant="secondary">Recevoir l’agenda</Button>
       </CtaBand>

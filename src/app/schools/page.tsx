@@ -8,6 +8,7 @@ import { CheckList, FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { flagshipEvents, pagePlaylists, pageVideos, schoolModules, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Écoles & jeunes",
@@ -21,7 +22,7 @@ export default function Schools() {
     <>
       <PageHero
         eyebrow="Écoles & jeunes"
-        title={<>La sortie scolaire dont vos élèves <span className="text-gradient">parleront toute l’année</span></>}
+        title={<>La sortie scolaire dont vos élèves <span className={effects.textGradient}>parleront toute l’année</span></>}
         intro="De la primaire au supérieur, mais aussi pour les centres de loisirs et le périscolaire. Chez nous à Sophia Antipolis, ou directement dans votre établissement."
       >
         <Button href={`mailto:${site.email}?subject=Visite%20scolaire`}>Réserver une visite</Button>
@@ -55,7 +56,7 @@ export default function Schools() {
         </Reveal>
       </Section>
 
-      <Section id="internships" className="bg-white">
+      <Section id="internships" tone="white">
         <SectionHeading eyebrow="Stages d’observation" title="Une semaine dans les coulisses de la recherche" />
         <div className="mt-14 grid gap-5 lg:grid-cols-2">
           <Reveal>
@@ -122,7 +123,7 @@ export default function Schools() {
         </ol>
       </Section>
 
-      <CtaBand title={<>On prépare la visite <span className="text-gradient">ensemble</span> ?</>} text="Dites-nous le niveau, l’effectif et vos envies. On vous propose un parcours sur mesure.">
+      <CtaBand title={<>On prépare la visite <span className={effects.textGradient}>ensemble</span> ?</>} text="Dites-nous le niveau, l’effectif et vos envies. On vous propose un parcours sur mesure.">
         <Button href={`mailto:${site.email}?subject=Visite%20scolaire`}>Contacter l’équipe</Button>
         <Button href="/resources" variant="secondary"><Sparkles className="size-4" aria-hidden />Ressources pour la classe</Button>
       </CtaBand>

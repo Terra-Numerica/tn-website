@@ -7,6 +7,8 @@ import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { videoArchive } from "@/content/archives";
 import { site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
+import layout from "@/styles/layout.module.css";
 
 export const metadata: Metadata = {
   title: "Vidéothèque",
@@ -20,7 +22,7 @@ export default function VideoLibrary() {
     <>
       <PageHero
         eyebrow="Médias"
-        title={<>La <span className="text-gradient">vidéothèque</span></>}
+        title={<>La <span className={effects.textGradient}>vidéothèque</span></>}
         intro="Les vidéos de nos actions marquantes : samedis spéciaux, Fête de la science, visites scolaires, formations."
       >
         <Button href={youtube}>Notre chaîne YouTube</Button>
@@ -28,7 +30,7 @@ export default function VideoLibrary() {
 
       {featured?.youtubeId && (
         <Section flush="bottom">
-          <Reveal className="mx-auto max-w-4xl">
+          <Reveal className={layout.narrow}>
             <p className="mb-4 text-sm font-semibold uppercase tracking-[0.14em] text-tn-green">Dernière vidéo · {featured.date}</p>
             <YouTubeLite id={featured.youtubeId} title={featured.title} />
           </Reveal>

@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageVideos, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
+import layout from "@/styles/layout.module.css";
 
 export const metadata: Metadata = {
   title: "L’équipe de coordination",
@@ -17,17 +19,17 @@ export default function Coordination() {
     <>
       <PageHero
         eyebrow="Le collectif"
-        title={<>L’équipe de <span className="text-gradient">coordination</span></>}
+        title={<>L’équipe de <span className={effects.textGradient}>coordination</span></>}
         intro="Elle anime le consortium, ses partenaires et ses groupes de travail."
       />
 
       <Section>
-        <Reveal className="mx-auto max-w-4xl">
+        <Reveal className={layout.narrow}>
           <YouTubeLite id={pageVideos.coordination} title="L’équipe de coordination de Terra Numerica" />
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Une question pour <span className="text-gradient">l’équipe</span> ?</>}>
+      <CtaBand title={<>Une question pour <span className={effects.textGradient}>l’équipe</span> ?</>}>
         <Button href={`mailto:${site.email}`}>{site.email}</Button>
       </CtaBand>
     </>

@@ -9,6 +9,7 @@ import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, partners, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Partenaires et financeurs",
@@ -21,7 +22,7 @@ export default function Partners() {
     <>
       <PageHero
         eyebrow="Partenaires et financeurs"
-        title={<>Un consortium fédérateur, <span className="text-gradient">cinquante partenaires</span></>}
+        title={<>Un consortium fédérateur, <span className={effects.textGradient}>cinquante partenaires</span></>}
         intro="Porté par le CNRS, Inria et Université Côte d’Azur, Terra Numerica regroupe l’Éducation nationale et cinquante partenaires : laboratoires de recherche, organismes d’enseignement supérieur et de recherche, entreprises, collectivités territoriales, fondations, associations, projets de médiation scientifique, institut de formation des professeurs…"
       >
         <Button href={mail}>Devenir partenaire</Button>
@@ -45,7 +46,7 @@ export default function Partners() {
         </div>
       </Section>
 
-      <Section className="bg-white">
+      <Section tone="white">
         <SectionHeading eyebrow="Des partenariats structurants" title="Dialoguer avec le grand public, créer de nouvelles ressources" intro="Nous proposons des partenariats structurants pour nouer le dialogue avec le grand public autour de cas d’usage, et créer de nouvelles ressources ludiques autour des recherches et des innovations des territoires." />
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
           <FeatureCard Icon={Rocket} title="Préparer vos futurs talents">Stages de 2nde, forums métiers, rencontres : vous inspirez la relève, filles et garçons.</FeatureCard>
@@ -66,7 +67,7 @@ export default function Partners() {
         <p className="mt-6 text-sm text-tn-muted">Les modalités (convention, contreparties, cadre fiscal) sont étudiées au cas par cas avec nos établissements porteurs.</p>
       </Section>
 
-      <Section className="bg-tn-navy text-white" id="partners">
+      <Section tone="navy" id="partners">
         <SectionHeading dark eyebrow="Ils construisent Terra Numerica avec nous" title="Nos partenaires et nos financeurs" />
         <div className="mt-12 grid gap-6 lg:grid-cols-2">
           <Reveal>
@@ -87,7 +88,7 @@ export default function Partners() {
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Construisons <span className="text-gradient">ensemble</span> la suite</>} text="Un premier échange de 30 minutes suffit pour imaginer le partenariat qui vous ressemble.">
+      <CtaBand title={<>Construisons <span className={effects.textGradient}>ensemble</span> la suite</>} text="Un premier échange de 30 minutes suffit pour imaginer le partenariat qui vous ressemble.">
         <Button href={mail}>Contacter l’équipe</Button>
       </CtaBand>
     </>

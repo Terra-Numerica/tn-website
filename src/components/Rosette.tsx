@@ -17,6 +17,9 @@ import {
 } from "@/components/icons";
 import { domains, skills, type Domain } from "@/content/rosette";
 import { site } from "@/content/site";
+import { cx } from "@/lib/cx";
+import effects from "@/styles/effects.module.css";
+import styles from "./Rosette.module.css";
 
 const icons: Record<string, Icon> = {
   maths: Sigma,
@@ -124,10 +127,10 @@ export function Rosette() {
   const focusDomain = hovered ?? sel;
 
   return (
-    <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:items-start lg:gap-14">
+    <div className={styles.layout}>
       {/* ───── Rosette ───── */}
-      <div className="relative lg:sticky lg:top-24">
-        <div className="mb-5 flex items-center justify-center gap-1 rounded-full bg-white p-1 text-sm font-semibold ring-1 ring-tn-navy/10 sm:mx-auto sm:w-max">
+      <div className={styles.chartColumn}>
+        <div className={styles.modeSwitch}>
           {[
             { v: false, l: "Vue simple" },
             { v: true, l: "Vue complète" },
@@ -137,17 +140,17 @@ export function Rosette() {
               type="button"
               aria-pressed={full === o.v}
               onClick={() => setFull(o.v)}
-              className={`relative flex-1 rounded-full px-5 py-2 transition sm:flex-none ${full === o.v ? "text-white" : "text-tn-muted hover:text-tn-navy"}`}
+              className={cx(styles.mode, full === o.v && styles.modeSelected)}
             >
-              {full === o.v && <motion.span layoutId="rosette-mode" className="absolute inset-0 rounded-full bg-tn-navy" />}
-              <span className="relative">{o.l}</span>
+              {full === o.v && <motion.span layoutId="rosette-mode" className={styles.modePill} />}
+              <span className={styles.modeLabel}>{o.l}</span>
             </button>
           ))}
         </div>
 
-        <div className="relative mx-auto aspect-square w-full max-w-[560px]">
-          <div className="absolute inset-[18%] rounded-full bg-tn-gradient opacity-25 blur-3xl" aria-hidden />
-          <svg viewBox="-260 -260 520 520" className="relative h-full w-full overflow-visible" role="group" aria-label="Rosette thématique Terra Numerica">
+        <div className={styles.chart}>
+          <div className={styles.chartGlow} aria-hidden />
+          <svg viewBox="-260 -260 520 520" className={styles.chartSvg} role="group" aria-label="Rosette thématique Terra Numerica">
             <defs>
               {skills.map((s, i) => {
                 const a0 = i * 90 + 4;
@@ -177,7 +180,7 @@ export function Rosette() {
                           initial={false}
                           animate={{ opacity: visible ? (dim ? 0.25 : 1) : 0.14 }}
                           transition={{ duration: 0.4, delay: visible && isSel ? 0.15 + j * 0.05 : 0 }}
-                          className="cursor-pointer"
+                          className={styles.clickable}
                           onClick={() => selectFromWheel(s.d.id)}
                           onMouseEnter={() => (isSel ? setHoverTheme(t.id) : setHoverDomain(s.d.id))}
                           onMouseLeave={() => (setHoverTheme(null), setHoverDomain(null))}
@@ -198,7 +201,7 @@ export function Rosette() {
                       onMouseLeave={() => setHoverDomain(null)}
                       onFocus={() => setHoverDomain(s.d.id)}
                       onBlur={() => setHoverDomain(null)}
-                      className="cursor-pointer outline-none [&:focus-visible>path]:stroke-tn-yellow [&:focus-visible>path]:stroke-[4]"
+                      className={styles.focusable}
                     >
                       <motion.path
                         fill={s.d.color}
@@ -237,7 +240,7 @@ export function Rosette() {
           </svg>
 
           {/* Texte du cœur (HTML pour la lisibilité) */}
-          <div className="pointer-events-none absolute left-1/2 top-1/2 grid w-[29%] -translate-x-1/2 -translate-y-1/2 place-items-center text-center">
+          <div className={styles.core}>
             <AnimatePresence mode="wait">
               <motion.div
                 key={themeHovered?.id ?? focusDomain?.d.id ?? "motto"}
@@ -247,20 +250,20 @@ export function Rosette() {
                 transition={{ duration: 0.2 }}
               >
                 {themeHovered ? (
-                  <p className="text-[clamp(0.6rem,2.4vw,0.95rem)] font-semibold leading-tight text-tn-navy">{themeHovered.label}</p>
+                  <p className={styles.coreThemeLabel}>{themeHovered.label}</p>
                 ) : focusDomain ? (
                   <>
-                    <p className="text-[clamp(0.6rem,2.4vw,0.95rem)] font-bold leading-tight" style={{ color: focusDomain.d.color }}>
+                    <p className={styles.coreDomainName} style={{ color: focusDomain.d.color }}>
                       {focusDomain.d.label}
                     </p>
-                    <p className="mt-1 text-[clamp(0.5rem,1.8vw,0.75rem)] text-tn-muted">{focusDomain.d.themes.length} thématiques</p>
+                    <p className={styles.coreCount}>{focusDomain.d.themes.length} thématiques</p>
                   </>
                 ) : (
                   <>
-                    <p className="text-[clamp(0.55rem,2.2vw,0.9rem)] font-bold leading-tight text-tn-navy">
-                      Les sciences du numérique <span className="text-gradient">à portée de main&nbsp;!</span>
+                    <p className={styles.coreMotto}>
+                      Les sciences du numérique <span className={effects.textGradient}>à portée de main&nbsp;!</span>
                     </p>
-                    <p className="mt-1 hidden text-[clamp(0.5rem,1.5vw,0.68rem)] font-medium text-tn-green sm:block">
+                    <p className={styles.coreHashtags}>
                       #DémarcheScientifique
                       <br />
                       #Compétences21eSiècle
@@ -278,9 +281,9 @@ export function Rosette() {
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0 }}
-              className="mt-4 flex items-center justify-center gap-2 text-sm text-tn-muted"
+              className={styles.hint}
             >
-              <MousePointerClick className="size-4 text-tn-green" aria-hidden />
+              <MousePointerClick className={styles.hintIcon} aria-hidden />
               Cliquez sur un domaine pour découvrir ses ateliers
             </motion.p>
           )}
@@ -288,21 +291,21 @@ export function Rosette() {
       </div>
 
       {/* ───── Panneau ───── */}
-      <div id="rosette-panel" className="min-h-[28rem] scroll-mt-24" aria-live="polite">
+      <div id="rosette-panel" className={styles.panel} aria-live="polite">
         <AnimatePresence mode="wait">
           {!sel ? (
             <motion.div key="intro" initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.35 }}>
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-tn-green">Notre offre d’ateliers</p>
-              <h3 className="mt-3 text-2xl font-bold leading-tight text-tn-navy sm:text-3xl">
+              <p className={styles.eyebrow}>Notre offre d’ateliers</p>
+              <h3 className={cx(styles.panelTitle, styles.introTitle)}>
                 7 domaines, {total} thématiques,
                 <br />
-                <span className="text-gradient">un seul principe : jouer pour comprendre.</span>
+                <span className={effects.textGradient}>un seul principe : jouer pour comprendre.</span>
               </h3>
-              <p className="mt-4 leading-relaxed text-tn-muted">
+              <p className={styles.introText}>
                 Des fondements aux applications et aux grands enjeux. Chaque atelier développe 4 compétences clés : communication,
                 collaboration, créativité et esprit critique.
               </p>
-              <ul className="mt-7 grid gap-2 sm:grid-cols-2">
+              <ul className={styles.domainList}>
                 {segs.map(({ d }) => {
                   const I = icons[d.id];
                   return (
@@ -312,16 +315,16 @@ export function Rosette() {
                         onClick={() => select(d.id)}
                         onMouseEnter={() => setHoverDomain(d.id)}
                         onMouseLeave={() => setHoverDomain(null)}
-                        className="group flex w-full items-center gap-3 rounded-2xl bg-white p-3 text-left ring-1 ring-tn-navy/10 transition hover:ring-tn-navy/30"
+                        className={styles.domainButton}
                       >
-                        <span className="grid size-9 shrink-0 place-items-center rounded-xl text-white" style={{ background: d.color }}>
-                          <I className="size-4" aria-hidden />
+                        <span className={styles.swatch} style={{ background: d.color }}>
+                          <I className={styles.swatchIcon} aria-hidden />
                         </span>
-                        <span className="min-w-0 flex-1">
-                          <span className="block text-sm font-semibold leading-snug text-tn-navy">{d.label}</span>
-                          <span className="text-xs text-tn-muted">{d.themes.length} thématiques</span>
+                        <span className={styles.domainText}>
+                          <span className={styles.domainName}>{d.label}</span>
+                          <span className={styles.domainCount}>{d.themes.length} thématiques</span>
                         </span>
-                        <ArrowRight className="size-4 text-tn-muted transition group-hover:translate-x-0.5 group-hover:text-tn-navy" aria-hidden />
+                        <ArrowRight className={styles.domainArrow} aria-hidden />
                       </button>
                     </li>
                   );
@@ -330,36 +333,36 @@ export function Rosette() {
             </motion.div>
           ) : (
             <motion.div key={sel.d.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -20 }} transition={{ duration: 0.35 }}>
-              <div className="flex items-center justify-between gap-3">
-                <button type="button" onClick={() => select(null)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-tn-muted hover:text-tn-navy">
-                  <ArrowLeft className="size-4" aria-hidden /> Vue d’ensemble
+              <div className={styles.detailHeader}>
+                <button type="button" onClick={() => select(null)} className={styles.backButton}>
+                  <ArrowLeft className={styles.smallIcon} aria-hidden /> Vue d’ensemble
                 </button>
-                <div className="flex gap-1.5">
-                  <button type="button" aria-label="Domaine précédent" onClick={() => step(-1)} className="grid size-9 place-items-center rounded-full bg-white ring-1 ring-tn-navy/10 hover:ring-tn-navy/30">
-                    <ArrowLeft className="size-4" aria-hidden />
+                <div className={styles.stepper}>
+                  <button type="button" aria-label="Domaine précédent" onClick={() => step(-1)} className={styles.stepButton}>
+                    <ArrowLeft className={styles.smallIcon} aria-hidden />
                   </button>
-                  <button type="button" aria-label="Domaine suivant" onClick={() => step(1)} className="grid size-9 place-items-center rounded-full bg-white ring-1 ring-tn-navy/10 hover:ring-tn-navy/30">
-                    <ArrowRight className="size-4" aria-hidden />
+                  <button type="button" aria-label="Domaine suivant" onClick={() => step(1)} className={styles.stepButton}>
+                    <ArrowRight className={styles.smallIcon} aria-hidden />
                   </button>
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center gap-4">
+              <div className={styles.detailTitle}>
                 {(() => {
                   const I = icons[sel.d.id];
                   return (
-                    <span className="grid size-14 shrink-0 place-items-center rounded-2xl text-white shadow-lg" style={{ background: sel.d.color }}>
-                      <I className="size-7" aria-hidden />
+                    <span className={styles.domainBadge} style={{ background: sel.d.color }}>
+                      <I className={styles.domainBadgeIcon} aria-hidden />
                     </span>
                   );
                 })()}
                 <div>
-                  <h3 className="text-2xl font-bold leading-tight text-tn-navy sm:text-3xl">{sel.d.label}</h3>
-                  <p className="mt-1 text-tn-muted">{sel.d.pitch}</p>
+                  <h3 className={styles.panelTitle}>{sel.d.label}</h3>
+                  <p className={styles.domainPitch}>{sel.d.pitch}</p>
                 </div>
               </div>
 
-              <ul className="mt-7 grid gap-2.5">
+              <ul className={styles.themes}>
                 {sel.d.themes.map((t, i) => (
                   <motion.li
                     key={t.id}
@@ -368,18 +371,18 @@ export function Rosette() {
                     transition={{ delay: 0.1 + i * 0.06 }}
                     onMouseEnter={() => setHoverTheme(t.id)}
                     onMouseLeave={() => setHoverTheme(null)}
-                    className="group rounded-2xl bg-white p-4 ring-1 ring-tn-navy/10 transition hover:ring-2"
-                    style={{ ["--tw-ring-color" as string]: hoverTheme === t.id ? sel.d.color : undefined }}
+                    className={styles.theme}
+                    style={{ ["--accent" as string]: sel.d.color }}
                   >
-                    <div className="flex items-start gap-3">
-                      <span className="mt-1.5 size-2.5 shrink-0 rounded-full" style={{ background: sel.d.color }} aria-hidden />
-                      <div className="min-w-0 flex-1">
-                        <p className="font-semibold text-tn-navy">{t.label}</p>
-                        <p className="mt-0.5 text-sm text-tn-muted">{t.pitch}</p>
+                    <div className={styles.themeRow}>
+                      <span className={styles.themeDot} style={{ background: sel.d.color }} aria-hidden />
+                      <div className={styles.themeText}>
+                        <p className={styles.themeName}>{t.label}</p>
+                        <p className={styles.themePitch}>{t.pitch}</p>
                       </div>
                       <a
                         href={`mailto:${site.email}?subject=${encodeURIComponent(`Atelier ${t.label}`)}`}
-                        className="shrink-0 self-center rounded-full px-3 py-1.5 text-xs font-semibold text-tn-navy ring-1 ring-tn-navy/15 transition hover:bg-tn-yellow hover:ring-tn-yellow"
+                        className={styles.themeAsk}
                       >
                         Demander
                       </a>
@@ -390,11 +393,11 @@ export function Rosette() {
 
               <a
                 href={`mailto:${site.email}?subject=${encodeURIComponent(`Ateliers ${sel.d.label}`)}`}
-                className="mt-6 inline-flex items-center gap-2 rounded-full bg-tn-navy px-6 py-3 text-sm font-semibold text-white transition hover:bg-tn-navy-3"
+                className={styles.workshopLink}
               >
-                Organiser un atelier {sel.d.label} <ArrowRight className="size-4" aria-hidden />
+                Organiser un atelier {sel.d.label} <ArrowRight className={styles.smallIcon} aria-hidden />
               </a>
-              <p className="mt-3 text-xs text-tn-muted">Pour une classe, une équipe ou un événement, chez nous ou chez vous.</p>
+              <p className={styles.note}>Pour une classe, une équipe ou un événement, chez nous ou chez vous.</p>
             </motion.div>
           )}
         </AnimatePresence>
@@ -409,7 +412,7 @@ function DomainLabel({ seg, rotation }: { seg: Seg; rotation: number }) {
   const I = icons[seg.d.id];
   const words = seg.d.short.split(" ");
   return (
-    <g transform={`translate(${f(x)} ${f(y)}) rotate(${f(-rotation)})`} className="pointer-events-none">
+    <g transform={`translate(${f(x)} ${f(y)}) rotate(${f(-rotation)})`} className={styles.passive}>
         <I x={-10} y={-24} width={20} height={20} color="#fff" strokeWidth={2} />
         <text y={10} textAnchor="middle" fontSize={Math.max(...words.map((w) => w.length)) > 11 ? 9.5 : 12} fontWeight={600} fill="#fff">
           {words.length > 1 && seg.d.short.length > 12 ? (

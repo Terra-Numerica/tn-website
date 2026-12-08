@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/Button";
 import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageVideos, resources, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Ressources ludiques",
@@ -20,7 +21,7 @@ export default function Resources() {
     <>
       <PageHero
         eyebrow="Ressources ludiques"
-        title={<>Tout ce qu’on crée, <span className="text-gradient">on le partage</span></>}
+        title={<>Tout ce qu’on crée, <span className={effects.textGradient}>on le partage</span></>}
         intro="Créées au sein du Lab Créativité, nos ressources ludiques permettent de découvrir, explorer et expérimenter le numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
       >
         <Button href={site.portalUrl}>Ouvrir le portail</Button>
@@ -46,7 +47,7 @@ export default function Resources() {
         </Reveal>
       </Section>
 
-      <Section className="bg-white">
+      <Section tone="white">
         <div className="grid gap-5 lg:grid-cols-3">
           <FeatureCard Icon={Hammer} title="Trophée des Makers du numérique" kicker="Avec Telecom Valley · sponsor Orange">
             Chaque année, des équipes de 3 à 5 personnes fabriquent au SoFAB l’atelier de médiation de demain : IA, quantique, blockchain, santé, robotique, machine de Turing…
@@ -63,7 +64,7 @@ export default function Resources() {
 
       <RosetteSection />
 
-      <CtaBand title={<>Envie de <span className="text-gradient">créer avec nous</span> ?</>} text="Rejoignez un groupe de travail ou proposez votre propre atelier.">
+      <CtaBand title={<>Envie de <span className={effects.textGradient}>créer avec nous</span> ?</>} text="Rejoignez un groupe de travail ou proposez votre propre atelier.">
         <Button href="/lab">Le Lab Créativité</Button>
         <Button href="/collective" variant="secondary">Rejoindre le collectif</Button>
       </CtaBand>

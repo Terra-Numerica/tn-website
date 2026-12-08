@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageVideos, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
+import layout from "@/styles/layout.module.css";
 
 export const metadata: Metadata = {
   title: "Les membres passionné(e)s",
@@ -17,7 +19,7 @@ export default function Members() {
     <>
       <PageHero
         eyebrow="Le collectif"
-        title={<>Les membres du collectif <span className="text-gradient">Terra Numerica</span></>}
+        title={<>Les membres du collectif <span className={effects.textGradient}>Terra Numerica</span></>}
         intro="Chercheurs, enseignants, étudiants, ingénieurs, médiateurs : une centaine de membres créent et animent nos ateliers."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Devenir membre</Button>
@@ -25,12 +27,12 @@ export default function Members() {
       </PageHero>
 
       <Section>
-        <Reveal className="mx-auto max-w-4xl">
+        <Reveal className={layout.narrow}>
           <YouTubeLite id={pageVideos.members} title="Les membres du collectif Terra Numerica" />
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Envie de <span className="text-gradient">vous impliquer</span> ?</>} text="Écrivez-nous pour rejoindre le collectif, ou inscrivez-vous à la liste de diffusion.">
+      <CtaBand title={<>Envie de <span className={effects.textGradient}>vous impliquer</span> ?</>} text="Écrivez-nous pour rejoindre le collectif, ou inscrivez-vous à la liste de diffusion.">
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Écrire à l’équipe</Button>
         <Button href={site.newsletterUrl} variant="secondary">Liste de diffusion</Button>
       </CtaBand>

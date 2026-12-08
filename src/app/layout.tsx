@@ -4,6 +4,7 @@ import { Poppins } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "./globals.css";
+import styles from "./layout.module.css";
 
 const poppins = Poppins({
   variable: "--font-poppins",
@@ -35,18 +36,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="fr" className={`${poppins.variable} antialiased`}>
-      <body className="flex min-h-dvh flex-col">
-        <a
-          href="#content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-tn-yellow focus:px-4 focus:py-2 focus:text-tn-navy"
-        >
+      <body className={styles.body}>
+        <a href="#content" className={styles.skipLink}>
           Aller au contenu
         </a>
         {/* Le menu lit l'URL courante : sur les routes dynamiques, il arrive en streaming. */}
-        <Suspense fallback={<div className="fixed inset-x-0 top-0 z-50 h-18" aria-hidden />}>
+        <Suspense fallback={<div className={styles.headerFallback} aria-hidden />}>
           <Header />
         </Suspense>
-        <main id="content" className="flex-1">
+        <main id="content" className={styles.main}>
           {children}
         </main>
         <Footer />

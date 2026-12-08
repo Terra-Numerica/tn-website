@@ -1,0 +1,53 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  min-height: 80dvh;
+  place-items: center;
+  overflow: hidden;
+  background-color: var(--tn-navy);
+  padding: 6rem 1rem 0;
+  text-align: center;
+  color: #fff;
+}
+
+.canvas {
+  opacity: 0.6;
+}
+
+.content {
+  position: relative;
+}
+
+.code {
+  font-size: 6rem;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.title {
+  margin-top: 1rem;
+  font-size: 1.5rem;
+  line-height: calc(2 / 1.5);
+  font-weight: 700;
+}
+
+.text {
+  margin-top: 0.75rem;
+  color: rgb(255 255 255 / 70%);
+}
+
+.action {
+  margin-top: 2rem;
+}
+
+@media (min-width: 40rem) {
+  .code {
+    font-size: 8rem;
+  }
+
+  .title {
+    font-size: 1.875rem;
+    line-height: calc(2.25 / 1.875);
+  }
+}

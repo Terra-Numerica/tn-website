@@ -9,6 +9,7 @@ import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, site } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Nos offres",
@@ -44,7 +45,7 @@ export default function Offers() {
     <>
       <PageHero
         eyebrow="Nos offres"
-        title={<>Des offres pédagogiques <span className="text-gradient">pour tous les publics</span></>}
+        title={<>Des offres pédagogiques <span className={effects.textGradient}>pour tous les publics</span></>}
         intro="Pour découvrir, explorer et expérimenter le numérique de manière ludique, de la découverte à la formation."
       >
         <Button href={`mailto:${site.email}`}>Une question ? Une demande ?</Button>
@@ -77,7 +78,7 @@ export default function Offers() {
         </Reveal>
       </Section>
 
-      <Section className="bg-white">
+      <Section tone="white">
         <SectionHeading eyebrow="Dispositifs spécifiques" title="Ils complètent notre offre" />
         <div className="mt-12 grid gap-5 lg:grid-cols-2">
           <FeatureCard Icon={Truck} title="Le Science Tour Terra Numerica" kicker="Sur tout le territoire">
@@ -91,7 +92,7 @@ export default function Offers() {
         </div>
       </Section>
 
-      <CtaBand title={<>Un projet ? <span className="text-gradient">Parlons-en.</span></>} text="Une question ? Une demande ? L’équipe vous répond.">
+      <CtaBand title={<>Un projet ? <span className={effects.textGradient}>Parlons-en.</span></>} text="Une question ? Une demande ? L’équipe vous répond.">
         <Button href={`mailto:${site.email}`}>{site.email}</Button>
       </CtaBand>
     </>

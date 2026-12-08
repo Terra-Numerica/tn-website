@@ -17,3 +17,9 @@
     padding-inline: 2rem;
   }
 }
+
+/* Centered, narrower column (e.g. a single video). */
+.narrow {
+  max-width: 56rem;
+  margin-inline: auto;
+}

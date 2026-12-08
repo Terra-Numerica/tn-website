@@ -1,0 +1,42 @@
+.title {
+  font-size: 2.6rem;
+  line-height: 1.02;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #fff;
+}
+
+.word {
+  display: inline-block;
+  margin-right: 0.25em;
+}
+
+.highlight {
+  position: relative;
+  display: inline-block;
+}
+
+.underline {
+  position: absolute;
+  bottom: -0.5rem;
+  left: 0;
+  width: 100%;
+  height: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  .title {
+    font-size: 3.75rem;
+  }
+
+  .underline {
+    bottom: -0.75rem;
+    height: 1rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .title {
+    font-size: 4.5rem;
+  }
+}

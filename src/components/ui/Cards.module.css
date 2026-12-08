@@ -137,6 +137,15 @@
   padding-block: 5rem;
 }
 
+.toneWhite {
+  background-color: #fff;
+}
+
+.toneNavy {
+  background-color: var(--tn-navy);
+  color: #fff;
+}
+
 .flushTop {
   padding-top: 0;
 }

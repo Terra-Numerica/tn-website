@@ -1,0 +1,10 @@
+.reports {
+  display: grid;
+  gap: 1.5rem;
+}
+
+@media (min-width: 48rem) {
+  .reports {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

@@ -9,6 +9,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { letterArchive, pressArchive, videoArchive } from "@/content/archives";
 import { pagePlaylists, site, tvReports } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export const metadata: Metadata = {
   title: "Médias",
@@ -30,7 +31,7 @@ export default function Media() {
     <>
       <PageHero
         eyebrow="Médias"
-        title={<>Terra Numerica <span className="text-gradient">avec un autre regard</span></>}
+        title={<>Terra Numerica <span className={effects.textGradient}>avec un autre regard</span></>}
         intro="Découvrez nos actions pour l’éducation au numérique à travers nos lettres d’information, les articles de presse et les vidéos de nos actions marquantes."
       >
         <Button href={site.newsletterUrl}>S’abonner à la lettre</Button>
@@ -60,7 +61,7 @@ export default function Media() {
         </Reveal>
       </Section>
 
-      <Section className="bg-white">
+      <Section tone="white">
         <SectionHeading eyebrow="Réseaux sociaux" title="Suivez-nous" />
         <Reveal className="mt-10">
           <ul className="flex flex-wrap gap-3">

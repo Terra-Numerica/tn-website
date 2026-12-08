@@ -31,6 +31,7 @@ import { Marquee } from "@/components/ui/Marquee";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { founders, partners, pressHighlights, resources, site, stats, themes } from "@/content/site";
+import effects from "@/styles/effects.module.css";
 
 export default function Home() {
   return (
@@ -111,7 +112,7 @@ export default function Home() {
             title={
               <>
                 Le numérique change nos vies.{" "}
-                <span className="text-gradient">Comprenons-le ensemble.</span>
+                <span className={effects.textGradient}>Comprenons-le ensemble.</span>
               </>
             }
             intro="On utilise l’IA, les réseaux et les algorithmes tous les jours, sans toujours savoir comment ils fonctionnent. Notre conviction : on comprend mieux ce qu’on a touché de ses mains."
@@ -184,7 +185,7 @@ export default function Home() {
               title={
                 <>
                   Depuis 2018, la curiosité
-                  <br className="hidden sm:block" /> est <span className="text-gradient">contagieuse</span>.
+                  <br className="hidden sm:block" /> est <span className={effects.textGradient}>contagieuse</span>.
                 </>
               }
             />
@@ -239,7 +240,7 @@ export default function Home() {
               eyebrow="Terra Numerica Sophia"
               title={
                 <>
-                  500 m² pour <span className="text-gradient">jouer avec la science</span>
+                  500 m² pour <span className={effects.textGradient}>jouer avec la science</span>
                 </>
               }
               intro="Notre lieu-totem, au cœur de Sophia Antipolis, est entièrement dédié aux sciences du numérique. Une fois par mois, il ouvre grand ses portes à tous les curieux."
@@ -307,7 +308,7 @@ export default function Home() {
               eyebrow="Mécènes & partenaires"
               title={
                 <>
-                  Investissez dans la <span className="text-gradient">curiosité</span> de demain.
+                  Investissez dans la <span className={effects.textGradient}>curiosité</span> de demain.
                 </>
               }
               intro="Chaque euro, chaque heure de compétence, chaque atelier co-construit permet à des milliers de jeunes de découvrir les métiers et les enjeux du numérique, en ville comme dans les villages."
@@ -444,7 +445,7 @@ export default function Home() {
       <CtaBand
         title={
           <>
-            Restez dans la <span className="text-gradient">boucle</span>
+            Restez dans la <span className={effects.textGradient}>boucle</span>
           </>
         }
         text="Agenda, nouveaux ateliers, coulisses de la recherche : recevez la lettre Terra Numerica, quelques fois par an. Zéro spam."

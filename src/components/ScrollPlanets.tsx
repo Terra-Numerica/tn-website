@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import { cx } from "@/lib/cx";
+import styles from "./ScrollPlanets.module.css";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 
@@ -10,7 +12,7 @@ const SPRING = { stiffness: 110, damping: 28, mass: 0.4 };
  * Planète qui se lève dans le coin de la section quand on la traverse.
  * À placer dans une section `relative overflow-hidden`.
  */
-export function PlanetRise({ className = "" }: { className?: string }) {
+export function PlanetRise({ className }: { className?: string }) {
   const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -27,17 +29,17 @@ export function PlanetRise({ className = "" }: { className?: string }) {
   return (
     <div
       ref={ref}
-      className={`pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,#000_55%,transparent_95%)] ${className}`}
+      className={cx(styles.rise, className)}
       aria-hidden
     >
       <motion.div
-        className="absolute -right-40 top-[12%] size-[30rem] sm:-right-24 sm:size-[38rem]"
+        className={styles.planet}
         style={{ y, rotate, scale, opacity }}
       >
-        <Image src="/brand/isotype.svg" alt="" fill unoptimized className="object-contain" />
+        <Image src="/brand/isotype.svg" alt="" fill unoptimized className={styles.image} />
       </motion.div>
       <motion.div
-        className="absolute -right-64 top-[calc(12%-6rem)] size-[42rem] rounded-full border border-dashed border-tn-navy/15 sm:-right-48 sm:size-[50rem]"
+        className={styles.ring}
         style={{ y, rotate: ringRotate, opacity }}
       />
     </div>
@@ -77,8 +79,8 @@ export function PlanetOrbit() {
   if (reduce) return null;
 
   return (
-    <div ref={ref} className="pointer-events-none absolute inset-0 -z-10 hidden lg:block" aria-hidden>
-      <svg viewBox="0 0 1200 600" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
+    <div ref={ref} className={styles.orbit} aria-hidden>
+      <svg viewBox="0 0 1200 600" preserveAspectRatio="none" className={styles.orbitSvg}>
         <defs>
           <linearGradient id="orbit-trail" x1="0" y1="1" x2="1" y2="0">
             <stop offset="0" stopColor="#F9BB12" />
@@ -110,17 +112,17 @@ export function PlanetOrbit() {
       </svg>
 
       <motion.div
-        className="absolute size-14 -translate-x-1/2 -translate-y-1/2 sm:size-20"
+        className={styles.traveler}
         style={{ left, top, opacity: planetOpacity }}
       >
-        <div className="absolute inset-[-40%] rounded-full bg-tn-gradient opacity-40 blur-2xl" />
-        <motion.div className="relative h-full w-full" style={{ rotate }}>
+        <div className={styles.travelerGlow} />
+        <motion.div className={styles.travelerSpin} style={{ rotate }}>
           <Image
             src="/brand/isotype-dark.svg"
             alt=""
             fill
             unoptimized
-            className="object-contain drop-shadow-[0_10px_30px_rgba(36,161,235,0.5)]"
+            className={styles.travelerImage}
           />
         </motion.div>
       </motion.div>
