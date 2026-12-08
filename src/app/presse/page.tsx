@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Newspaper } from "lucide-react";
+import { ArrowUpRight, Newspaper } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Cards";

@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import type { LucideIcon } from "lucide-react";
-import { Check } from "lucide-react";
+import type { Icon } from "@/components/icons";
+import { Check } from "@/components/icons";
 import { Reveal } from "./Reveal";
 
 export function FeatureCard({
@@ -10,7 +10,7 @@ export function FeatureCard({
   kicker,
   delay = 0,
 }: {
-  Icon?: LucideIcon;
+  Icon?: Icon;
   title: ReactNode;
   children: ReactNode;
   kicker?: string;

@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { CalendarDays, Info, MapPin } from "lucide-react";
+import { CalendarDays, Info, MapPin } from "@/components/icons";
 import { agenda, type AgendaEvent } from "@/content/site";
 
 const filters = ["Tout", "Grand public", "Scolaires", "Pros"] as const;

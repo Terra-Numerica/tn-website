@@ -6,27 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint",
-    "db:migrate": "node scripts/db-migrate.mjs",
-    "admin:grant": "node scripts/promote-admin.mjs",
-    "admin:reset-mfa": "node scripts/reset-admin-mfa.mjs"
+    "lint": "eslint"
   },
   "dependencies": {
-    "@node-rs/argon2": "2.0.2",
-    "lucide-react": "^1.81.0",
     "motion": "^14.14.0",
     "next": "16.4.6",
-    "postgres": "3.4.5",
-    "qrcode": "1.5.4",
     "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "server-only": "0.0.1",
-    "zod": "3.24.2"
+    "react-dom": "19.3.0"
   },
   "devDependencies": {
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
-    "@types/qrcode": "1.5.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",

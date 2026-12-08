@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Briefcase, FlaskConical, Handshake, Mail, Megaphone, UserRound, Users } from "lucide-react";
+import { ArrowRight, Briefcase, FlaskConical, Handshake, Mail, Megaphone, UserRound, Users } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { YouTubeLite } from "@/components/YouTubeLite";

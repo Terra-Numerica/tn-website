@@ -13,12 +13,12 @@ import {
   Scale,
   Sigma,
   Workflow,
-  type LucideIcon,
-} from "lucide-react";
+  type Icon,
+} from "@/components/icons";
 import { domains, skills, type Domain } from "@/content/rosace";
 import { site } from "@/content/site";
 
-const icons: Record<string, LucideIcon> = {
+const icons: Record<string, Icon> = {
   maths: Sigma,
   algorithmes: Workflow,
   architecture: Cpu,

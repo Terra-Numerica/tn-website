@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { ChevronDown, Menu, X } from "@/components/icons";
 import { Logo } from "./Logo";
 import { nav } from "@/content/site";
 
@@ -107,16 +107,10 @@ export function Header() {
 
         <div className="hidden shrink-0 items-center gap-2 xl:flex">
           <Link
-            href="/compte"
-            className="whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold text-white ring-1 ring-white/20 transition hover:bg-white/10"
-          >
-            Mon compte
-          </Link>
-          <Link
-            href="/reserver"
+            href="/contact"
             className="whitespace-nowrap rounded-full bg-tn-yellow px-5 py-2 text-sm font-semibold text-tn-navy transition hover:bg-[#ffc933]"
           >
-            Réserver
+            Nous contacter
           </Link>
         </div>
 
@@ -166,11 +160,8 @@ export function Header() {
                 ),
               )}
               <div className="mt-8 grid gap-3">
-                <Link href="/reserver" className="rounded-full bg-tn-yellow py-3.5 text-center font-semibold text-tn-navy">
-                  Réserver une session
-                </Link>
-                <Link href="/compte" className="rounded-full py-3.5 text-center font-semibold text-white ring-1 ring-white/20">
-                  Mon compte
+                <Link href="/contact" className="rounded-full bg-tn-yellow py-3.5 text-center font-semibold text-tn-navy">
+                  Nous contacter
                 </Link>
               </div>
             </nav>

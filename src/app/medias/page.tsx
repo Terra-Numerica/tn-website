@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, FileText, Mail, Newspaper, PlayCircle, Tv } from "lucide-react";
+import { ArrowRight, FileText, Mail, Newspaper, PlayCircle, Tv } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { Button } from "@/components/ui/Button";

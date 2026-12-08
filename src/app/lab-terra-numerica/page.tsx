@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FlaskConical, Globe2, Microscope } from "lucide-react";
+import { FlaskConical, Globe2, Microscope } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { YouTubeLite } from "@/components/YouTubeLite";

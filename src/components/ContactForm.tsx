@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Send } from "lucide-react";
+import { Send } from "@/components/icons";
 import { site } from "@/content/site";
 
 const subjects = ["Visite scolaire", "Samedi en famille", "Événement d’entreprise", "Formation", "Partenariat / mécénat", "Presse", "Autre"];

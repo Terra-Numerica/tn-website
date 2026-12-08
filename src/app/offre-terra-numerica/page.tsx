@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Briefcase, Hammer, School, Truck, Users } from "lucide-react";
+import { ArrowRight, Briefcase, Hammer, School, Truck, Users } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPinned, Play } from "lucide-react";
+import { MapPinned, Play } from "@/components/icons";
 
 const shell = "relative aspect-video overflow-hidden rounded-[1.75rem] bg-tn-navy-2 ring-1 ring-white/10";
 

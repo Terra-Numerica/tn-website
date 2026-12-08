@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, PlayCircle } from "lucide-react";
+import { ArrowUpRight, PlayCircle } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { Button } from "@/components/ui/Button";

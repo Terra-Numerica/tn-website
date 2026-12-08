@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { CalendarDays, MapPin } from "lucide-react";
+import { CalendarDays, MapPin } from "@/components/icons";
 import { agenda, type AgendaEvent } from "@/content/site";
 
 /** Date de mise à jour du contenu, utilisée pour le rendu serveur. */

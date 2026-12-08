@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BookOpen, Building2, Cpu, GraduationCap, School, Unplug, Users } from "lucide-react";
+import { BookOpen, Building2, Cpu, GraduationCap, School, Unplug, Users } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";

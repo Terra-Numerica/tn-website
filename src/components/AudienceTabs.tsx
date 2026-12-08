@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, GraduationCap, Users, Briefcase, BookOpen } from "lucide-react";
+import { Check, GraduationCap, Users, Briefcase, BookOpen } from "@/components/icons";
 import { audiences } from "@/content/site";
 import { Button } from "./ui/Button";
 

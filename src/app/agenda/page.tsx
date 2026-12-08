@@ -21,7 +21,7 @@ export default function Agenda() {
         title={<>Douze mois, <span className="text-gradient">douze aventures</span></>}
         intro="Un thème par mois, des samedis en famille, des temps forts dans toute la région. Les inscriptions ouvrent environ un mois avant chaque date."
       >
-        <Button href="/reserver">Réserver une session</Button>
+        <Button href="/contact">Réserver une session</Button>
         <Button href={site.newsletterUrl} variant="secondary">Recevoir l’agenda</Button>
       </PageHero>
       <Section>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "@/components/icons";
 import { Logo } from "./Logo";
 import { nav, site } from "@/content/site";
 
@@ -63,7 +63,6 @@ export function Footer() {
           </ul>
           <div className="flex flex-wrap gap-x-4 gap-y-2">
             <Link href="/contact#mentions" className="hover:text-white">Mentions légales</Link>
-            <Link href="/confidentialite" className="hover:text-white">Confidentialité</Link>
             <span>Ressources sous licence CC BY-NC-SA 4.0</span>
             <span>© Terra Numerica</span>
           </div>

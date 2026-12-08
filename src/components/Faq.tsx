@@ -1,4 +1,4 @@
-import { Plus } from "lucide-react";
+import { Plus } from "@/components/icons";
 import { faqs } from "@/content/site";
 
 export function Faq({ items = faqs }: { items?: { q: string; a: string }[] }) {

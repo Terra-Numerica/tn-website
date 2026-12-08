@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Building2, MapPin, Truck } from "lucide-react";
+import { Building2, MapPin, Truck } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { EmbedLite, YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";

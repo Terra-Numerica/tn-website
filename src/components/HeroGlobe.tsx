@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
-import { Bot, Brain, Lock, Sparkles, Puzzle, Atom } from "lucide-react";
+import { Bot, Brain, Lock, Sparkles, Puzzle, Atom } from "@/components/icons";
 
 /** dx/dy : direction (en px) vers laquelle l'étiquette s'éloigne quand on scrolle. */
 const chips = [

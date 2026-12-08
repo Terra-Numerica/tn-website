@@ -14,7 +14,7 @@ import {
   Rocket,
   Users,
   School,
-} from "lucide-react";
+} from "@/components/icons";
 import { NetworkCanvas } from "@/components/NetworkCanvas";
 import { HeroGlobe } from "@/components/HeroGlobe";
 import { HeroTitle } from "@/components/HeroTitle";

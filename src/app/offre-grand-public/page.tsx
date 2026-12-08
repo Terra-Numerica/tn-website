@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarDays, Clock, House, MessagesSquare, PartyPopper, TrainFront, Users } from "lucide-react";
+import { CalendarDays, Clock, House, MessagesSquare, PartyPopper, TrainFront, Users } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";
@@ -24,7 +24,7 @@ export default function OffreGrandPublic() {
         intro="Le rendez-vous de divertissement et de partage autour du numérique à Terra Numerica Sophia. Jeune explorateur (dès 7 ans), jeune adulte, particulier ou professionnel : expérimentez le numérique à travers son histoire, ses fondements, ses enjeux, ses applications et ses innovations."
       >
         <Button href="/agenda">Agenda 2026-2027</Button>
-        <Button href="/reserver" variant="secondary">Réserver une session</Button>
+        <Button href="/contact" variant="secondary">Réserver une session</Button>
       </PageHero>
 
       <Section>
@@ -89,7 +89,7 @@ export default function OffreGrandPublic() {
       </Section>
 
       <CtaBand title={<>On vous garde <span className="text-gradient">une place</span> ?</>} text="Écrivez-nous en indiquant le nom et le prénom de chaque participant.">
-        <Button href="/reserver">Réserver</Button>
+        <Button href="/contact">Réserver</Button>
         <Button href={site.newsletterUrl} variant="secondary">Recevoir l’agenda</Button>
       </CtaBand>
     </>

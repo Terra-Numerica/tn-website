@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Mail, MapPin, Share2 } from "lucide-react";
+import { Mail, MapPin, Share2 } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { EmbedLite } from "@/components/YouTubeLite";
 import { ContactForm } from "@/components/ContactForm";

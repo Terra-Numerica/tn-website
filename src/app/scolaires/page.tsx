@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarRange, Compass, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "lucide-react";
+import { CalendarRange, Compass, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";

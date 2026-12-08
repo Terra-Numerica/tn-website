@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, FlaskConical, Hammer, Scale } from "lucide-react";
+import { ArrowUpRight, FlaskConical, Hammer, Scale } from "@/components/icons";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";

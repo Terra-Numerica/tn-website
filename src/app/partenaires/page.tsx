@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Coins, Gift, Hammer, HeartHandshake, Lightbulb, Rocket, School, Users } from "lucide-react";
+import { Coins, Gift, Hammer, HeartHandshake, Lightbulb, Rocket, School, Users } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";
