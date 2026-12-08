@@ -20,7 +20,7 @@ export function Footer() {
             avec l’Éducation nationale et une cinquantaine de partenaires.
           </p>
           <p className="mt-5 text-sm">
-            <Link href="/agenda" className="font-semibold text-tn-yellow hover:underline">Agenda 2026-2027 →</Link>
+            <Link href="/calendar" className="font-semibold text-tn-yellow hover:underline">Agenda 2026-2027 →</Link>
           </p>
           <div className="mt-6 space-y-2 text-sm">
             <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" className="flex items-start gap-2 text-white/80 hover:text-white">
@@ -62,7 +62,7 @@ export function Footer() {
             ))}
           </ul>
           <div className="flex flex-wrap gap-x-4 gap-y-2">
-            <Link href="/contact#mentions" className="hover:text-white">Mentions légales</Link>
+            <Link href="/contact#legal-notice" className="hover:text-white">Mentions légales</Link>
             <span>Ressources sous licence CC BY-NC-SA 4.0</span>
             <span>© Terra Numerica</span>
           </div>

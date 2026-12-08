@@ -35,41 +35,41 @@ export const nav = [
   {
     label: "Terra Numerica",
     items: [
-      { label: "Bienvenue à Terra Numerica", href: "/le-projet", desc: "Mission, objectifs et valeurs" },
-      { label: "Ressources ludiques", href: "/ressources", desc: "Portail, jeux en ligne, rosace des ateliers" },
-      { label: "Espaces de Culture Numérique", href: "/espaces", desc: "Terra Numerica Sophia et les Espaces Partenaires" },
-      { label: "Terra Numerica en chiffres", href: "/terra-numerica-en-chiffres", desc: "172 000 personnes, 288 lieux d’action" },
+      { label: "Bienvenue à Terra Numerica", href: "/project", desc: "Mission, objectifs et valeurs" },
+      { label: "Ressources ludiques", href: "/resources", desc: "Portail, jeux en ligne, rosace des ateliers" },
+      { label: "Espaces de Culture Numérique", href: "/venues", desc: "Terra Numerica Sophia et les Espaces Partenaires" },
+      { label: "Terra Numerica en chiffres", href: "/key-figures", desc: "172 000 personnes, 288 lieux d’action" },
     ],
   },
   {
     label: "Le collectif",
     items: [
-      { label: "Le collectif", href: "/le-collectif", desc: "Rejoindre l’aventure, liste de diffusion" },
-      { label: "Les membres passionné(e)s", href: "/envie-de-vous-impliquer", desc: "Une centaine de membres" },
-      { label: "Lab Créativité Terra Numerica", href: "/lab-terra-numerica", desc: "Les groupes de travail thématiques" },
+      { label: "Le collectif", href: "/collective", desc: "Rejoindre l’aventure, liste de diffusion" },
+      { label: "Les membres passionné(e)s", href: "/members", desc: "Une centaine de membres" },
+      { label: "Lab Créativité Terra Numerica", href: "/lab", desc: "Les groupes de travail thématiques" },
       { label: "L’équipe de coordination", href: "/coordination", desc: "Celles et ceux qui font tourner le projet" },
-      { label: "Partenaires et financeurs", href: "/partenaires", desc: "Une cinquantaine de structures engagées" },
-      { label: "Offres d’emploi", href: "/offre", desc: "CDD, apprentissage, candidatures spontanées" },
+      { label: "Partenaires et financeurs", href: "/partners", desc: "Une cinquantaine de structures engagées" },
+      { label: "Offres d’emploi", href: "/jobs", desc: "CDD, apprentissage, candidatures spontanées" },
     ],
   },
   {
     label: "Nos offres",
     items: [
-      { label: "Toutes nos offres", href: "/offre-terra-numerica", desc: "Pour tous les publics et tous les niveaux" },
-      { label: "Scolaires & jeunes", href: "/scolaires", desc: "Modules Déclic, Exploratoire, Expédition, stages" },
-      { label: "Professionnels", href: "/visite-decouverte-et-team-building", desc: "Team building, formations éducation et médiation" },
-      { label: "Grand public", href: "/offre-grand-public", desc: "Chaque 1er samedi du mois, Terra Numerica Connect" },
+      { label: "Toutes nos offres", href: "/offers", desc: "Pour tous les publics et tous les niveaux" },
+      { label: "Scolaires & jeunes", href: "/schools", desc: "Modules Déclic, Exploratoire, Expédition, stages" },
+      { label: "Professionnels", href: "/professionals", desc: "Team building, formations éducation et médiation" },
+      { label: "Grand public", href: "/public-offer", desc: "Chaque 1er samedi du mois, Terra Numerica Connect" },
     ],
   },
-  { label: "Agenda 2026-2027", href: "/agenda" },
+  { label: "Agenda 2026-2027", href: "/calendar" },
   {
     label: "Médias & contact",
     items: [
-      { label: "Médias", href: "/medias", desc: "Toutes nos publications et nos réseaux" },
-      { label: "La lettre Terra Numerica", href: "/la-lettre-de-terra-numerica", desc: "Les lettres d’information depuis 2020" },
-      { label: "Articles sur Terra Numerica", href: "/presse", desc: "La revue de presse, de 2018 à aujourd’hui" },
-      { label: "Reportages TV", href: "/reportages-tv", desc: "Terra Numerica à la télévision" },
-      { label: "Vidéothèque", href: "/videotheque", desc: "Nos actions marquantes en vidéo" },
+      { label: "Médias", href: "/media", desc: "Toutes nos publications et nos réseaux" },
+      { label: "La lettre Terra Numerica", href: "/newsletter-archive", desc: "Les lettres d’information depuis 2020" },
+      { label: "Articles sur Terra Numerica", href: "/press", desc: "La revue de presse, de 2018 à aujourd’hui" },
+      { label: "Reportages TV", href: "/tv-reports", desc: "Terra Numerica à la télévision" },
+      { label: "Vidéothèque", href: "/video-library", desc: "Nos actions marquantes en vidéo" },
       { label: "Contact et mentions légales", href: "/contact", desc: "Une question ? Une demande ?" },
     ],
   },
@@ -175,7 +175,7 @@ export type Audience = {
 
 export const audiences: Audience[] = [
   {
-    id: "ecoles",
+    id: "schools",
     label: "Écoles & jeunes",
     title: "La sortie scolaire dont vos élèves vont parler toute l’année",
     promise:
@@ -186,10 +186,10 @@ export const audiences: Audience[] = [
       "Stages de 3e et de 2nde avec Inria, le CNRS et des entreprises",
       "Chez nous à Sophia ou directement dans votre établissement",
     ],
-    cta: { label: "Découvrir l’offre scolaire", href: "/scolaires" },
+    cta: { label: "Découvrir l’offre scolaire", href: "/schools" },
   },
   {
-    id: "familles",
+    id: "families",
     label: "Familles & curieux",
     title: "Un samedi par mois, le numérique se vit en famille",
     promise:
@@ -200,10 +200,10 @@ export const audiences: Audience[] = [
       "Terra Numerica Connect : rencontres et débats avec des chercheurs",
       "Ateliers « Robotiner en famille » pour les 6–12 ans",
     ],
-    cta: { label: "Voir les prochaines dates", href: "/agenda" },
+    cta: { label: "Voir les prochaines dates", href: "/calendar" },
   },
   {
-    id: "entreprises",
+    id: "companies",
     label: "Entreprises",
     title: "Un team building qui démystifie l’IA (pour de vrai)",
     promise:
@@ -214,10 +214,10 @@ export const audiences: Audience[] = [
       "Sensibilisation à l’IA et à l’accompagnement au changement",
       "Partenariats et stages de 2nde avec vos équipes",
     ],
-    cta: { label: "Organiser un événement", href: "/visite-decouverte-et-team-building" },
+    cta: { label: "Organiser un événement", href: "/professionals" },
   },
   {
-    id: "enseignants",
+    id: "teachers",
     label: "Enseignants & médiateurs",
     title: "Repartez avec des activités prêtes à faire en classe",
     promise:
@@ -228,11 +228,11 @@ export const audiences: Audience[] = [
       "Portail de ressources et de jeux en ligne gratuits",
       "Réseau de 26 Espaces Partenaires dans la région",
     ],
-    cta: { label: "Voir les formations", href: "/visite-decouverte-et-team-building#formations" },
+    cta: { label: "Voir les formations", href: "/professionals#trainings" },
   },
 ];
 
-export type AgendaEvent = {
+export type CalendarEvent = {
   date: string; // ISO date de début
   label: string; // affichage
   title: string;
@@ -241,9 +241,9 @@ export type AgendaEvent = {
   note?: string;
 };
 
-export type AgendaMonth = { month: string; theme?: string; events: AgendaEvent[] };
+export type CalendarMonth = { month: string; theme?: string; events: CalendarEvent[] };
 
-export const agenda: AgendaMonth[] = [
+export const calendar: CalendarMonth[] = [
   {
     month: "Septembre 2026",
     theme: "Il était une fois le numérique",
@@ -503,37 +503,37 @@ export const jobs = [
 
 // Vidéos d’en-tête des pages de terra-numerica.org (identifiants YouTube).
 export const pageVideos = {
-  projet: "c2kGOPqLhPM",
-  chiffres: "fKqHEF06wPQ",
-  collectif: "2_5Ta-4Z67E",
-  membres: "-d6PT9ZJo14",
+  project: "c2kGOPqLhPM",
+  keyFigures: "fKqHEF06wPQ",
+  collective: "2_5Ta-4Z67E",
+  members: "-d6PT9ZJo14",
   lab: "Az8ANNmb-G8",
   coordination: "e2skuYXIz-Q",
-  partenaires: "RaayChSGWwU",
-  financeurs: "iDaBzukgykE",
-  espaces: "eu8G7O6SGJA",
+  partners: "RaayChSGWwU",
+  funders: "iDaBzukgykE",
+  venues: "eu8G7O6SGJA",
   sophia: "c2kGOPqLhPM",
-  reseau: "b4HQtJMJ4yE",
-  ressources: "4zo9_7Gm8v4",
-  offres: "_ti662hw6nQ",
-  grandPublic: "9aHodqoRAHk",
+  network: "b4HQtJMJ4yE",
+  resources: "4zo9_7Gm8v4",
+  offers: "_ti662hw6nQ",
+  publicOffer: "9aHodqoRAHk",
   teamBuilding: "aUAnLlm9obM",
-  formations: "6W_E_LUSCjc",
-  stages: "PCcEUpba628",
-  agenda: ["Zn-Lp_Ji_q8", "5VrD_NFpRgQ"],
+  trainings: "6W_E_LUSCjc",
+  internships: "PCcEUpba628",
+  calendar: ["Zn-Lp_Ji_q8", "5VrD_NFpRgQ"],
 };
 
 // Listes de lecture YouTube intégrées sur terra-numerica.org.
 // Identifiants recopiés tels quels depuis le site d’origine : ils sont plus courts qu’un identifiant
 // de liste YouTube habituel, à vérifier auprès de Terra Numerica s’ils ne se chargent pas.
 export const pagePlaylists = {
-  scolaires: "PLexv5QyHl5k8",
-  medias: "PLG9I_IqAxsKg",
+  schools: "PLexv5QyHl5k8",
+  media: "PLG9I_IqAxsKg",
 };
 
 // Cartes intégrées sur terra-numerica.org.
 export const pageMaps = {
-  espacesPartenaires: "https://www.google.com/maps/d/embed?mid=1FMAFAFWumoUHVXkD6UDnkUFlaWtgAjLw",
+  partnerSpaces: "https://www.google.com/maps/d/embed?mid=1FMAFAFWumoUHVXkD6UDnkUFlaWtgAjLw",
   sophia:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2888.272981656492!2d7.0383883153407325!3d43.62167697912241!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12cc2b36c6c18681%3A0x8bc83a013e598495!2sTerra%20Numerica!5e0!3m2!1sen!2sfr!4v1655478486398!5m2!1sen!2sfr",
 };

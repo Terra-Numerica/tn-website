@@ -48,7 +48,7 @@ export default function Contact() {
           <EmbedLite kind="map" src={pageMaps.sophia} title="Terra Numerica Sophia, 18 rue Frédéric Mistral, Valbonne" source="Google Maps" />
         </Reveal>
       </Section>
-      <Section className="bg-white" id="mentions">
+      <Section className="bg-white" id="legal-notice">
         <div className="max-w-3xl">
           <h2 className="text-2xl font-bold text-tn-navy">Mentions légales</h2>
           <div className="mt-5 space-y-4 leading-relaxed text-tn-muted">

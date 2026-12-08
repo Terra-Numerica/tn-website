@@ -37,7 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fr" className={`${poppins.variable} antialiased`}>
       <body className="flex min-h-dvh flex-col">
         <a
-          href="#contenu"
+          href="#content"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-tn-yellow focus:px-4 focus:py-2 focus:text-tn-navy"
         >
           Aller au contenu
@@ -46,7 +46,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Suspense fallback={<div className="fixed inset-x-0 top-0 z-50 h-18" aria-hidden />}>
           <Header />
         </Suspense>
-        <main id="contenu" className="flex-1">
+        <main id="content" className="flex-1">
           {children}
         </main>
         <Footer />

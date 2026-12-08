@@ -2,16 +2,16 @@
 
 import { useSyncExternalStore } from "react";
 import { CalendarDays, MapPin } from "@/components/icons";
-import { agenda, type AgendaEvent } from "@/content/site";
+import { calendar, type CalendarEvent } from "@/content/site";
 
 /** Date de mise à jour du contenu, utilisée pour le rendu serveur. */
 const CONTENT_DATE = "2026-11-26";
 
-const all = agenda.flatMap((m) => m.events.map((e) => ({ ...e, theme: m.theme })));
+const all = calendar.flatMap((m) => m.events.map((e) => ({ ...e, theme: m.theme })));
 const noop = () => () => {};
 const upcoming = (from: string, n: number) => all.filter((e) => e.date >= from).slice(0, n);
 
-const badge: Record<AgendaEvent["audience"], string> = {
+const badge: Record<CalendarEvent["audience"], string> = {
   "Grand public": "bg-tn-yellow/15 text-[#8a6400]",
   Scolaires: "bg-tn-green/12 text-[#00706b]",
   Pros: "bg-tn-blue/12 text-[#0f6aa3]",

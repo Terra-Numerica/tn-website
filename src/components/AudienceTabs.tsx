@@ -6,12 +6,12 @@ import { Check, GraduationCap, Users, Briefcase, BookOpen } from "@/components/i
 import { audiences } from "@/content/site";
 import { Button } from "./ui/Button";
 
-const icons = { ecoles: GraduationCap, familles: Users, entreprises: Briefcase, enseignants: BookOpen } as const;
+const icons = { schools: GraduationCap, families: Users, companies: Briefcase, teachers: BookOpen } as const;
 const accents = {
-  ecoles: "from-tn-yellow/30",
-  familles: "from-tn-green/30",
-  entreprises: "from-tn-blue/30",
-  enseignants: "from-tn-yellow/25",
+  schools: "from-tn-yellow/30",
+  families: "from-tn-green/30",
+  companies: "from-tn-blue/30",
+  teachers: "from-tn-yellow/25",
 } as const;
 
 export function AudienceTabs() {

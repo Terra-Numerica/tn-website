@@ -19,7 +19,7 @@ import { NetworkCanvas } from "@/components/NetworkCanvas";
 import { HeroGlobe } from "@/components/HeroGlobe";
 import { HeroTitle } from "@/components/HeroTitle";
 import { PlanetOrbit, PlanetRise } from "@/components/ScrollPlanets";
-import { RosaceSection } from "@/components/RosaceSection";
+import { RosetteSection } from "@/components/RosetteSection";
 import { AudienceTabs } from "@/components/AudienceTabs";
 import { UpcomingEvents } from "@/components/UpcomingEvents";
 import { YouTubeLite } from "@/components/YouTubeLite";
@@ -45,7 +45,7 @@ export default function Home() {
           <div>
             <Reveal y={12}>
               <Link
-                href="/le-projet#prix"
+                href="/project#awards"
                 className="group inline-flex items-center gap-2 rounded-full bg-white/5 py-1.5 pl-1.5 pr-4 text-xs font-medium text-white/85 ring-1 ring-white/15 backdrop-blur transition hover:bg-white/10 sm:text-sm"
               >
                 <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full bg-tn-yellow px-2.5 py-0.5 font-semibold text-tn-navy">
@@ -70,8 +70,8 @@ export default function Home() {
 
             <Reveal delay={1.05}>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Button href="/agenda">Venir un samedi en famille</Button>
-                <Button href="/scolaires" variant="secondary">
+                <Button href="/calendar">Venir un samedi en famille</Button>
+                <Button href="/schools" variant="secondary">
                   Organiser une visite scolaire
                 </Button>
               </div>
@@ -157,7 +157,7 @@ export default function Home() {
       </section>
 
       {/* ───────────── POUR QUI ───────────── */}
-      <section className="bg-tn-paper pb-24 sm:pb-32" id="pour-qui">
+      <section className="bg-tn-paper pb-24 sm:pb-32" id="audiences">
         <div className="container-tn">
           <SectionHeading
             eyebrow="Pour qui ?"
@@ -169,7 +169,7 @@ export default function Home() {
       </section>
 
       {/* ───────────── ROSACE ───────────── */}
-      <RosaceSection withCommitments={false} />
+      <RosetteSection withCommitments={false} />
 
       {/* ───────────── CHIFFRES ───────────── */}
       <section className="relative isolate overflow-hidden bg-tn-navy py-24 text-white sm:py-28">
@@ -189,7 +189,7 @@ export default function Home() {
               }
             />
             <Reveal>
-              <Link href="/terra-numerica-en-chiffres" className="inline-flex items-center gap-2 text-sm font-semibold text-tn-yellow hover:underline">
+              <Link href="/key-figures" className="inline-flex items-center gap-2 text-sm font-semibold text-tn-yellow hover:underline">
                 Terra Numerica en chiffres <ArrowRight className="size-4" aria-hidden />
               </Link>
             </Reveal>
@@ -262,10 +262,10 @@ export default function Home() {
                 ))}
               </ul>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Button href="/offre-grand-public" variant="dark">
+                <Button href="/public-offer" variant="dark">
                   Préparer ma visite
                 </Button>
-                <Button href="/espaces" variant="outline">
+                <Button href="/venues" variant="outline">
                   Nos 26 Espaces Partenaires
                 </Button>
               </div>
@@ -286,7 +286,7 @@ export default function Home() {
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading eyebrow="Prochainement" title="Les prochains rendez-vous" />
             <Reveal>
-              <Button href="/agenda" variant="outline">
+              <Button href="/calendar" variant="outline">
                 Tout l’agenda 2026-2027
               </Button>
             </Reveal>
@@ -314,7 +314,7 @@ export default function Home() {
             />
             <Reveal delay={0.15}>
               <div className="mt-9 flex flex-wrap gap-3">
-                <Button href="/partenaires">Devenir partenaire</Button>
+                <Button href="/partners">Devenir partenaire</Button>
                 <Button href={`mailto:${site.email}?subject=Partenariat%20Terra%20Numerica`} variant="secondary">
                   Écrire à l’équipe
                 </Button>
@@ -363,7 +363,7 @@ export default function Home() {
               intro="Tout ce que nous créons au Lab Créativité est partagé sous licence Creative Commons. Servez-vous !"
             />
             <Reveal>
-              <Button href="/ressources" variant="outline">
+              <Button href="/resources" variant="outline">
                 Toutes les ressources
               </Button>
             </Reveal>
@@ -412,7 +412,7 @@ export default function Home() {
             ))}
           </div>
           <Reveal className="mt-10 text-center">
-            <Link href="/medias" className="inline-flex items-center gap-2 text-sm font-semibold text-tn-navy hover:underline">
+            <Link href="/media" className="inline-flex items-center gap-2 text-sm font-semibold text-tn-navy hover:underline">
               Tous les articles et vidéos <ArrowRight className="size-4" aria-hidden />
             </Link>
           </Reveal>
@@ -450,7 +450,7 @@ export default function Home() {
         text="Agenda, nouveaux ateliers, coulisses de la recherche : recevez la lettre Terra Numerica, quelques fois par an. Zéro spam."
       >
         <Button href={site.newsletterUrl}>S’inscrire à la lettre</Button>
-        <Button href="/le-collectif" variant="secondary">
+        <Button href="/collective" variant="secondary">
           Rejoindre le collectif
         </Button>
       </CtaBand>
