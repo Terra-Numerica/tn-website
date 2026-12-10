@@ -60,6 +60,10 @@ Le circuit cible (dépôt GitHub, pull requests, validation, publication automat
 
 Convention : identifiants, noms de fichiers et URL en anglais ; contenus affichés en français.
 
+## Contribuer
+
+La branche `main` est protégée : toute modification passe par une pull request, vérifiée par la CI (`build`) et approuvée selon `.github/CODEOWNERS`. Réglages du dépôt : `docs/github-setup.md`.
+
 ## Build et déploiement (Clever Cloud, application « Static »)
 
 ```bash
