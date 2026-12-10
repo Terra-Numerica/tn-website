@@ -38,6 +38,7 @@ Les données modifiables sans connaître le code sont des fichiers YAML dans `co
 - **Validation** : `src/lib/schema.ts` décrit pour chaque fichier les champs attendus (texte non vide, lien, adresse web, identifiant YouTube, couleur, valeurs autorisées…). Une erreur fait échouer le build avec le nom du fichier et le chemin du champ, par exemple `Invalid content in content/venues.yml: partnerSpaces[16].address: expected a non-empty text`. Un champ inconnu (faute de frappe) est aussi une erreur.
 - **Ajouter un champ** : le déclarer dans le schéma du module `src/content/*.ts` correspondant, puis l'utiliser dans la page.
 - **Clés techniques** : certains champs relient les données au code (`id` des publics de l'accueil, `id` des domaines de la rosette). Leurs valeurs autorisées sont déclarées dans `src/content/*.ts` (`audienceIds`, `domainIds`) : une valeur modifiée fait échouer le build, et le CMS les affiche en lecture seule.
+- **Contenus intégrés depuis un autre site** (reportages, cartes) : le site d'origine doit être autorisé dans la CSP, sinon le cadre reste vide en ligne. Voir `docs/content-maintenance.md`.
 - **Style YAML** : guillemets simples, celui qu'écrit le CMS, pour que ses modifications produisent des diffs minimaux.
 
 ### Éditeur de contenu (Sveltia CMS)

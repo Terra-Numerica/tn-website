@@ -1,6 +1,7 @@
 # Security headers for an Apache runtime (Clever Cloud "Static with Apache").
 # The site is served by Static Web Server: sws.toml is the active configuration.
 # Kept as a fallback; keep both files in sync until a runtime is settled.
+# External sites allowed by the CSP: see docs/content-maintenance.md.
 <IfModule mod_headers.c>
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://events.terra-numerica.org; frame-src https://www.youtube-nocookie.com https://embed.francetv.fr https://videos.tvmonaco.com https://www.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
   Header always set Strict-Transport-Security "max-age=63072000; includeSubDomains"

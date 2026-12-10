@@ -10,6 +10,8 @@ redirect-trailing-slash = true
 ignore-hidden-files = true
 
 # Security headers on every response.
+# frame-src / img-src / connect-src list the external sites whose content is embedded
+# (see docs/content-maintenance.md): extend them when content embeds a new site.
 [[advanced.headers]]
 source = "**"
 [advanced.headers.headers]
