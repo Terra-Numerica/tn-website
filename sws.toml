@@ -1,0 +1,35 @@
+# Static Web Server configuration (Clever Cloud "Static" application),
+# loaded through SERVER_CONFIG_FILE=sws.toml. Served folder: out/ (CC_WEBROOT).
+# Reference: https://static-web-server.net/configuration/config-file/
+
+[general]
+page404 = "./404.html"
+directory-listing = false
+redirect-trailing-slash = true
+# Keeps dotfiles (e.g. .htaccess kept as a fallback for an Apache runtime) private.
+ignore-hidden-files = true
+
+# Security headers on every response.
+[[advanced.headers]]
+source = "**"
+[advanced.headers.headers]
+Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://events.terra-numerica.org; frame-src https://www.youtube-nocookie.com https://embed.francetv.fr https://videos.tvmonaco.com https://www.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+Strict-Transport-Security = "max-age=63072000; includeSubDomains"
+X-Content-Type-Options = "nosniff"
+X-Frame-Options = "DENY"
+Referrer-Policy = "strict-origin-when-cross-origin"
+Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+Cross-Origin-Opener-Policy = "same-origin"
+
+# Content editor (Sveltia CMS): its own, wider CSP, replacing the site's one.
+# To complete with the origin of the authentication service once deployed.
+[[advanced.headers]]
+source = "/admin/**"
+[advanced.headers.headers]
+Content-Security-Policy = "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://avatars.githubusercontent.com; media-src blob:; frame-src blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com; manifest-src blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+
+# Runtime configuration (tn-events URL): always revalidated.
+[[advanced.headers]]
+source = "/config.json"
+[advanced.headers.headers]
+Cache-Control = "no-cache"

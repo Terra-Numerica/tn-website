@@ -42,7 +42,7 @@ Les données modifiables sans connaître le code sont des fichiers YAML dans `co
 
 ### Éditeur de contenu (Sveltia CMS)
 
-L'éditeur est servi par le site lui-même : `public/admin/index.html` (le CMS, chargé depuis unpkg, version majeure 5) et `public/admin/config.yml` (fichiers et champs modifiables, en miroir des schémas de `src/content/*.ts` : garder les deux en cohérence). `public/admin/.htaccess` lui donne sa propre politique CSP.
+L'éditeur est servi par le site lui-même : `public/admin/index.html` (le CMS, chargé depuis unpkg, version majeure 5) et `public/admin/config.yml` (fichiers et champs modifiables, en miroir des schémas de `src/content/*.ts` : garder les deux en cohérence). Il a sa propre politique CSP (bloc `/admin/**` de `sws.toml`).
 
 **Essai local**, sans compte ni dépôt distant : lancer `npm run dev`, ouvrir `http://localhost:3000/admin/index.html` dans Chrome ou Edge (navigateurs Chromium uniquement), cliquer sur « Work with Local Repository » et choisir la racine du projet. Les modifications sont écrites dans les fichiers de `content/` sans être commitées : les vérifier avec `git diff`.
 
@@ -72,7 +72,18 @@ La branche `main` est protégée : toute modification passe par une pull request
 npm run build   # génère le site statique dans out/
 ```
 
-Le dossier `out/` contient tout le site, y compris `.htaccess` (en-têtes de sécurité, copié depuis `public/.htaccess`).
+L'application Clever Cloud de type **Static** (serveur Static Web Server) est liée au dépôt GitHub : chaque mise à jour de `main` est construite et mise en ligne automatiquement. Variables d'environnement :
+
+| Variable | Valeur | Rôle |
+| --- | --- | --- |
+| `CC_BUILD_COMMAND` | `npm ci && npm run build` | Construit le site |
+| `CC_WEBROOT` | `/out` | Dossier servi |
+| `CC_NODE_VERSION` | `24` | Version de Node du build |
+| `SERVER_CONFIG_FILE` | `sws.toml` | Configuration du serveur : en-têtes de sécurité (dont une CSP propre à `/admin/`), page 404, pas de cache pour `config.json` |
+
+Ne jamais y définir `NEXT_PUBLIC_EVENTS_BASE_URL` (réservée au développement local).
+
+Les fichiers `public/.htaccess` et `public/admin/.htaccess` reprennent les mêmes en-têtes pour un serveur Apache (type « Static with Apache »), en solution de repli : les tenir synchronisés avec `sws.toml` tant que le choix n'est pas définitif.
 Le site n'a ni base de données ni variable d'environnement en production : le formulaire de contact ouvre le client de messagerie du visiteur.
 
 ### Agenda et sessions de stages (tn-events)
@@ -85,7 +96,7 @@ L'agenda et les sessions de stages sont des fragments HTML fournis par tn-events
 
 - Valeur commitée : l'URL de production de tn-events. `eventsBaseUrl` vide : une maquette locale (`src/lib/events/mock.ts`) produit le même balisage. Ajouter `?mock-events=error` ou `?mock-events=empty` à l'URL d'une page pour voir les états d'erreur et d'agenda vide.
 - **Développement local** : ne pas modifier `config.json`, mais créer un fichier `.env.local` (non versionné) contenant `NEXT_PUBLIC_EVENTS_BASE_URL=http://localhost:8000` (tn-events local) ou `NEXT_PUBLIC_EVENTS_BASE_URL=mock` (maquette). Cette variable est prioritaire sur `config.json` et intégrée au code lors du build : ne jamais la définir sur Clever Cloud, et ne pas déployer un `out/` construit localement avec elle.
-- L'origine de tn-events doit figurer dans `connect-src` (CSP de `public/.htaccess`), et l'origine du site doit être autorisée (CORS) côté tn-events.
+- L'origine de tn-events doit figurer dans `connect-src` (CSP de `sws.toml`, et de `public/.htaccess` pour le repli Apache), et l'origine du site doit être autorisée (CORS) côté tn-events.
 Le build télécharge la police Poppins (Google Fonts) : il nécessite un accès réseau.
 
 ## À compléter
