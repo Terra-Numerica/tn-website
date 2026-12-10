@@ -23,7 +23,7 @@ export function Footer() {
             avec l’Éducation nationale et une cinquantaine de partenaires.
           </p>
           <p className={styles.agenda}>
-            <Link href="/calendar" className={styles.agendaLink}>Agenda 2026-2027 →</Link>
+            <Link href="/calendar" className={styles.agendaLink}>Agenda →</Link>
           </p>
           <div className={styles.contact}>
             <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" className={cx(styles.contactLink, styles.contactLinkTop)}>

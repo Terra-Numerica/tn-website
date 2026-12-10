@@ -2,12 +2,14 @@
 
 import { useMemo } from "react";
 import { CalendarDays, MapPin } from "@/components/icons";
-import { readUpcoming, useAgenda } from "@/lib/events/useAgenda";
+import { readUpcoming } from "@/lib/events/agenda";
+import { fragments } from "@/lib/events/client";
+import { useFragment } from "@/lib/events/useFragment";
 import styles from "./UpcomingEvents.module.css";
 
 /** Next events of the tn-events agenda, as compact cards. */
 export function UpcomingEvents({ count = 4 }: { count?: number }) {
-  const agenda = useAgenda();
+  const agenda = useFragment(fragments.agenda);
   const events = useMemo(() => (agenda.status === "ready" ? readUpcoming(agenda.html, count) : []), [agenda, count]);
 
   if (agenda.status === "loading") {

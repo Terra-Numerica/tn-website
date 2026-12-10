@@ -50,7 +50,7 @@ export default function Offers() {
         intro="Pour découvrir, explorer et expérimenter le numérique de manière ludique, de la découverte à la formation."
       >
         <Button href={`mailto:${site.email}`}>Une question ? Une demande ?</Button>
-        <Button href="/calendar" variant="secondary">Agenda 2026-2027</Button>
+        <Button href="/calendar" variant="secondary">Voir l’agenda</Button>
       </PageHero>
 
       <Section>

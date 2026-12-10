@@ -1,35 +1,3 @@
-"use client";
-
-import { useEffect, useState } from "react";
-import { DEFAULT_EVENTS_APP_URL, getEventsSetup, loadAgenda } from "./client";
-
-export type AgendaState =
-  | { status: "loading"; appUrl: string }
-  | { status: "ready"; appUrl: string; html: string }
-  | { status: "error"; appUrl: string };
-
-/** Loads the tn-events agenda fragment in the browser. */
-export function useAgenda(): AgendaState {
-  const [state, setState] = useState<AgendaState>({ status: "loading", appUrl: DEFAULT_EVENTS_APP_URL });
-
-  useEffect(() => {
-    let active = true;
-    getEventsSetup()
-      .then(({ appUrl }) =>
-        loadAgenda().then(
-          (html) => active && setState({ status: "ready", appUrl, html }),
-          () => active && setState({ status: "error", appUrl }),
-        ),
-      )
-      .catch(() => active && setState({ status: "error", appUrl: DEFAULT_EVENTS_APP_URL }));
-    return () => {
-      active = false;
-    };
-  }, []);
-
-  return state;
-}
-
 /** One event as read from the fragment, through the contract's classes only. */
 export type AgendaEvent = {
   title: string;

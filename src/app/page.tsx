@@ -291,7 +291,7 @@ export default function Home() {
             <SectionHeading eyebrow="Prochainement" title="Les prochains rendez-vous" />
             <Reveal>
               <Button href="/calendar" variant="outline">
-                Tout l’agenda 2026-2027
+                Tout l’agenda
               </Button>
             </Reveal>
           </div>

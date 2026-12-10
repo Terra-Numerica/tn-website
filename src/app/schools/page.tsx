@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CalendarRange, Compass, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "@/components/icons";
+import { EventSessions } from "@/components/EventSessions";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";
@@ -68,10 +69,7 @@ export default function Schools() {
               <p className={styles.gradeText}>
                 Trois sessions d’une semaine par an (environ 15 élèves), à Terra Numerica Sophia et au centre Inria d’Université Côte d’Azur.
               </p>
-              <ul className={styles.sessions}>
-                <li className={styles.session}><span>14–18 décembre 2026</span><span className={styles.sessionClosed}>Complet</span></li>
-                <li className={styles.session}><span>15–19 février 2027</span><span className={styles.sessionOpen}>Ouvert</span></li>
-              </ul>
+              <EventSessions slug="stage-3e" emptyText="Prochaines sessions : bientôt en ligne." />
               <p className={styles.gradeHours}>Lun., mar., jeu., ven. : 9h–16h · Mer. : 9h–12h</p>
             </article>
           </Reveal>
@@ -93,7 +91,7 @@ export default function Schools() {
                   ]}
                 />
               </div>
-              <p className={styles.gradeNote}>Offre 2026-2027 et candidatures : bientôt en ligne.</p>
+              <EventSessions slug="stage-2nde" dark emptyText="Offre et candidatures : bientôt en ligne." />
             </article>
           </Reveal>
         </div>

@@ -1,7 +1,8 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useAgenda } from "@/lib/events/useAgenda";
+import { fragments } from "@/lib/events/client";
+import { useFragment } from "@/lib/events/useFragment";
 import styles from "./Agenda.module.css";
 
 /**
@@ -9,7 +10,7 @@ import styles from "./Agenda.module.css";
  * markup) and styled through its `tne-*` classes in Agenda.module.css.
  */
 export function Agenda() {
-  const agenda = useAgenda();
+  const agenda = useFragment(fragments.agenda);
 
   return (
     <div className={styles.agenda} aria-busy={agenda.status === "loading"} aria-live="polite">

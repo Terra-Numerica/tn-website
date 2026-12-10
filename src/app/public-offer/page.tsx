@@ -25,7 +25,7 @@ export default function PublicOffer() {
         title={<>Vivez l’expérience du numérique <span className={effects.textGradient}>chaque premier samedi du mois</span></>}
         intro="Le rendez-vous de divertissement et de partage autour du numérique à Terra Numerica Sophia. Jeune explorateur (dès 7 ans), jeune adulte, particulier ou professionnel : expérimentez le numérique à travers son histoire, ses fondements, ses enjeux, ses applications et ses innovations."
       >
-        <Button href="/calendar">Agenda 2026-2027</Button>
+        <Button href="/calendar">Voir l’agenda</Button>
         <Button href="/contact" variant="secondary">Réserver une session</Button>
       </PageHero>
 

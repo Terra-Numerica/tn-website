@@ -98,32 +98,9 @@
   color: rgb(255 255 255 / 70%);
 }
 
-.sessions {
-  display: grid;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-  font-size: 0.875rem;
-  line-height: calc(1.25 / 0.875);
-}
 
-.session {
-  display: flex;
-  justify-content: space-between;
-  border-radius: 0.75rem;
-  background-color: #fff;
-  padding: 0.75rem 1rem;
-  box-shadow: 0 0 0 1px rgb(26 24 45 / 5%);
-}
 
-.sessionClosed {
-  font-weight: 600;
-  color: var(--tn-muted);
-}
 
-.sessionOpen {
-  font-weight: 600;
-  color: var(--tn-green);
-}
 
 .gradeHours {
   margin-top: 1rem;
@@ -136,12 +113,6 @@
   margin-top: 1.5rem;
 }
 
-.gradeNote {
-  margin-top: 1.5rem;
-  font-size: 0.875rem;
-  line-height: calc(1.25 / 0.875);
-  color: rgb(255 255 255 / 55%);
-}
 
 .events {
   display: grid;

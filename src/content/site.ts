@@ -13,6 +13,7 @@ export const site = {
     mapsUrl:
       "https://www.openstreetmap.org/search?query=18%20rue%20Fr%C3%A9d%C3%A9ric%20Mistral%2006560%20Valbonne",
   },
+  // TODO: replace with the new, year-independent subscription link.
   newsletterUrl:
     "https://evento.renater.fr/survey/inscription-liste-de-diffusion-terra-numerica-2026-2027-co2myoyr",
   portalUrl: "https://portail.terra-numerica.org/",
@@ -61,7 +62,7 @@ export const nav = [
       { label: "Grand public", href: "/public-offer", desc: "Chaque 1er samedi du mois, Terra Numerica Connect" },
     ],
   },
-  { label: "Agenda 2026-2027", href: "/calendar" },
+  { label: "Agenda", href: "/calendar" },
   {
     label: "Médias & contact",
     items: [

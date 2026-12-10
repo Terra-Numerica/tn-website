@@ -11,7 +11,7 @@ import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Agenda 2026-2027",
+  title: "Agenda",
   description: "Tous les rendez-vous Terra Numerica : samedis en famille, Fête de la science, stages, semaines du numérique.",
 };
 
@@ -19,9 +19,9 @@ export default function Calendar() {
   return (
     <>
       <PageHero
-        eyebrow="Agenda 2026-2027"
-        title={<>Douze mois, <span className={effects.textGradient}>douze aventures</span></>}
-        intro="Des samedis en famille, des soirées, des stages et des temps forts dans toute la région. Les inscriptions ouvrent environ un mois avant chaque date."
+        eyebrow="Agenda"
+        title={<>Toute l’année, <span className={effects.textGradient}>de nouvelles aventures</span></>}
+        intro="Des samedis en famille, des soirées, des stages et des temps forts dans toute la région. Inscription en ligne, dans la limite des places disponibles."
       >
         <Button href="/contact">Réserver une session</Button>
         <Button href={site.newsletterUrl} variant="secondary">Recevoir l’agenda</Button>

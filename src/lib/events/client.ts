@@ -1,17 +1,25 @@
 /**
- * Access to the tn-events agenda fragment (see `docs/agenda-fragment.md`).
+ * Access to the HTML fragments of tn-events (contracts in `docs/`).
  *
- * The client is chosen at runtime from `/config.json` (no rebuild needed):
+ * The client is chosen at runtime from `/config.json`:
  * - `eventsBaseUrl` set   → HTTP client calling tn-events;
  * - `eventsBaseUrl` empty → offline mock producing the same markup.
  */
 
+/** Fragment paths, relative to the tn-events base URL. */
+export const fragments = {
+  /** Agenda of the events open to all (docs/agenda-fragment.md). */
+  agenda: "/events/fragments/agenda",
+  /** Upcoming sessions of one event (docs/sessions-fragment.md). */
+  sessions: (slug: string) => `/events/fragments/sessions/${encodeURIComponent(slug)}`,
+};
+
 export interface EventsClient {
-  /** Returns the agenda fragment (`div.tne-agenda`), as trusted HTML. */
-  fetchAgenda(): Promise<string>;
+  /** Returns the fragment at `path`, as trusted HTML. */
+  fetchFragment(path: string): Promise<string>;
 }
 
-/** Public tn-events page, used as fallback link when the agenda cannot be shown. */
+/** Public tn-events page, used as fallback link when a fragment cannot be shown. */
 export const DEFAULT_EVENTS_APP_URL = "https://events.terra-numerica.org/events/";
 
 type SiteConfig = { eventsBaseUrl?: string };
@@ -20,10 +28,10 @@ export type EventsSetup = { client: EventsClient; appUrl: string };
 
 function httpClient(baseUrl: string): EventsClient {
   return {
-    async fetchAgenda() {
+    async fetchFragment(path) {
       // Plain GET without custom header: no CORS preflight, no credentials.
-      const res = await fetch(`${baseUrl}/events/fragments/agenda`, { credentials: "omit" });
-      if (!res.ok) throw new Error(`tn-events agenda: HTTP ${res.status}`);
+      const res = await fetch(baseUrl + path, { credentials: "omit" });
+      if (!res.ok) throw new Error(`tn-events ${path}: HTTP ${res.status}`);
       return res.text();
     },
   };
@@ -39,9 +47,6 @@ async function setup(): Promise<EventsSetup> {
   return { client: mockClient(DEFAULT_EVENTS_APP_URL), appUrl: DEFAULT_EVENTS_APP_URL };
 }
 
-/** tn-events caches the fragment for 5 minutes: no point fetching it more often. */
-const MAX_AGE_MS = 5 * 60 * 1000;
-let cached: { at: number; promise: Promise<string> } | null = null;
 let setupPromise: Promise<EventsSetup> | null = null;
 
 export function getEventsSetup(): Promise<EventsSetup> {
@@ -52,16 +57,20 @@ export function getEventsSetup(): Promise<EventsSetup> {
   return setupPromise;
 }
 
-/** Loads the agenda fragment, shared by every component of the page. */
-export function loadAgenda(): Promise<string> {
-  if (!cached || Date.now() - cached.at > MAX_AGE_MS) {
-    const promise = getEventsSetup()
-      .then(({ client }) => client.fetchAgenda())
-      .catch((err) => {
-        cached = null;
-        throw err;
-      });
-    cached = { at: Date.now(), promise };
-  }
-  return cached.promise;
+/** tn-events caches its fragments for 5 minutes: no point fetching them more often. */
+const MAX_AGE_MS = 5 * 60 * 1000;
+const cache = new Map<string, { at: number; promise: Promise<string> }>();
+
+/** Loads a fragment once for every component of the page that needs it. */
+export function loadFragment(path: string): Promise<string> {
+  const hit = cache.get(path);
+  if (hit && Date.now() - hit.at <= MAX_AGE_MS) return hit.promise;
+  const promise = getEventsSetup()
+    .then(({ client }) => client.fetchFragment(path))
+    .catch((err) => {
+      cache.delete(path);
+      throw err;
+    });
+  cache.set(path, { at: Date.now(), promise });
+  return promise;
 }
