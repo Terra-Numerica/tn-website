@@ -16,9 +16,10 @@ Puis ouvrir http://localhost:3000.
 
 | Quoi | Fichier |
 | --- | --- |
-| Textes, thèmes de la saison, partenaires, presse, FAQ… | `src/content/site.ts` |
+| Données éditoriales : coordonnées, menu, chiffres clés, partenaires, FAQ, offres d'emploi, archives presse/vidéos/lettres… (voir « Données éditoriales » ci-dessous) | `content/*.yml` |
+| Textes des pages (titres, introductions, cartes) : pas encore extraits | `src/app/<page>/page.tsx` |
 | Agenda et sessions de stages : aucune donnée dans le site, ils viennent de tn-events (voir ci-dessous) | `docs/agenda-fragment.md`, `docs/sessions-fragment.md` |
-| Rosette thématique (domaines, thématiques, ODD) | `src/content/rosette.ts` |
+| Rosette thématique (domaines, thématiques, ODD), en attendant l'API du catalogue | `content/rosette.yml` |
 | Couleurs de la charte (variables `--tn-*`), reset CSS, typographie de base | `src/app/globals.css` |
 | Style d'un composant ou d'une page | le fichier `*.module.css` placé à côté (ex. `Header.module.css`, `page.module.css`) |
 | Effets partagés (dégradé de texte, grille…), conteneur centré | `src/styles/effects.module.css`, `src/styles/layout.module.css` |
@@ -26,6 +27,14 @@ Puis ouvrir http://localhost:3000.
 | Autres pages | `src/app/<page>/page.tsx` |
 | Composants (en-tête, rosace, animations…) | `src/components/` (icônes SVG : `icons.tsx`) |
 | Logos (extraits de la charte, vectoriels) | `public/brand/` |
+
+## Données éditoriales
+
+Les données modifiables sans connaître le code sont des fichiers YAML dans `content/` (archives dans `content/archives/`). Le reste du dépôt n'en contient aucune.
+
+- **Lecture** : les fichiers sont importés au build grâce à un loader Turbopack (`tools/yaml-loader.cjs`, déclaré dans `next.config.ts`), puis validés par `src/content/*.ts`, qui exposent les données aux pages.
+- **Validation** : `src/lib/schema.ts` décrit pour chaque fichier les champs attendus (texte non vide, lien, adresse web, identifiant YouTube, couleur, valeurs autorisées…). Une erreur fait échouer le build avec le nom du fichier et le chemin du champ, par exemple `Invalid content in content/venues.yml: partnerSpaces[16].address: expected a non-empty text`. Un champ inconnu (faute de frappe) est aussi une erreur.
+- **Ajouter un champ** : le déclarer dans le schéma du module `src/content/*.ts` correspondant, puis l'utiliser dans la page.
 
 ## Conventions de style
 

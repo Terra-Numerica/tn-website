@@ -1,0 +1,71 @@
+menu:
+  - label: Terra Numerica
+    items:
+      - label: Bienvenue à Terra Numerica
+        href: /project
+        desc: Mission, objectifs et valeurs
+      - label: Ressources ludiques
+        href: /resources
+        desc: Portail, jeux en ligne, rosace des ateliers
+      - label: Espaces de Culture Numérique
+        href: /venues
+        desc: Terra Numerica Sophia et les Espaces Partenaires
+      - label: Terra Numerica en chiffres
+        href: /key-figures
+        desc: 172 000 personnes, 288 lieux d’action
+  - label: Le collectif
+    items:
+      - label: Le collectif
+        href: /collective
+        desc: Rejoindre l’aventure, liste de diffusion
+      - label: Les membres passionné(e)s
+        href: /members
+        desc: Une centaine de membres
+      - label: Lab Créativité Terra Numerica
+        href: /lab
+        desc: Les groupes de travail thématiques
+      - label: L’équipe de coordination
+        href: /coordination
+        desc: Celles et ceux qui font tourner le projet
+      - label: Partenaires et financeurs
+        href: /partners
+        desc: Une cinquantaine de structures engagées
+      - label: Offres d’emploi
+        href: /jobs
+        desc: CDD, apprentissage, candidatures spontanées
+  - label: Nos offres
+    items:
+      - label: Toutes nos offres
+        href: /offers
+        desc: Pour tous les publics et tous les niveaux
+      - label: Scolaires & jeunes
+        href: /schools
+        desc: Modules Déclic, Exploratoire, Expédition, stages
+      - label: Professionnels
+        href: /professionals
+        desc: Team building, formations éducation et médiation
+      - label: Grand public
+        href: /public-offer
+        desc: Chaque 1er samedi du mois, Terra Numerica Connect
+  - label: Agenda
+    href: /calendar
+  - label: Médias & contact
+    items:
+      - label: Médias
+        href: /media
+        desc: Toutes nos publications et nos réseaux
+      - label: La lettre Terra Numerica
+        href: /newsletter-archive
+        desc: Les lettres d’information depuis 2020
+      - label: Articles sur Terra Numerica
+        href: /press
+        desc: La revue de presse, de 2018 à aujourd’hui
+      - label: Reportages TV
+        href: /tv-reports
+        desc: Terra Numerica à la télévision
+      - label: Vidéothèque
+        href: /video-library
+        desc: Nos actions marquantes en vidéo
+      - label: Contact et mentions légales
+        href: /contact
+        desc: Une question ? Une demande ?

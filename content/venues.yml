@@ -1,0 +1,104 @@
+sciencetourTowns:
+  - Château-Arnoux
+  - Digne-les-Bains
+  - Manosque
+  - Saint-Martin-Vésubie
+  - Breil-sur-Roya
+  - Aups
+  - Brignoles
+  - Draguignan
+  - La Seyne-sur-Mer
+partnerSpaces:
+  - name: Fab’Ecole du 06 (DRANE Nice et Collège Pierre Bertone, Antibes, Département des Alpes-Maritimes)
+    address: 653, route de Grasse, 06600 Antibes
+    activities: activités de cocréation, médiation scientifique, formation (toute l’année), prototypage, expositions, imprimante 3D
+    keywords: mathématiques, informatique, robotique imprimante 3D, découpe laser, prototypage, fabrication numérique, créativité, fablab, cocréation, compétences 21e siècle
+  - name: Fab’Ecole du 83 (DRANE Nice, Collège Maurice Genevoix, Toulon, Département du Var)
+    address: 1109, boulevard des Armaris, 83100 Toulon
+    activities: cocréation, médiation scientifique, formation, prototypage, fabrication numérique, expositions
+    keywords: mathématiques, informatique, robotique imprimante 3D, découpe laser, prototypage, fabrication numérique, créativité, fablab, cocréation, compétences 21e siècle
+  - name: Club Terra Numerica du Collège Yves Montand, Vinon-sur-Verdon (partenariat avec l’association Institut Esope 21)
+    address: 351, avenue de la Paludette, Vinon-sur-Verdon 83560
+    activities: club (toute l’année), des projets de recherche en groupes et activités tournées vers le grand public ou non (fête de la science, etc.), co-construction de ressources pédagogiques
+    keywords: toutes les sciences, climat, numérique
+  - name: Club Terra Numerica du Collège Jean Rostand, Nice
+    address: 98, boulevard de la Madeleine, Nice
+    activities: club (toute l’année), activités de médiation ponctuelles (toute l’année), projets de recherche en groupe (pendant l’année), expositions, exposés/conférences/tables rondes
+    keywords: mathématiques, numérique
+  - name: Campus International de Valbonne (partenariat avec l’association PoBot)
+    address: 190, rue Frédéric Mistral, Valbonne 06650
+    activities: médiation scientifique ponctuelle (toute l’année) + projets de recherche en groupe, activités type concours (cf. Pobot-Junior-Cup), expositions, formations
+    keywords: fablab, robotique, capteur, robots, scratch, programmation
+  - name: Collège Sidney Bechet, Antibes Juan-les-Pins
+    address: 45, avenue des amphores, Juan-les-Pins 06160
+    activities: club (toute l’année), animations scolaires, animations sur les temps périscolaires, expositions, exposés/conférences/tables rondes, construction de ressources pédagogiques
+    keywords: mathématiques, numérique éducatif, développement durable
+  - name: Collège le Pré des Roures, le Rouret
+    address: 7, route de Nice, Le Rouret 06650
+    activities: médiation scientifique ponctuelle (toute l’année), expositions
+    keywords: développement durable, arts, mathématiques, géométrie, spirales
+  - name: Collège César, Roquefort-Les-Pins
+    address: 1600 route de Valbonne, 06330 Roquefort-les-Pins
+    activities: ateliers de médiation scientifique et numérique (toute l’année)
+    keywords: code club, Scratch, Python, informatique embarquée, algorithmes, environnement, mathématiques, physique, technologie
+  - name: Collège Pablo Picasso, Vallauris
+    address: 7 avenue de l’hoiptal, Vallauris 06220
+    activities: Club robotique, Math.en.Jean, activités avec divers logiciels (tableurs, scratch) + imprimante 3D, 2 classes coopératives…
+    keywords: mathématiques, informatique, robotique
+  - name: Collège l’Eganaude, Biot, Sophia Antipolis
+    address: 3140, route des Dolines, 06410 Biot
+    activities: concours (Kangourou, Alkindi, rallye Mathématiques), option astronomie, Brevet d’Initiation Aéronautique, robotique, code club
+    keywords: mathématiques, astronomie, robotique, informatique
+  - name: Collège Emile Roux, Le Cannet
+    address: 31, chemin des Plaines, 06110 Le Cannet
+    activities: MAths.en.JEANS, robotique, Pobot challenge, création d’automates comme des véhicules autonomes (cordée de la réussite)
+    keywords: mathématiques, technologie, français, robotique, informatique
+  - name: Le Fablab du Collège Les Mimosas, Mandelieu
+    address: 1216 av du Général Garbay, 06210 Mandelieu La Napoule
+    activities: club coding code, ateliers fablab, capteurs
+    keywords: fablab, internet des objets, mathématiques, technologie, robotique, informatique, intelligence artificielle
+  - name: Collège Jean Henri Fabre, Nice
+    address: 26 boulevard Henri Sappia, 06100 Nice
+    activities: informatique débranchée, ateliers créatifs
+    keywords: informatique débranchée, médiation
+  - name: Collège La Marquisanne, Toulon
+    address: 48, chemin Belle Visto, Toulon 83
+    activities: Club Scratch, mathématiques
+    keywords: mathématiques, informatique, réseau REP+
+  - name: Espace Service Jeunesse – Bresque/Verdon porté par le collège Henri Nans, Aups (Var)
+    address: allée Jean Moulin, Aups 83630
+    activities: médiation scientifique et numérique, activités ludiques, robotique, conférences, tables rondes, sensibilisation activités scientifiques filles et garçons
+    keywords: mathématiques, informatique, informatique débranchée, robotique, fablab
+  - name: EPTN du Haut-Var, Rians, géré par l’association Institut Esope 21
+    activities: médiation scientifique ponctuelle (toute l’année), projets de recherche en groupe, animations scolaires, expositions, exposés/conférences/tables rondes, activités tournées vers un évènement grand public ou non (fête de la science)
+    keywords: toutes les sciences, sciences du numérique
+  - name: Espace numérique et scientifique de la Vésubie, Belvédère, géré par Apprentis-Pas-Sages
+    address: 87, rue des herbes, Belvédère 06450
+    activities: club (toute l’année), mini-stages (pendant les vacances), activités de médiation ponctuelles (toute l’année), formations, animations scolaires, animations sur les temps périscolaires, exposés/conférences/tables rondes, activités de construction de ressources pédagogiques, activités tournées vers un événement grand public ou non (fête de la science), café sciences
+    keywords: sciences, environnement, chimie, énergies, océans, astronomie, numérique
+  - name: Tiers-lieu à l’Ariane, Nice, géré par Les Petits Débrouillards (antenne des Alpes Maritimes)
+    address: boulevard de l’Ariane, Nice 06300
+    activities: club (toute l’année), mini-stages, activités de médiation ponctuelles (toute l’année), animations scolaires, animations sur les temps périscolaires, activités de sensibilisation, expositions, exposés/conférences/tables rondes, ateliers de prototypage, ateliers de génération d’idées/exploitation, prototypage et tests, hackathons, ateliers, co-création de ressources pédagogiques activités tournées vers un événement grand public (fête de la science, etc.)
+    keywords: formation numérique, numérique artistique, Class’code, programmation, transition écologique, vivre ensemble
+  - name: Le Cyberkiosc, Valbonne géré par l’association Sophia, Loisirs & Valbonne (SLV)
+    address: sous la mairie, Valbonne Village, 06560
+    activities: mini-stages, activités de médiation ponctuelles (toute l’année), animations type concours, appropriation des sciences du numérique par les citoyens et la société
+    keywords: robotique, médiation, scolaires, jeunes <18 ans, citoyens, tout public
+  - name: Médiathèque Colette du réseau CASA, Valbonne Sophia Antipolis, en partenariat avec l’association SLV
+    address: 1855 route des Dolines – Carrefour de Garbejaïre, 06560 Valbonne
+    activities: médiation scientifique et numérique, fête de la science, semaine du cerveau, expositions, ateliers ludiques et pédagogiques, activités scientifiques et culturelles, accueils de groupes, conférences, lab et robothèque en collaboration avec l’association SLV
+    keywords: fête de la science, robothèque, sciences, médiation, environnement, écologie, programmation, numérique
+  - name: Médiathèque Albert Camus du réseau CASA, Antibes Juan-les-Pins
+    address: 19 bis boulevard Chancel, 06600 Antibes Juan-les-Pins
+    activities: atelier robotique ludique, villes interactives de demain, escape game, programmation d’un robot (en partenariat avec canopé 06), médiation scientifique et numérique, fête de la science, conférences
+    keywords: programmation, robot, escape game
+  - name: Espace de l’Art Concret, Mouans-Sartoux
+    address: Centre de l’Art Concret, Château de Mouans, Mouans-Sartoux 06370
+    activities: médiations avec les scolaires, fête de la science, animations, ateliers pédagogiques, formations, expositions, conférences, tables rondes, stages, etc
+    keywords: Arts et Sciences, géométrie, nombre d’or, suite de Fibonacci, spirales, règles de jeu, mesure, rythme, grille, médiation, co-création, jeux éducatifs, ressources pédagogiques, tout public, scolaires, public temps libre, etc
+  - name: Labo de maths et d’informatique, Lycée Val de Durance, Pertuis
+    address: Rte de la Bonde, 84120 Pertuis
+    activities: activités MATh.en.JEANS, stages, expositions, débats, sensibilisation filles&maths&informatique, co-création d’objets mathématiques, médiation scientifique et numérique, formation WIMS. Actions lors de la fête de la science, la semaine des maths, etc
+    keywords: mathématiques, informatique, fablab, imprimante 3D, découpe laser, prototypage, fabrication numérique, créativité
+  - name: La Fabrique Pédagogique du INSPE de la Seyne-sur-Mer
+    address: 59 Allée Émile Pratali 83500 La Seyne-sur-Mer

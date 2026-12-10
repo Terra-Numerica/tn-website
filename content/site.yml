@@ -1,0 +1,28 @@
+site:
+  name: Terra Numerica
+  tagline: Les sciences du numérique à portée de main
+  email: contact@terra-numerica.org
+  address:
+    place: Terra Numerica Sophia
+    street: 18 rue Frédéric Mistral
+    city: 06560 Valbonne
+    region: Sophia Antipolis · Région Sud
+    mapsUrl: https://www.openstreetmap.org/search?query=18%20rue%20Fr%C3%A9d%C3%A9ric%20Mistral%2006560%20Valbonne
+  newsletterUrl: https://evento.renater.fr/survey/inscription-liste-de-diffusion-terra-numerica-2026-2027-co2myoyr
+  portalUrl: https://portail.terra-numerica.org/
+  gamesUrl: https://portail.terra-numerica.org/games
+  socials:
+    - name: LinkedIn
+      url: https://fr.linkedin.com/company/terra-numerica
+    - name: Instagram
+      url: https://www.instagram.com/terranumerica
+    - name: YouTube
+      url: https://www.youtube.com/channel/UCWYouN1klJaJy2IUFg5vFGQ
+    - name: Facebook
+      url: https://www.facebook.com/TerraNumerica/
+    - name: Bluesky
+      url: https://bsky.app/profile/terra-numerica.bsky.social
+    - name: Mastodon
+      url: https://mastodon.social/@TerraNumerica
+  award: Prix Gilles Dowek 2026 de la médiation en informatique — Société informatique de France, avec Inria et le CNRS
+  heroVideoId: 4idsHKI4dDQ

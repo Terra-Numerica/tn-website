@@ -1,0 +1,116 @@
+/**
+ * Minimal runtime validation of the editorial data files (content/*.yml).
+ *
+ * Each check returns the value with its TypeScript type, or throws an error
+ * naming the file and the faulty field, which makes the build fail:
+ *
+ *   const data = load("faq.yml", raw, object({ faqs: list(object({ q: text, a: text })) }));
+ */
+
+export type Check<T> = (value: unknown, path: string) => T;
+
+class ContentError extends Error {}
+
+const fail = (path: string, expected: string, value: unknown): never => {
+  throw new ContentError(`${path || "(root)"}: expected ${expected}, got ${JSON.stringify(value) ?? "nothing"}`);
+};
+
+/** Non-empty text. */
+export const text: Check<string> = (v, path) => (typeof v === "string" && v.trim() !== "" ? v : fail(path, "a non-empty text", v));
+
+/** Text that may be empty. */
+export const anyText: Check<string> = (v, path) => (typeof v === "string" ? v : fail(path, "a text", v));
+
+export const number: Check<number> = (v, path) => (typeof v === "number" && Number.isFinite(v) ? v : fail(path, "a number", v));
+
+/** Text matching a pattern, described for error messages. */
+export const matching =
+  (pattern: RegExp, description: string): Check<string> =>
+  (v, path) =>
+    typeof v === "string" && pattern.test(v) ? v : fail(path, description, v);
+
+/** Absolute web address. */
+export const url = matching(/^https?:\/\/\S+$/, "a web address (https://…)");
+
+/** Link: site page (/…), web address or e-mail (mailto:…). */
+export const link = matching(/^(\/\S*|https?:\/\/\S+|mailto:\S+)$/, "a link (/page, https://… or mailto:…)");
+
+export const email = matching(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "an e-mail address");
+
+export const color = matching(/^#[0-9a-fA-F]{6}$/, "a color (#RRGGBB)");
+
+export const youtubeId = matching(/^[\w-]{11}$/, "a YouTube video id (11 characters)");
+
+/** One of a fixed set of values. */
+export const oneOf =
+  <const T extends string>(...values: T[]): Check<T> =>
+  (v, path) =>
+    values.includes(v as T) ? (v as T) : fail(path, `one of ${values.join(", ")}`, v);
+
+export const optional =
+  <T>(check: Check<T>): Check<T | undefined> =>
+  (v, path) =>
+    v === undefined || v === null ? undefined : check(v, path);
+
+export const list =
+  <T>(check: Check<T>, { min = 0 } = {}): Check<T[]> =>
+  (v, path) => {
+    if (!Array.isArray(v)) return fail(path, "a list", v);
+    if (v.length < min) return fail(path, `a list of at least ${min} item(s)`, v);
+    return v.map((item, i) => check(item, `${path}[${i + 1}]`));
+  };
+
+type Shape = Record<string, Check<unknown>>;
+type FromShape<S extends Shape> = { [K in keyof S]: ReturnType<S[K]> };
+
+/** Object with exactly these fields: an unknown field (typo…) is an error. */
+export const object =
+  <S extends Shape>(shape: S): Check<FromShape<S>> =>
+  (v, path) => {
+    if (typeof v !== "object" || v === null || Array.isArray(v)) return fail(path, "a group of fields", v);
+    const record = v as Record<string, unknown>;
+    for (const key of Object.keys(record)) {
+      if (!(key in shape)) fail(path ? `${path}.${key}` : key, `no such field (known fields: ${Object.keys(shape).join(", ")})`, record[key]);
+    }
+    const result: Record<string, unknown> = {};
+    for (const [key, check] of Object.entries(shape)) {
+      const value = check(record[key], path ? `${path}.${key}` : key);
+      if (value !== undefined) result[key] = value;
+    }
+    return result as FromShape<S>;
+  };
+
+/** Object whose fields are all of the same kind, with free keys. */
+export const record =
+  <T>(check: Check<T>): Check<Record<string, T>> =>
+  (v, path) => {
+    if (typeof v !== "object" || v === null || Array.isArray(v)) return fail(path, "a group of fields", v);
+    return Object.fromEntries(Object.entries(v).map(([key, value]) => [key, check(value, `${path}.${key}`)]));
+  };
+
+/** First of several shapes that matches (e.g. a menu entry: link or group of links). */
+export const either =
+  <A, B>(a: Check<A>, b: Check<B>, description: string): Check<A | B> =>
+  (v, path) => {
+    try {
+      return a(v, path);
+    } catch (errorA) {
+      if (!(errorA instanceof ContentError)) throw errorA;
+      try {
+        return b(v, path);
+      } catch (errorB) {
+        if (!(errorB instanceof ContentError)) throw errorB;
+        return fail(path, `${description} (${errorA.message} / ${errorB.message})`, v);
+      }
+    }
+  };
+
+/** Validates a parsed data file; the error message names the file to fix. */
+export function load<T>(file: string, data: unknown, check: Check<T>): T {
+  try {
+    return check(data, "");
+  } catch (error) {
+    if (error instanceof ContentError) throw new Error(`Invalid content in content/${file}: ${error.message}`);
+    throw error;
+  }
+}

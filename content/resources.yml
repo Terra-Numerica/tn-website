@@ -1,0 +1,17 @@
+resources:
+  - title: Portail des ressources
+    text: Des dizaines d’ateliers documentés, prêts à animer en classe ou en médiathèque.
+    href: https://portail.terra-numerica.org/
+    tag: En ligne
+  - title: Jeux en ligne
+    text: "Algorithmes, graphes, logique : apprenez en jouant, depuis n’importe quel écran."
+    href: https://portail.terra-numerica.org/games
+    tag: Gratuit
+  - title: Manuel Galéjade
+    text: "Volume I de la collection Terra Numerica : s’initier aux maths et à l’informatique en jouant avec les graphes. Sans (presque) aucun calcul."
+    href: https://terra-numerica.org/manuel-galejade/
+    tag: PDF · version 2025
+  - title: Livret du Science Tour
+    text: 60 pages, 40 fiches d’activités conçues avec Les Petits Débrouillards et dix partenaires.
+    href: https://terra-numerica.org/livret-activites-sttn/
+    tag: PDF · 2025

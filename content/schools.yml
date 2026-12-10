@@ -1,0 +1,42 @@
+modules:
+  - name: Déclic
+    duration: 2 heures
+    title: La visite découverte
+    text: "La classe explore un parcours d’ateliers en demi-groupes. Les thèmes sont choisis avec vous et adaptés au niveau. En option : forum des métiers ou conférence interactive."
+  - name: Exploratoire
+    duration: Plusieurs séances
+    title: Le fil rouge de l’année
+    text: Ateliers ludiques, conférences et rencontres métiers répartis dans l’année, en complément de votre programme.
+  - name: Expédition
+    duration: Toute l’année
+    title: Le projet qui fait grandir
+    text: "Votre classe mène un vrai projet numérique : au moins trois interventions, un suivi, puis une restitution où les élèves deviennent à leur tour passeurs de sciences."
+flagshipEvents:
+  - title: Village des sciences du numérique
+    when: Octobre
+    where: Terra Numerica Sophia
+    text: Une semaine dédiée aux scolaires pendant la Fête de la science.
+  - title: Semaine du numérique et des sciences informatiques
+    when: Janvier
+    where: Marseille
+    text: Pour les écoles, collèges et lycées.
+  - title: Semaine des maths
+    when: Autour du 14 mars
+    where: Toute la région
+    text: Pour les élèves et leurs enseignants.
+  - title: Semaine du numérique éducatif
+    when: Printemps
+    where: Nouvelle-Calédonie
+    text: Pour les élèves, les équipes éducatives et les parents.
+  - title: Forum des maths
+    when: Printemps
+    where: Porto-Vecchio
+    text: Pour les élèves de l’académie de Corse.
+  - title: Semaine du numérique VSA
+    when: Printemps
+    where: Valbonne Sophia Antipolis
+    text: Six jours d’activités pour les scolaires et le grand public.
+  - title: Olympiades d’informatique & Trophées NSI
+    when: Mai–juin
+    where: Avec l’Éducation nationale
+    text: Remises des prix des jeunes talents.
