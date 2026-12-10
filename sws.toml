@@ -15,7 +15,7 @@ ignore-hidden-files = true
 [[advanced.headers]]
 source = "**"
 [advanced.headers.headers]
-Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://events.terra-numerica.org; frame-src https://www.youtube-nocookie.com https://embed.francetv.fr https://videos.tvmonaco.com https://www.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://i.ytimg.com; font-src 'self'; connect-src 'self' https://app-176e3df1-f666-4625-bb50-7a1d8ee59411.cleverapps.io https://events.terra-numerica.org; frame-src https://www.youtube-nocookie.com https://embed.francetv.fr https://videos.tvmonaco.com https://www.google.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
 Strict-Transport-Security = "max-age=63072000; includeSubDomains"
 X-Content-Type-Options = "nosniff"
 X-Frame-Options = "DENY"

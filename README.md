@@ -94,10 +94,10 @@ Le site n'a ni base de données ni variable d'environnement en production : le f
 L'agenda et les sessions de stages sont des fragments HTML fournis par tn-events (contrats : `docs/agenda-fragment.md`, `docs/sessions-fragment.md`), chargés par le navigateur et stylés dans `src/components/Agenda.module.css` et `src/components/EventSessions.module.css`. L'URL de tn-events se règle **sans recompiler le site** dans `config.json` à la racine du site déployé (copié depuis `public/config.json`) :
 
 ```json
-{ "eventsBaseUrl": "https://events.terra-numerica.org" }
+{ "eventsBaseUrl": "https://app-176e3df1-f666-4625-bb50-7a1d8ee59411.cleverapps.io" }
 ```
 
-- Valeur commitée : l'URL de production de tn-events. `eventsBaseUrl` vide : une maquette locale (`src/lib/events/mock.ts`) produit le même balisage. Ajouter `?mock-events=error` ou `?mock-events=empty` à l'URL d'une page pour voir les états d'erreur et d'agenda vide.
+- Valeur commitée : l'adresse Clever Cloud de tn-events, qui reste valide après l'activation du domaine `events.terra-numerica.org`. Les deux sont autorisées dans la CSP : passer de l'une à l'autre ne demande que de modifier `config.json`. `eventsBaseUrl` vide : une maquette locale (`src/lib/events/mock.ts`) produit le même balisage. Ajouter `?mock-events=error` ou `?mock-events=empty` à l'URL d'une page pour voir les états d'erreur et d'agenda vide.
 - **Développement local** : ne pas modifier `config.json`, mais créer un fichier `.env.local` (non versionné) contenant `NEXT_PUBLIC_EVENTS_BASE_URL=http://localhost:8000` (tn-events local) ou `NEXT_PUBLIC_EVENTS_BASE_URL=mock` (maquette). Cette variable est prioritaire sur `config.json` et intégrée au code lors du build : ne jamais la définir sur Clever Cloud, et ne pas déployer un `out/` construit localement avec elle.
 - L'origine de tn-events doit figurer dans `connect-src` (CSP de `sws.toml`, et de `public/.htaccess` pour le repli Apache), et l'origine du site doit être autorisée (CORS) côté tn-events.
 Le build télécharge la police Poppins (Google Fonts) : il nécessite un accès réseau.
