@@ -48,7 +48,7 @@ npm run build   # génère le site statique dans out/
 ```
 
 Le dossier `out/` contient tout le site, y compris `.htaccess` (en-têtes de sécurité, copié depuis `public/.htaccess`).
-Le site n'a ni base de données ni variable d'environnement : le formulaire de contact ouvre le client de messagerie du visiteur.
+Le site n'a ni base de données ni variable d'environnement en production : le formulaire de contact ouvre le client de messagerie du visiteur.
 
 ### Agenda et sessions de stages (tn-events)
 
@@ -58,7 +58,8 @@ L'agenda et les sessions de stages sont des fragments HTML fournis par tn-events
 { "eventsBaseUrl": "https://events.terra-numerica.org" }
 ```
 
-- `eventsBaseUrl` vide : une maquette locale (`src/lib/events/mock.ts`) produit le même balisage. Ajouter `?mock-events=error` ou `?mock-events=empty` à l'URL d'une page pour voir les états d'erreur et d'agenda vide.
+- Valeur commitée : l'URL de production de tn-events. `eventsBaseUrl` vide : une maquette locale (`src/lib/events/mock.ts`) produit le même balisage. Ajouter `?mock-events=error` ou `?mock-events=empty` à l'URL d'une page pour voir les états d'erreur et d'agenda vide.
+- **Développement local** : ne pas modifier `config.json`, mais créer un fichier `.env.local` (non versionné) contenant `NEXT_PUBLIC_EVENTS_BASE_URL=http://localhost:8000` (tn-events local) ou `NEXT_PUBLIC_EVENTS_BASE_URL=mock` (maquette). Cette variable est prioritaire sur `config.json` et intégrée au code lors du build : ne jamais la définir sur Clever Cloud, et ne pas déployer un `out/` construit localement avec elle.
 - L'origine de tn-events doit figurer dans `connect-src` (CSP de `public/.htaccess`), et l'origine du site doit être autorisée (CORS) côté tn-events.
 Le build télécharge la police Poppins (Google Fonts) : il nécessite un accès réseau.
 

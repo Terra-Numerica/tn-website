@@ -4,6 +4,10 @@
  * The client is chosen at runtime from `/config.json`:
  * - `eventsBaseUrl` set   → HTTP client calling tn-events;
  * - `eventsBaseUrl` empty → offline mock producing the same markup.
+ *
+ * For local development only, `NEXT_PUBLIC_EVENTS_BASE_URL` (in the untracked
+ * `.env.local`) overrides it: a tn-events URL, or `mock`. Next inlines it at
+ * build time, so it must never be defined on the hosting platform.
  */
 
 /** Fragment paths, relative to the tn-events base URL. */
@@ -37,11 +41,16 @@ function httpClient(baseUrl: string): EventsClient {
   };
 }
 
-async function setup(): Promise<EventsSetup> {
+async function readBaseUrl(): Promise<string> {
+  const override = process.env.NEXT_PUBLIC_EVENTS_BASE_URL?.trim();
+  if (override) return override === "mock" ? "" : override;
   const res = await fetch("/config.json", { cache: "no-cache" });
   if (!res.ok) throw new Error(`config.json: HTTP ${res.status}`);
-  const config = (await res.json()) as SiteConfig;
-  const baseUrl = config.eventsBaseUrl?.trim().replace(/\/+$/, "");
+  return ((await res.json()) as SiteConfig).eventsBaseUrl?.trim() ?? "";
+}
+
+async function setup(): Promise<EventsSetup> {
+  const baseUrl = (await readBaseUrl()).replace(/\/+$/, "");
   if (baseUrl) return { client: httpClient(baseUrl), appUrl: `${baseUrl}/events/` };
   const { mockClient } = await import("./mock");
   return { client: mockClient(DEFAULT_EVENTS_APP_URL), appUrl: DEFAULT_EVENTS_APP_URL };
