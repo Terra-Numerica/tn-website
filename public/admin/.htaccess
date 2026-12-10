@@ -1,4 +1,5 @@
-# Content-Security-Policy of the content editor (Sveltia CMS), replacing the site's one.
+# Content-Security-Policy of the content editor (Sveltia CMS) for an Apache runtime,
+# replacing the site's one. Fallback of the [[advanced.headers]] "/admin/**" block of sws.toml.
 # To complete with the origin of the authentication service once deployed.
 <IfModule mod_headers.c>
   Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://avatars.githubusercontent.com; media-src blob:; frame-src blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com; manifest-src blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
