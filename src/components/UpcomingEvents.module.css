@@ -4,6 +4,7 @@
 }
 
 .item {
+  position: relative;
   display: flex;
   gap: 1.25rem;
   border-radius: 1.5rem;
@@ -45,7 +46,6 @@
 }
 
 .title {
-  margin-top: 0.5rem;
   font-weight: 600;
   line-height: 1.375;
   color: var(--tn-navy);
@@ -71,6 +71,65 @@
 .metaIcon {
   width: 0.875rem;
   height: 0.875rem;
+}
+
+/* The whole card is clickable through the title link. */
+.titleLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.titleLink:focus-visible {
+  outline: none;
+}
+
+.item:has(.titleLink:focus-visible) {
+  outline: 2px solid var(--tn-blue);
+  outline-offset: 2px;
+}
+
+.status {
+  display: inline-block;
+  margin-top: 0.5rem;
+  border-radius: 9999px;
+  background-color: var(--tn-paper);
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: calc(1 / 0.75);
+  font-weight: 600;
+  color: var(--tn-muted);
+}
+
+.placeholder {
+  height: 6.5rem;
+  border-radius: 1.5rem;
+  background-color: rgb(26 24 45 / 6%);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.message {
+  border-radius: 1.5rem;
+  background-color: #fff;
+  padding: 1.25rem;
+  color: var(--tn-muted);
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
+}
+
+.messageLink {
+  font-weight: 600;
+  color: var(--tn-navy);
+  text-decoration: underline;
+  text-decoration-color: var(--tn-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
 }
 
 @media (hover: hover) {

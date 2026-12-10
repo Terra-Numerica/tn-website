@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { calendar, pageVideos, site } from "@/content/site";
+import { pageVideos, seasonThemes, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
@@ -52,10 +52,10 @@ export default function PublicOffer() {
       <Section tone="white">
         <SectionHeading eyebrow="Au programme cette saison" title="Un thème, une aventure" />
         <ul className={styles.months}>
-          {calendar.map((m, i) => (
+          {seasonThemes.map((m, i) => (
             <Reveal as="li" key={m.month} delay={i * 0.03}>
               <span className={styles.month}>
-                <span className={styles.monthName}>{m.month.split(" ")[0]}</span>
+                <span className={styles.monthName}>{m.month}</span>
                 <span className={styles.monthTheme}>{m.theme}</span>
               </span>
             </Reveal>

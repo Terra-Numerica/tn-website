@@ -232,115 +232,20 @@ export const audiences: Audience[] = [
   },
 ];
 
-export type CalendarEvent = {
-  date: string; // ISO date de début
-  label: string; // affichage
-  title: string;
-  place?: string;
-  audience: "Grand public" | "Scolaires" | "Pros" | "Tous";
-  note?: string;
-};
-
-export type CalendarMonth = { month: string; theme?: string; events: CalendarEvent[] };
-
-export const calendar: CalendarMonth[] = [
-  {
-    month: "Septembre 2026",
-    theme: "Il était une fois le numérique",
-    events: [
-      { date: "2026-09-05", label: "Sam. 5 sept. · 14h–18h", title: "Samedi spécial « Il était une fois le numérique »", place: "Terra Numerica Sophia", audience: "Grand public" },
-      { date: "2026-09-18", label: "Ven. 18 sept. · 18h–21h", title: "Soirée spéciale Journées européennes du patrimoine", place: "Terra Numerica Sophia", audience: "Grand public" },
-    ],
-  },
-  {
-    month: "Octobre 2026",
-    theme: "Saveurs savantes",
-    events: [
-      { date: "2026-10-02", label: "2 et 3 oct.", title: "Village des sciences du numérique « Saveurs savantes »", place: "Terra Numerica Sophia", audience: "Tous" },
-      { date: "2026-10-02", label: "Du 2 au 12 oct.", title: "Fête de la science en Région Sud", place: "Région Sud", audience: "Tous" },
-    ],
-  },
-  {
-    month: "Novembre 2026",
-    theme: "Numérique & industrie",
-    events: [
-      { date: "2026-11-05", label: "Jeu. 5 nov. · 9h30–16h30", title: "Salon Talent In Tech 2026", audience: "Pros" },
-      { date: "2026-11-07", label: "Sam. 7 nov. · 14h–18h", title: "Samedi spécial Numérique & Industrie", place: "Terra Numerica Sophia", audience: "Grand public" },
-    ],
-  },
-  {
-    month: "Décembre 2026",
-    theme: "Magie",
-    events: [
-      { date: "2026-12-04", label: "Ven. 4 déc. · 18h30", title: "Conférence « Vers l’infini et au-delà ! »", place: "Médiathèque de Saint-Cézaire-sur-Siagne", audience: "Grand public" },
-      { date: "2026-12-05", label: "Sam. 5 déc. · 14h–18h", title: "Vivez l’expérience du numérique : spéciale Magie", place: "Terra Numerica Sophia", audience: "Grand public", note: "Dès 7 ans. Inscription par e-mail (nom et prénom de chaque participant)." },
-      { date: "2026-12-14", label: "Du 14 au 18 déc.", title: "Stage de 3e (complet)", place: "Terra Numerica Sophia & centre Inria", audience: "Scolaires" },
-      { date: "2026-12-18", label: "Ven. 18 déc.", title: "Spectacle « Abracadabra, le numérique en scène ! »", place: "Terra Numerica Sophia", audience: "Grand public", note: "Dès 8 ans. Inscription par e-mail." },
-    ],
-  },
-  {
-    month: "Janvier 2027",
-    theme: "Orientation & numérique",
-    events: [
-      { date: "2027-01-09", label: "Sam. 9 janv. · 14h–18h", title: "Spéciale Orientation & Numérique", place: "Terra Numerica Sophia", audience: "Grand public" },
-      { date: "2027-01-11", label: "Du 11 au 15 janv.", title: "Semaine du numérique et des sciences informatiques", place: "Marseille", audience: "Scolaires" },
-    ],
-  },
-  {
-    month: "Février 2027",
-    theme: "Citoyenneté & numérique",
-    events: [
-      { date: "2027-02-06", label: "Sam. 6 févr. · 14h–18h", title: "Spéciale Citoyenneté & Numérique", place: "Terra Numerica Sophia", audience: "Grand public" },
-      { date: "2027-02-15", label: "Du 15 au 19 févr.", title: "Stage de 3e", place: "Terra Numerica Sophia", audience: "Scolaires" },
-    ],
-  },
-  {
-    month: "Mars 2027",
-    theme: "Le numérique au féminin",
-    events: [
-      { date: "2027-03-06", label: "Sam. 6 mars · 14h–18h", title: "Spéciale « Le numérique au féminin »", place: "Terra Numerica Sophia", audience: "Grand public" },
-    ],
-  },
-  {
-    month: "Avril 2027",
-    theme: "Art & numérique",
-    events: [
-      { date: "2027-04-03", label: "Sam. 3 avril · 14h–18h", title: "Spéciale Art & Numérique", place: "Terra Numerica Sophia", audience: "Grand public" },
-      { date: "2027-04-12", label: "Du 12 au 17 avril", title: "Semaine du numérique Valbonne Sophia Antipolis", place: "Terra Numerica Sophia", audience: "Tous" },
-      { date: "2027-04-26", label: "26 et 27 avril", title: "Forum des maths de Porto-Vecchio", place: "Corse", audience: "Scolaires" },
-      { date: "2027-04-29", label: "29 et 30 avril", title: "Événement scientifique à Corte", place: "Corse", audience: "Tous" },
-    ],
-  },
-  {
-    month: "Mai 2027",
-    theme: "Robotique",
-    events: [
-      { date: "2027-05-08", label: "Sam. 8 mai · 14h–18h", title: "Spéciale Robotique", place: "Terra Numerica Sophia", audience: "Grand public" },
-    ],
-  },
-  {
-    month: "Juin 2027",
-    theme: "Numérique & éducation",
-    events: [
-      { date: "2027-06-05", label: "Sam. 5 juin · 14h–18h", title: "Spéciale Numérique & Éducation", place: "Terra Numerica Sophia", audience: "Grand public" },
-      { date: "2027-06-09", label: "Mer. 9 juin", title: "Remise des prix des olympiades interacadémiques d’informatique", audience: "Scolaires" },
-      { date: "2027-06-21", label: "Du 21 au 25 juin", title: "Stage de 2nde", place: "Terra Numerica Sophia", audience: "Scolaires" },
-    ],
-  },
-  {
-    month: "Juillet 2027",
-    theme: "Biodiversité & numérique",
-    events: [
-      { date: "2027-07-03", label: "Sam. 3 juil. · 14h–18h", title: "Spéciale Biodiversité & Numérique", place: "Terra Numerica Sophia", audience: "Grand public" },
-    ],
-  },
-  {
-    month: "Août 2027",
-    theme: "Vive les vacances",
-    events: [
-      { date: "2027-08-07", label: "Sam. 7 août · 14h–18h", title: "Spéciale « Vive les vacances »", place: "Terra Numerica Sophia", audience: "Grand public" },
-    ],
-  },
+/** Thèmes de la saison (contenu éditorial ; l’agenda lui-même vient de tn-events). */
+export const seasonThemes: { month: string; theme: string }[] = [
+  { month: "Septembre", theme: "Il était une fois le numérique" },
+  { month: "Octobre", theme: "Saveurs savantes" },
+  { month: "Novembre", theme: "Numérique & industrie" },
+  { month: "Décembre", theme: "Magie" },
+  { month: "Janvier", theme: "Orientation & numérique" },
+  { month: "Février", theme: "Citoyenneté & numérique" },
+  { month: "Mars", theme: "Le numérique au féminin" },
+  { month: "Avril", theme: "Art & numérique" },
+  { month: "Mai", theme: "Robotique" },
+  { month: "Juin", theme: "Numérique & éducation" },
+  { month: "Juillet", theme: "Biodiversité & numérique" },
+  { month: "Août", theme: "Vive les vacances" },
 ];
 
 export const schoolModules = [

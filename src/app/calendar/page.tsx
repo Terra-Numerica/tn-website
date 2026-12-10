@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
-import { CalendarBoard } from "@/components/CalendarBoard";
+import { Agenda } from "@/components/Agenda";
 import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Cards";
@@ -21,13 +21,13 @@ export default function Calendar() {
       <PageHero
         eyebrow="Agenda 2026-2027"
         title={<>Douze mois, <span className={effects.textGradient}>douze aventures</span></>}
-        intro="Un thème par mois, des samedis en famille, des temps forts dans toute la région. Les inscriptions ouvrent environ un mois avant chaque date."
+        intro="Des samedis en famille, des soirées, des stages et des temps forts dans toute la région. Les inscriptions ouvrent environ un mois avant chaque date."
       >
         <Button href="/contact">Réserver une session</Button>
         <Button href={site.newsletterUrl} variant="secondary">Recevoir l’agenda</Button>
       </PageHero>
       <Section>
-        <CalendarBoard />
+        <Agenda />
         <div className={styles.videos}>
           <p className={styles.videosLabel}>En vidéo</p>
           <div className={styles.videoGrid}>

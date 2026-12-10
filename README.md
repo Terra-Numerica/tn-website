@@ -16,7 +16,8 @@ Puis ouvrir http://localhost:3000.
 
 | Quoi | Fichier |
 | --- | --- |
-| Textes, agenda, partenaires, presse, FAQ… | `src/content/site.ts` |
+| Textes, thèmes de la saison, partenaires, presse, FAQ… | `src/content/site.ts` |
+| Agenda : aucune donnée dans le site, il vient de tn-events (voir ci-dessous) | `docs/agenda-fragment.md` |
 | Rosette thématique (domaines, thématiques, ODD) | `src/content/rosette.ts` |
 | Couleurs de la charte (variables `--tn-*`), reset CSS, typographie de base | `src/app/globals.css` |
 | Style d'un composant ou d'une page | le fichier `*.module.css` placé à côté (ex. `Header.module.css`, `page.module.css`) |
@@ -47,7 +48,18 @@ npm run build   # génère le site statique dans out/
 ```
 
 Le dossier `out/` contient tout le site, y compris `.htaccess` (en-têtes de sécurité, copié depuis `public/.htaccess`).
-Le site n'a ni base de données, ni variable d'environnement, ni service externe : le formulaire de contact ouvre le client de messagerie du visiteur.
+Le site n'a ni base de données ni variable d'environnement : le formulaire de contact ouvre le client de messagerie du visiteur.
+
+### Agenda (tn-events)
+
+L'agenda est un fragment HTML fourni par tn-events (contrat : `docs/agenda-fragment.md`), chargé par le navigateur et stylé dans `src/components/Agenda.module.css`. L'URL de tn-events se règle **sans rebuild** dans `config.json` à la racine du site déployé (copié depuis `public/config.json`) :
+
+```json
+{ "eventsBaseUrl": "https://events.terra-numerica.org" }
+```
+
+- `eventsBaseUrl` vide : une maquette locale (`src/lib/events/mock.ts`) produit le même balisage. Ajouter `?mock-agenda=error` ou `?mock-agenda=empty` à l'URL d'une page pour voir les états d'erreur et d'agenda vide.
+- L'origine de tn-events doit figurer dans `connect-src` (CSP de `public/.htaccess`), et l'origine du site doit être autorisée (CORS) côté tn-events.
 Le build télécharge la police Poppins (Google Fonts) : il nécessite un accès réseau.
 
 ## À compléter
