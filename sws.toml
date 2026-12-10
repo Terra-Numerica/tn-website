@@ -20,13 +20,22 @@ X-Frame-Options = "DENY"
 Referrer-Policy = "strict-origin-when-cross-origin"
 Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
 Cross-Origin-Opener-Policy = "same-origin"
+# Pages are always revalidated (cheap 304 when unchanged), so that a published
+# change shows at once instead of after the default one-day cache.
+Cache-Control = "no-cache"
+
+# Build assets have content-hashed names: cached for good.
+[[advanced.headers]]
+source = "/_next/static/**"
+[advanced.headers.headers]
+Cache-Control = "public, max-age=31536000, immutable"
 
 # Content editor (Sveltia CMS): its own, wider CSP, replacing the site's one.
 # To complete with the origin of the authentication service once deployed.
 [[advanced.headers]]
 source = "/admin/**"
 [advanced.headers.headers]
-Content-Security-Policy = "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://avatars.githubusercontent.com; media-src blob:; frame-src blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com; manifest-src blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
+Content-Security-Policy = "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self' 'unsafe-inline'; font-src 'self' https://cdn.jsdelivr.net; img-src 'self' blob: data: https://avatars.githubusercontent.com; media-src blob:; frame-src blob:; connect-src 'self' blob: data: https://unpkg.com https://api.github.com https://www.githubstatus.com; manifest-src blob:; object-src 'none'; base-uri 'self'; frame-ancestors 'none'"
 
 # Runtime configuration (tn-events URL): always revalidated.
 [[advanced.headers]]
