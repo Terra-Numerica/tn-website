@@ -10,8 +10,6 @@ type Props = {
   slug: string;
   /** Replaces the fragment's own message when no session is scheduled. */
   emptyText?: string;
-  /** For a navy background. */
-  dark?: boolean;
   className?: string;
 };
 
@@ -19,9 +17,9 @@ type Props = {
  * Upcoming sessions of one tn-events event: the fragment is inserted as is
  * (trusted, already escaped markup) and styled through its `tne-*` classes.
  */
-export function EventSessions({ slug, emptyText, dark, className }: Props) {
+export function EventSessions({ slug, emptyText, className }: Props) {
   const state = useFragment(fragments.sessions(slug));
-  const rootClass = cx(styles.sessions, dark && styles.dark, className);
+  const rootClass = cx(styles.sessions, className);
 
   if (state.status === "loading") {
     return <div className={cx(rootClass, styles.placeholder)} aria-busy="true" aria-label="Chargement des sessions" />;
