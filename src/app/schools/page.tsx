@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CalendarRange, Compass, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "@/components/icons";
+import { Briefcase, CalendarRange, Compass, GraduationCap, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "@/components/icons";
 import { EventSessions } from "@/components/EventSessions";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
@@ -10,7 +10,6 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { flagshipEvents, pagePlaylists, pageVideos, schoolModules, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
-import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -62,38 +61,29 @@ export default function Schools() {
       <Section id="internships" tone="white">
         <SectionHeading eyebrow="Stages d’observation" title="Une semaine dans les coulisses de la recherche" />
         <div className={styles.internships}>
-          <Reveal>
-            <article className={styles.gradeCard}>
-              <p className={styles.gradeLabel}>Élèves de 3e</p>
-              <h3 className={styles.gradeTitle}>Plongez au cœur des sciences du numérique</h3>
-              <p className={styles.gradeText}>
-                Trois sessions d’une semaine par an (environ 15 élèves), à Terra Numerica Sophia et au centre Inria d’Université Côte d’Azur.
-              </p>
-              <EventSessions slug="stage-3e" emptyText="Prochaines sessions : bientôt en ligne." />
-              <p className={styles.gradeHours}>Lun., mar., jeu., ven. : 9h–16h · Mer. : 9h–12h</p>
-            </article>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <article className={cx(styles.gradeCard, styles.gradeCardDark)}>
-              <p className={cx(styles.gradeLabel, styles.gradeLabelDark)}>Élèves de 2nde</p>
-              <h3 className={cx(styles.gradeTitle, styles.gradeTitleDark)}>Une semaine sur mesure avec des entreprises</h3>
-              <p className={cx(styles.gradeText, styles.gradeTextDark)}>
-                Avec Airbus, SAP Labs France, Orange, Thales, Norsys, Kyndryl, Inria, le laboratoire I3S, 3IA Côte d’Azur et WHAT 06.
-              </p>
-              <div className={styles.benefits}>
-                <CheckList
-                  dark
-                  items={[
-                    "Rencontrer des pros des métiers du numérique",
-                    "Mener un projet en mode ingénieur chez Airbus",
-                    "Créativité, collaboration, esprit critique",
-                    "Stages aussi avec les unités CNRS et le centre Inria",
-                  ]}
-                />
-              </div>
-              <EventSessions slug="stage-2nde" dark emptyText="Offre et candidatures : bientôt en ligne." />
-            </article>
-          </Reveal>
+          <FeatureCard Icon={GraduationCap} kicker="Stage de 3e · 1 semaine" title="Plongez au cœur des sciences du numérique">
+            <p>
+              Trois sessions d’une semaine par an (environ 15 élèves), à Terra Numerica Sophia et au centre Inria d’Université Côte d’Azur.
+            </p>
+            <p className={styles.hours}>Lun., mar., jeu., ven. : 9h–16h · Mer. : 9h–12h</p>
+            <EventSessions slug="stage-3e" emptyText="Prochaines sessions : bientôt en ligne." />
+          </FeatureCard>
+          <FeatureCard Icon={Briefcase} kicker="Stage de 2nde · 1 semaine" title="Une semaine sur mesure avec des entreprises" delay={0.08}>
+            <p>
+              Avec Airbus, SAP Labs France, Orange, Thales, Norsys, Kyndryl, Inria, le laboratoire I3S, 3IA Côte d’Azur et WHAT 06.
+            </p>
+            <div className={styles.benefits}>
+              <CheckList
+                items={[
+                  "Rencontrer des pros des métiers du numérique",
+                  "Mener un projet en mode ingénieur chez Airbus",
+                  "Créativité, collaboration, esprit critique",
+                  "Stages aussi avec les unités CNRS et le centre Inria",
+                ]}
+              />
+            </div>
+            <EventSessions slug="stage-2nde" emptyText="Offre et candidatures : bientôt en ligne." />
+          </FeatureCard>
         </div>
         <Reveal className={styles.video}>
           <YouTubeLite id={pageVideos.internships} title="Les stages scolaires à Terra Numerica" />
