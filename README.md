@@ -83,6 +83,8 @@ L'application Clever Cloud de type **Static** (serveur Static Web Server) est li
 
 Ne jamais y définir `NEXT_PUBLIC_EVENTS_BASE_URL` (réservée au développement local).
 
+Le runtime Static de Clever Cloud vérifie que `CC_WEBROOT` existe **avant** de lancer le build. Un fichier vide `out/.gitkeep` est donc versionné (le reste de `out/` est ignoré) ; `npm run build` le recrée, car Next vide `out/` à chaque build.
+
 Les fichiers `public/.htaccess` et `public/admin/.htaccess` reprennent les mêmes en-têtes pour un serveur Apache (type « Static with Apache »), en solution de repli : les tenir synchronisés avec `sws.toml` tant que le choix n'est pas définitif.
 Le site n'a ni base de données ni variable d'environnement en production : le formulaire de contact ouvre le client de messagerie du visiteur.
 
