@@ -5,7 +5,14 @@
  * Temporary: domains and themes are meant to come from the activities catalog API.
  */
 import rosetteData from "@content/rosette.yml";
-import { color, list, load, number, object, text } from "@/lib/schema";
+import { color, list, load, number, object, oneOf, text } from "@/lib/schema";
+
+/**
+ * Domain ids are technical keys: the rosette maps each of them to an icon.
+ * Adding or renaming a domain therefore requires a code change.
+ */
+export const domainIds = ["maths", "algorithms", "architecture", "ai", "interdisciplinarity", "robotics", "ethics"] as const;
+export type DomainId = (typeof domainIds)[number];
 
 export const { skills, domains, sdgs } = load(
   "rosette.yml",
@@ -14,7 +21,7 @@ export const { skills, domains, sdgs } = load(
     skills: list(object({ label: text, color })),
     domains: list(
       object({
-        id: text,
+        id: oneOf(...domainIds),
         label: text,
         short: text,
         /** Domain ring color. */
@@ -22,9 +29,9 @@ export const { skills, domains, sdgs } = load(
         /** Themes ring color. */
         tint: color,
         pitch: text,
-        themes: list(object({ id: text, label: text, pitch: text }), { min: 1 }),
+        themes: list(object({ id: text, label: text, pitch: text }), { min: 1, uniqueBy: (t) => t.id }),
       }),
-      { min: 1 },
+      { min: 1, uniqueBy: (d) => d.id },
     ),
     /** UN Sustainable Development Goals. */
     sdgs: list(object({ n: number, label: text, color, text })),

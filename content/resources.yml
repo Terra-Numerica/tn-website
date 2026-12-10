@@ -4,11 +4,11 @@ resources:
     href: https://portail.terra-numerica.org/
     tag: En ligne
   - title: Jeux en ligne
-    text: "Algorithmes, graphes, logique : apprenez en jouant, depuis n’importe quel écran."
+    text: 'Algorithmes, graphes, logique : apprenez en jouant, depuis n’importe quel écran.'
     href: https://portail.terra-numerica.org/games
     tag: Gratuit
   - title: Manuel Galéjade
-    text: "Volume I de la collection Terra Numerica : s’initier aux maths et à l’informatique en jouant avec les graphes. Sans (presque) aucun calcul."
+    text: 'Volume I de la collection Terra Numerica : s’initier aux maths et à l’informatique en jouant avec les graphes. Sans (presque) aucun calcul.'
     href: https://terra-numerica.org/manuel-galejade/
     tag: PDF · version 2025
   - title: Livret du Science Tour

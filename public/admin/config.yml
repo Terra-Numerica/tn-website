@@ -1,0 +1,150 @@
+# Sveltia CMS configuration (https://sveltiacms.app/docs).
+#
+# Only the editorial files listed below are editable here. The fields mirror
+# the schemas of src/content/*.ts, which validate the files at build time:
+# keep both in sync when a field changes.
+#
+# Technical keys used by the code (e.g. audience ids) are read-only, and the
+# lists they belong to cannot get new or removed items.
+
+backend:
+  name: github
+  # Placeholder until the repository exists in the GitHub organization.
+  repo: terra-numerica/tn-website
+  branch: main
+
+publish_mode: editorial_workflow
+
+# Data files keep their style (single quotes) and get no empty optional
+# fields, so that a change shows as a minimal diff in the pull request.
+output:
+  omit_empty_optional_fields: true
+
+media_folder: public/uploads
+public_folder: /uploads
+
+collections:
+  - name: content
+    label: Contenu du site
+    files:
+      - name: faq
+        label: Questions fréquentes
+        file: content/faq.yml
+        fields:
+          - name: faqs
+            label: Questions
+            label_singular: question
+            widget: list
+            summary: "{{fields.q}}"
+            fields:
+              - { name: q, label: Question, widget: string }
+              - { name: a, label: Réponse, widget: text }
+
+      - name: jobs
+        label: Offres d’emploi
+        file: content/jobs.yml
+        fields:
+          - name: jobs
+            label: Offres
+            label_singular: offre
+            widget: list
+            summary: "{{fields.title}} ({{fields.status}})"
+            fields:
+              - { name: type, label: Type de contrat, widget: string, hint: "Ex. : Contrat à durée déterminée, Apprentissage" }
+              - { name: title, label: Intitulé du poste, widget: string }
+              - { name: detail, label: Précisions, widget: text, hint: "Financement, date limite de candidature…" }
+              - name: status
+                label: Statut
+                widget: select
+                options: [Ouverte, Bientôt, Offre pourvue]
+              - name: url
+                label: Fiche de poste (lien)
+                widget: string
+                required: false
+                pattern: ['^https?://\S+$', "Adresse web commençant par https://"]
+
+      - name: partners
+        label: Partenaires
+        file: content/partners.yml
+        fields:
+          - name: partners
+            label: Partenaires et financeurs
+            label_singular: partenaire
+            widget: list
+            field: { name: name, label: Nom, widget: string }
+
+      - name: season-themes
+        label: Thèmes de la saison
+        file: content/season-themes.yml
+        fields:
+          - name: seasonThemes
+            label: Thèmes mensuels
+            label_singular: thème
+            widget: list
+            summary: "{{fields.month}} : {{fields.theme}}"
+            fields:
+              - name: month
+                label: Mois
+                widget: select
+                options: [Septembre, Octobre, Novembre, Décembre, Janvier, Février, Mars, Avril, Mai, Juin, Juillet, Août]
+              - { name: theme, label: Thème, widget: string }
+
+      - name: home
+        label: Page d’accueil
+        file: content/home.yml
+        fields:
+          - name: stats
+            label: Chiffres clés
+            label_singular: chiffre
+            widget: list
+            summary: "{{fields.value}}{{fields.suffix}} {{fields.label}}"
+            fields:
+              - { name: value, label: Valeur, widget: number, value_type: int, min: 0 }
+              - { name: suffix, label: Suffixe, widget: string, required: false, hint: "Ex. : +" }
+              - { name: label, label: Libellé, widget: string }
+          - name: founders
+            label: Fondateurs
+            label_singular: fondateur
+            widget: list
+            field: { name: name, label: Nom, widget: string }
+          - name: themes
+            label: Thèmes (bandeau défilant)
+            label_singular: thème
+            widget: list
+            field: { name: theme, label: Thème, widget: string }
+          - name: audiences
+            label: Publics (onglets)
+            hint: "Les quatre publics sont liés au code (icône, couleur) : on peut modifier leurs textes, pas en ajouter ni en retirer."
+            widget: list
+            allow_add: false
+            allow_remove: false
+            allow_reorder: false
+            summary: "{{fields.label}}"
+            fields:
+              - { name: id, label: Identifiant technique, widget: string, readonly: true }
+              - { name: label, label: Nom de l’onglet, widget: string }
+              - { name: title, label: Titre, widget: string }
+              - { name: promise, label: Accroche, widget: text }
+              - name: points
+                label: Points forts
+                label_singular: point fort
+                widget: list
+                field: { name: point, label: Point, widget: string }
+              - name: cta
+                label: Bouton
+                widget: object
+                fields:
+                  - { name: label, label: Texte du bouton, widget: string }
+                  - name: href
+                    label: Lien
+                    widget: string
+                    pattern: ['^(/\S*|https?://\S+|mailto:\S+)$', "Page du site (/…), adresse web (https://…) ou e-mail (mailto:…)"]
+          - name: pressHighlights
+            label: Revue de presse (accueil)
+            label_singular: article
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Titre, widget: string }
+              - { name: source, label: Média, widget: string }
+              - { name: date, label: Date, widget: string, hint: "Ex. : Juin 2026" }

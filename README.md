@@ -35,6 +35,16 @@ Les données modifiables sans connaître le code sont des fichiers YAML dans `co
 - **Lecture** : les fichiers sont importés au build grâce à un loader Turbopack (`tools/yaml-loader.cjs`, déclaré dans `next.config.ts`), puis validés par `src/content/*.ts`, qui exposent les données aux pages.
 - **Validation** : `src/lib/schema.ts` décrit pour chaque fichier les champs attendus (texte non vide, lien, adresse web, identifiant YouTube, couleur, valeurs autorisées…). Une erreur fait échouer le build avec le nom du fichier et le chemin du champ, par exemple `Invalid content in content/venues.yml: partnerSpaces[16].address: expected a non-empty text`. Un champ inconnu (faute de frappe) est aussi une erreur.
 - **Ajouter un champ** : le déclarer dans le schéma du module `src/content/*.ts` correspondant, puis l'utiliser dans la page.
+- **Clés techniques** : certains champs relient les données au code (`id` des publics de l'accueil, `id` des domaines de la rosette). Leurs valeurs autorisées sont déclarées dans `src/content/*.ts` (`audienceIds`, `domainIds`) : une valeur modifiée fait échouer le build, et le CMS les affiche en lecture seule.
+- **Style YAML** : guillemets simples, celui qu'écrit le CMS, pour que ses modifications produisent des diffs minimaux.
+
+### Éditeur de contenu (Sveltia CMS)
+
+L'éditeur est servi par le site lui-même : `public/admin/index.html` (le CMS, chargé depuis unpkg, version majeure 5) et `public/admin/config.yml` (fichiers et champs modifiables, en miroir des schémas de `src/content/*.ts` : garder les deux en cohérence). `public/admin/.htaccess` lui donne sa propre politique CSP.
+
+**Essai local**, sans compte ni dépôt distant : lancer `npm run dev`, ouvrir `http://localhost:3000/admin/index.html` dans Chrome ou Edge (navigateurs Chromium uniquement), cliquer sur « Work with Local Repository » et choisir la racine du projet. Les modifications sont écrites dans les fichiers de `content/` sans être commitées : les vérifier avec `git diff`.
+
+Le circuit cible (dépôt GitHub, pull requests, validation, publication automatique) n'est pas encore en place : voir `HANDOFF.md`.
 
 ## Conventions de style
 

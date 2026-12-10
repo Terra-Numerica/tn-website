@@ -68,6 +68,13 @@ export const nav = load(
   }),
 ).menu;
 
+/**
+ * Audience ids are technical keys: the home page tabs map each of them to an
+ * icon and a color. Adding or renaming an audience requires a code change.
+ */
+export const audienceIds = ["schools", "families", "companies", "teachers"] as const;
+export type AudienceId = (typeof audienceIds)[number];
+
 export const { stats, founders, themes, audiences, pressHighlights } = load(
   "home.yml",
   homeData,
@@ -77,13 +84,14 @@ export const { stats, founders, themes, audiences, pressHighlights } = load(
     themes: list(text),
     audiences: list(
       object({
-        id: text,
+        id: oneOf(...audienceIds),
         label: text,
         title: text,
         promise: text,
         points: list(text),
         cta: object({ label: text, href: link }),
       }),
+      { min: 1, uniqueBy: (a) => a.id },
     ),
     pressHighlights: list(object({ title: text, source: text, date: text })),
   }),

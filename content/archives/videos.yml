@@ -1,5 +1,5 @@
 years:
-  - year: "2026"
+  - year: '2026'
     items:
       - title: Visite de deux classes du collège Saint Hilaire de Grasse
         date: 13 novembre 2026
@@ -99,7 +99,7 @@ years:
           - Scolaires
         youtubeId: h8Leb0wQQdo
         url: https://www.youtube.com/watch?v=h8Leb0wQQdo
-  - year: "2025"
+  - year: '2025'
     items:
       - title: Fête de la science 2025 en Nouvelle-Calédonie
         date: octobre 2025
@@ -193,7 +193,7 @@ years:
           - Grand public
         youtubeId: 52Oj9uKySkc
         url: https://www.youtube.com/watch?v=52Oj9uKySkc
-  - year: "2024"
+  - year: '2024'
     items:
       - title: Science Tour Terra Numerica
         date: 2022-2024
@@ -208,8 +208,8 @@ years:
           - Grand public
         youtubeId: 1WPU2imQLP4
         url: https://www.youtube.com/watch?v=1WPU2imQLP4
-      - title: "IA : Qui sont-elles ? Reportage TV Monaco"
-        date: "2024"
+      - title: 'IA : Qui sont-elles ? Reportage TV Monaco'
+        date: '2024'
         tags:
           - Grand public
         url: https://videos.tvmonaco.com/content/ia-qui-sont-elles
@@ -230,7 +230,7 @@ years:
           - Ecosystème
         youtubeId: 6YacIIDKLNM
         url: https://www.youtube.com/watch?v=6YacIIDKLNM
-  - year: "2023"
+  - year: '2023'
     items:
       - title: Reportage France 3 à Terra Numerica Sophia dans le cadre de la Fête de la science 2023
         date: octobre 2023
@@ -257,7 +257,7 @@ years:
           - Ecosystème
         youtubeId: bcDNboPhNdc
         url: https://www.youtube.com/watch?v=bcDNboPhNdc&t=1s
-      - title: "InriaAuCoeurDesCampus : diffuser les sciences du numérique sur la Côte d’Azur"
+      - title: 'InriaAuCoeurDesCampus : diffuser les sciences du numérique sur la Côte d’Azur'
         date: avril 2023
         tags:
           - Ecosystème
@@ -271,7 +271,7 @@ years:
           - Ecosystème
         youtubeId: 4fDwRZtZlWc
         url: https://www.youtube.com/watch?v=4fDwRZtZlWc
-      - title: "Café-in : Jouons un peu sur un échiquier (sans jouer aux échecs)"
+      - title: 'Café-in : Jouons un peu sur un échiquier (sans jouer aux échecs)'
         date: 8 juillet 2021
         tags:
           - Ecosystème
@@ -307,38 +307,38 @@ years:
           - Grand public
         youtubeId: n5n7a-X0Uqg
         url: https://www.youtube.com/watch?v=n5n7a-X0Uqg&t=3s
-      - title: "Fête de la science 2019 : Voyage en train au pays des graphes, des algorithmes et de l’intelligence artificielle"
+      - title: 'Fête de la science 2019 : Voyage en train au pays des graphes, des algorithmes et de l’intelligence artificielle'
         date: octobre 2019
         tags:
           - Grand public
         youtubeId: oujBGOolUK8
         url: https://www.youtube.com/watch?v=oujBGOolUK8
       - title: Le système d’exploitation en trois idées clé
-        date: "2018"
+        date: '2018'
         tags:
           - Grand public
         youtubeId: SpCP2oaCx8A
         url: https://www.youtube.com/watch?v=SpCP2oaCx8A&t=6s
       - title: Transmission de pensée – La Magie du Binaire
-        date: "2018"
+        date: '2018'
         tags:
           - Grand public
         youtubeId: wouxjNOpIHw
         url: https://www.youtube.com/watch?v=wouxjNOpIHw
-      - title: "Stage de seconde : Algorithme grandeur nature pour le problème de l’arbre couvrant de poids minimal"
-        date: "2017"
+      - title: 'Stage de seconde : Algorithme grandeur nature pour le problème de l’arbre couvrant de poids minimal'
+        date: '2017'
         tags:
           - Scolaires
         youtubeId: rLj5I1Gu1uI
         url: https://www.youtube.com/watch?v=rLj5I1Gu1uI&t=1s
-      - title: "La course contre la montre : Incarner les processus informatiques en jouant sur un réseau de tri"
+      - title: 'La course contre la montre : Incarner les processus informatiques en jouant sur un réseau de tri'
         date: octobre 2015
         tags:
           - Grand public
         youtubeId: pd3EnV-gbbo
         url: https://www.youtube.com/watch?v=pd3EnV-gbbo
       - title: Modéliser les échanges au sein des réseaux
-        date: "2010"
+        date: '2010'
         tags:
           - Grand public
         youtubeId: BSNeYXnDXmM

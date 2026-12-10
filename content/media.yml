@@ -35,7 +35,7 @@ tvReports:
     id: iJlZdBVdlGk
   - kind: external
     url: https://videos.tvmonaco.com/content/ia-qui-sont-elles
-    channel: "TV Monaco · « IA : qui sont-elles ? »"
+    channel: 'TV Monaco · « IA : qui sont-elles ? »'
   - kind: youtube
     id: 1WPU2imQLP4
   - kind: youtube

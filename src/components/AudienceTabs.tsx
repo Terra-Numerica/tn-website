@@ -3,29 +3,29 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, GraduationCap, Users, Briefcase, BookOpen } from "@/components/icons";
-import { audiences } from "@/content/site";
+import { audiences, type AudienceId } from "@/content/site";
 import { Button } from "./ui/Button";
 import { cx } from "@/lib/cx";
 import styles from "./AudienceTabs.module.css";
 
-const icons = { schools: GraduationCap, families: Users, companies: Briefcase, teachers: BookOpen } as const;
-const accents = {
+const icons: Record<AudienceId, typeof Users> = { schools: GraduationCap, families: Users, companies: Briefcase, teachers: BookOpen };
+const accents: Record<AudienceId, string> = {
   schools: styles.accentSchools,
   families: styles.accentFamilies,
   companies: styles.accentCompanies,
   teachers: styles.accentTeachers,
-} as const;
+};
 
 export function AudienceTabs() {
   const [active, setActive] = useState(audiences[0].id);
   const a = audiences.find((x) => x.id === active)!;
-  const Icon = icons[a.id as keyof typeof icons];
+  const Icon = icons[a.id];
 
   return (
     <div className={styles.tabs}>
       <div role="tablist" aria-label="Choisissez votre profil" className={styles.tabList}>
         {audiences.map((x) => {
-          const I = icons[x.id as keyof typeof icons];
+          const I = icons[x.id];
           const selected = x.id === active;
           return (
             <button
@@ -65,7 +65,7 @@ export function AudienceTabs() {
             className={styles.panel}
           >
             <div>
-              <div className={cx(styles.audienceIcon, accents[a.id as keyof typeof accents])}>
+              <div className={cx(styles.audienceIcon, accents[a.id])}>
                 <Icon className={styles.audienceIconSvg} aria-hidden />
               </div>
               <h3 className={styles.title}>{a.title}</h3>

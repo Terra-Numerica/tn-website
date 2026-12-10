@@ -2,7 +2,7 @@ modules:
   - name: Déclic
     duration: 2 heures
     title: La visite découverte
-    text: "La classe explore un parcours d’ateliers en demi-groupes. Les thèmes sont choisis avec vous et adaptés au niveau. En option : forum des métiers ou conférence interactive."
+    text: 'La classe explore un parcours d’ateliers en demi-groupes. Les thèmes sont choisis avec vous et adaptés au niveau. En option : forum des métiers ou conférence interactive.'
   - name: Exploratoire
     duration: Plusieurs séances
     title: Le fil rouge de l’année
@@ -10,7 +10,7 @@ modules:
   - name: Expédition
     duration: Toute l’année
     title: Le projet qui fait grandir
-    text: "Votre classe mène un vrai projet numérique : au moins trois interventions, un suivi, puis une restitution où les élèves deviennent à leur tour passeurs de sciences."
+    text: 'Votre classe mène un vrai projet numérique : au moins trois interventions, un suivi, puis une restitution où les élèves deviennent à leur tour passeurs de sciences.'
 flagshipEvents:
   - title: Village des sciences du numérique
     when: Octobre

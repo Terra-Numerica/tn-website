@@ -15,13 +15,13 @@ import {
   Workflow,
   type Icon,
 } from "@/components/icons";
-import { domains, skills, type Domain } from "@/content/rosette";
+import { domains, skills, type Domain, type DomainId } from "@/content/rosette";
 import { site } from "@/content/site";
 import { cx } from "@/lib/cx";
 import effects from "@/styles/effects.module.css";
 import styles from "./Rosette.module.css";
 
-const icons: Record<string, Icon> = {
+const icons: Record<DomainId, Icon> = {
   maths: Sigma,
   algorithms: Workflow,
   architecture: Cpu,

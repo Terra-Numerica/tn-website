@@ -47,17 +47,33 @@ export const oneOf =
   (v, path) =>
     values.includes(v as T) ? (v as T) : fail(path, `one of ${values.join(", ")}`, v);
 
+/** Field that may be absent; an empty value (as written by the CMS) counts as absent. */
 export const optional =
   <T>(check: Check<T>): Check<T | undefined> =>
   (v, path) =>
-    v === undefined || v === null ? undefined : check(v, path);
+    v === undefined || v === null || v === "" ? undefined : check(v, path);
+
+type ListOptions<T> = {
+  min?: number;
+  /** Key that must be different for every item (e.g. an id used by the code). */
+  uniqueBy?: (item: T) => string;
+};
 
 export const list =
-  <T>(check: Check<T>, { min = 0 } = {}): Check<T[]> =>
+  <T>(check: Check<T>, { min = 0, uniqueBy }: ListOptions<T> = {}): Check<T[]> =>
   (v, path) => {
     if (!Array.isArray(v)) return fail(path, "a list", v);
     if (v.length < min) return fail(path, `a list of at least ${min} item(s)`, v);
-    return v.map((item, i) => check(item, `${path}[${i + 1}]`));
+    const items = v.map((item, i) => check(item, `${path}[${i + 1}]`));
+    if (uniqueBy) {
+      const seen = new Set<string>();
+      items.forEach((item, i) => {
+        const key = uniqueBy(item);
+        if (seen.has(key)) fail(`${path}[${i + 1}]`, "a unique id (already used above)", key);
+        seen.add(key);
+      });
+    }
+    return items;
   };
 
 type Shape = Record<string, Check<unknown>>;

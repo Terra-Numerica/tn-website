@@ -1,11 +1,11 @@
 years:
-  - year: "2026"
+  - year: '2026'
     items:
       - title: Fête de la Science – Valbonne
         source: Fréquence Sud
         date: octobre 2026
         url: https://www.frequence-sud.fr/art-106951-fete_de_la_science_-_valbonne_valbonne
-      - title: "Success Story : Refaites de la Science"
+      - title: 'Success Story : Refaites de la Science'
         source: Fondation Blaise Pascal
         date: juillet 2026
         url: https://www.fondation-blaise-pascal.org/success-story-refaites-de-la-science-2026/?utm_source=brevo&utm_medium=email&utm_campaign=Newsletter%20N89%20juillet%2026
@@ -17,7 +17,7 @@ years:
         source: CNRS
         date: juillet 2026
         url: https://www.cote-azur.cnrs.fr/fr/cnrsinfo/deux-semaines-dimmersion-au-coeur-des-laboratoires-pour-les-stagiaires-de-seconde
-      - title: "Prix Gilles Dowek : les médiations en sciences informatiques à l’honneur"
+      - title: 'Prix Gilles Dowek : les médiations en sciences informatiques à l’honneur'
         source: Blog Binaire avec La Recherche
         date: juin 2026
         url: https://blogbinaire.larecherche.fr/2026/06/23/prix-gilles-dowek-les-mediations-en-sciences-informatiques-a-lhonneur/
@@ -25,23 +25,23 @@ years:
         source: Université Côte d’Azur
         date: juin 2026
         url: https://newsroom.univ-cotedazur.fr/actualites-evenements/terra-numerica-distingue-par-le-prix-gilles-dowek-2026
-      - title: "Prix Gilles Dowek : les médiations en sciences informatiques à l’honneur"
+      - title: 'Prix Gilles Dowek : les médiations en sciences informatiques à l’honneur'
         source: Société Informatique de France
         date: juin 2026
         url: https://www.socinfo.fr/prix-gilles-dowek/
-      - title: "Congrès de la SIF 2026 : le Prix Gilles-Dowek met la médiation scientifique à l’honneur"
+      - title: 'Congrès de la SIF 2026 : le Prix Gilles-Dowek met la médiation scientifique à l’honneur'
         source: Inria
         date: juin 2026
         url: https://www.inria.fr/fr/congres-sif-2026-prix-gilles-dowek-mediation-scientifique
-      - title: "Terra Numerica et mobilité : la Casa mise sur l’innovation pour tous !"
+      - title: 'Terra Numerica et mobilité : la Casa mise sur l’innovation pour tous !'
         source: Ici Azur
         date: juin 2026
         url: https://www.ici.fr/emissions/bienvenue-chez-vous-les-conseils-pratiques/terra-numerica-et-mobilite-la-casa-mise-sur-l-innovation-pour-tous-3828684
-      - title: "Meetic du CNRS à Sophia : un nouveau format pour stimuler les partenariats"
+      - title: 'Meetic du CNRS à Sophia : un nouveau format pour stimuler les partenariats'
         source: Sophianet
         date: avril 2026
         url: https://www.sophianet.com/article/meetic-cnrs-sophia-nouveau-format-stimuler-partenariats
-      - title: "Semaine du Numérique à Valbonne : des activités ludiques proposées par Terra Numerica"
+      - title: 'Semaine du Numérique à Valbonne : des activités ludiques proposées par Terra Numerica'
         source: Nice-Matin
         date: avril 2026
         url: https://www.nicematin.com/societe/vie-associative/semaine-du-numerique-a-valbonne-des-activites-ludiques-proposees-par-l-association-terra-numerica-10675253
@@ -53,13 +53,13 @@ years:
         source: Académie d’Aix-Marseille
         date: janvier 2026
         url: https://www.ac-aix-marseille.fr/la-semaine-du-numerique-et-des-sciences-informatiques-nsi-a-marseille-126276
-  - year: "2025"
+  - year: '2025'
     items:
       - title: Interview sur le développement de Terra Numerica
         source: Underscore
         date: 26 octobre 2025
         url: https://underscore.radio.fm/podcast/emission-412-du-26-octobre-2025/
-      - title: "Village des sciences à Antibes : la science vulgarisée pour les plus jeunes"
+      - title: 'Village des sciences à Antibes : la science vulgarisée pour les plus jeunes'
         source: BFM
         date: 11 octobre 2025
         url: https://www.facebook.com/BFMCotedazur/videos/780078444834897/
@@ -75,7 +75,7 @@ years:
         source: NeoTech
         date: octobre 2025
         url: https://neotech.nc/rencontre-avec-marie-pelleau-maitresse-de-conference-et-animatrice-chez-terra-numerica/
-      - title: "Journées Européennes du Patrimoine 2025 : Numérique et Informatique"
+      - title: 'Journées Européennes du Patrimoine 2025 : Numérique et Informatique'
         source: Université Côte d’Azur
         date: août 2025
       - title: Programme d’été de Terra Numerica Sophia
@@ -85,7 +85,7 @@ years:
         source: CNRS
         date: juillet 2025
         url: https://www.calameo.com/books/0074836738b98e35ea06d
-      - title: "Stage de seconde mutualisé à Sophia Antipolis : l’union fait la force !"
+      - title: 'Stage de seconde mutualisé à Sophia Antipolis : l’union fait la force !'
         source: CNRS
         date: juillet 2025
         url: https://www.cote-azur.cnrs.fr/fr/cnrsinfo/stage-de-seconde-mutualise-sophia-antipolis-lunion-fait-la-force
@@ -109,7 +109,7 @@ years:
         source: CIV
         date: mars 2025
         url: https://civfrance.com/championnat-international-de-jeux-mathematiques-et-logiques/
-      - title: "Le mot du mois : les Digraphes"
+      - title: 'Le mot du mois : les Digraphes'
         source: Université Côte d’Azur
         date: janvier 2025
       - title: Au croisement de l’éducation et du numérique par Dorian Mazauric
@@ -118,11 +118,11 @@ years:
         url: https://smartlink.ausha.co/reboot-1881/episode-25-dorian-mazauric
       - title: Portrait de Frédéric Havet, directeur scientifique de Terra Numerica
         source: Université Côte d’Azur
-        date: "2025"
+        date: '2025'
         url: https://scienceazur.univ-cotedazur.fr/portraits/frederic-havet
-  - year: "2024"
+  - year: '2024'
     items:
-      - title: "Fête de la science 2024 : cap sur les sciences du numérique avec Inria et Terra Numerica !"
+      - title: 'Fête de la science 2024 : cap sur les sciences du numérique avec Inria et Terra Numerica !'
         source: Inria
         date: octobre 2024
         url: https://www.inria.fr/fr/fete-de-la-science-2024-sciences-numerique-inria-terra-numerica
@@ -134,18 +134,18 @@ years:
         source: CNRS
         date: septembre 2024
         url: https://www.cnrs.fr/CNRS-Hebdo/cote-azur/Actualites/20570/Suite.aspx
-      - title: "Terra Numerica : un consortium académique pour diffuser les sciences informatiques"
+      - title: 'Terra Numerica : un consortium académique pour diffuser les sciences informatiques'
         source: CNRS
         date: juillet 2024
         url: https://www.ins2i.cnrs.fr/fr/cnrsinfo/terra-numerica-un-consortium-academique-pour-diffuser-les-sciences-informatiques
-      - title: "Terra Numerica Sophia : deux ans déjà !"
+      - title: 'Terra Numerica Sophia : deux ans déjà !'
         source: Université Côte d’Azur
         date: juin 2024
-      - title: "Robots, jeux vidéo et IA : Terra Numerica et ses ateliers samedi 4 mai 2024 (et c’est gratuit !)"
+      - title: 'Robots, jeux vidéo et IA : Terra Numerica et ses ateliers samedi 4 mai 2024 (et c’est gratuit !)'
         source: France Bleu
         date: mai 2024
         url: https://www.francebleu.fr/emissions/le-bon-plan-famille-recreanice-fr/robots-jeux-video-et-apprentissage-terra-numerica-ouvre-ses-portes-gratuitement-samedi-4-mai-3679118
-      - title: "Manosque : le « Science Terra Numerica Tour » s’est arrêté au Lycée F. Esclangon"
+      - title: 'Manosque : le « Science Terra Numerica Tour » s’est arrêté au Lycée F. Esclangon'
         source: Haute-Provence Info
         date: février 2024
         url: https://www.hauteprovenceinfo.com/actualite-43106-manosque-le-science-terra-numerica-tour-s-est-arrete-au-lycee-f-esclangon
@@ -153,13 +153,13 @@ years:
         source: eac
         date: février 2024
         url: https://www.youtube.com/watch?v=46JU_TlUYfA
-  - year: "2023"
+  - year: '2023'
     items:
       - title: Rapport annuel 2022 Inria
         source: Inria
         date: novembre 2023
         url: https://www.inria.fr/fr/rapport-annuel-2022-inria
-      - title: "Fête de la Science : les pouvoirs insoupçonnés du ballon rond"
+      - title: 'Fête de la Science : les pouvoirs insoupçonnés du ballon rond'
         source: WebtimeMedias
         date: octobre 2023
         url: https://www.webtimemedias.com/article/fete-de-la-science-les-pouvoirs-insoupconnes-du-ballon-rond-inria
@@ -172,7 +172,7 @@ years:
         url: https://cotedazur.kidiklik.fr/sorties-moment/377072-la-semaine-du-numerique-valbonne-sophia-antipolis.html
       - title: Inria au coeur des campus
         source: Inria
-        date: "2023"
+        date: '2023'
         url: https://inria-au-coeur-des-campus.fr/terra-numerica/
       - title: Le Science Tour Terra Numerica
         source: Vivre à La Seyne
@@ -182,13 +182,13 @@ years:
         source: Primàbord, éducation nationale
         date: février 2023
         url: https://primabord.eduscol.education.fr/terra-numerica
-  - year: "2022"
+  - year: '2022'
     items:
       - title: Robotination pour apprendre en faisant
         source: blog binaire du Monde.fr
         date: octobre 2022
         url: https://www.lemonde.fr/blog/binaire/2022/10/14/robotination-pour-apprendre-en-faisant/
-      - title: "Sophia : Terra Numerica, un village de la science ouvert à l’année"
+      - title: 'Sophia : Terra Numerica, un village de la science ouvert à l’année'
         source: WebtimeMedias
         date: octobre 2022
         url: https://www.webtimemedias.com/article/sophia-terra-numerica-un-village-de-la-science-ouvert-lannee
@@ -196,7 +196,7 @@ years:
         source: blog binaire du Monde.fr
         date: septembre 2022
         url: https://www.lemonde.fr/blog/binaire/2022/09/30/un-palais-de-la-decouverte-des-sciences-du-numerique/
-      - title: "Terra Numerica : la Fête de la science toute l’année"
+      - title: 'Terra Numerica : la Fête de la science toute l’année'
         source: DRANE PACA
         date: septembre 2022
         url: https://www.pedagogie.ac-nice.fr/dane/s-informer/terra-numerica-la-fete-de-la-science-toute-l-annee
@@ -204,9 +204,9 @@ years:
         source: L’info de Valbonne Sophia Antipolis
         date: été 2022
         url: https://www.calameo.com/read/005520693671899c840bd
-      - title: "Success Story : Robotination – Découvrir l’informatique en construisant son robot !"
+      - title: 'Success Story : Robotination – Découvrir l’informatique en construisant son robot !'
         source: Fondation Blaise Pascal
-        date: "2022"
+        date: '2022'
         url: https://www.fondation-blaise-pascal.org/success-story-robotination-ou-decouvrir-linformatique-en-construisant-son-robot/
       - title: Danses et Algorithmes – Les élèves de 2nde18 à l’inauguration de Terra Numerica
         source: Collège International de Valbonne
@@ -232,7 +232,7 @@ years:
         source: L’info de Valbonne Sophia Antipolis
         date: janvier 2022
         url: https://www.calameo.com/read/00552069381d81f5ac4c4
-  - year: "2021"
+  - year: '2021'
     items:
       - title: Terra Numerica – vers une Cité du Numérique
         source: Echosciences Sud
@@ -244,28 +244,28 @@ years:
         url: https://www.ville-valbonne.fr/publication/info-429-juillet/
       - title: Projet Terra Numerica – vers une Cité du Numérique
         source: Fondation Blaise Pascal
-        date: "2021"
+        date: '2021'
         url: https://www.fondation-blaise-pascal.org/terra-numerica-vers-une-cite-du-numerique/
-  - year: "2020"
+  - year: '2020'
     items:
       - title: Projet Terra Numerica – vers une Cité du Numérique
         source: Pixees
-        date: "2020"
+        date: '2020'
         url: https://pixees.fr/terra-numerica-vers-une-cite-du-numerique/
-  - year: "2019"
+  - year: '2019'
     items:
       - title: Voyage en train au pays des réseaux, des algorithmes et de l’intelligence artificielle
         source: Infoville Antibes Juan-les-Pins
         date: décembre 2019
-      - title: "Village des Sciences et de l’Innovation : « … immense circuit de petit train en bois pour un Voyage au pays des Graphes, Algorithmes et Intelligence Artificielle … »"
+      - title: 'Village des Sciences et de l’Innovation : « … immense circuit de petit train en bois pour un Voyage au pays des Graphes, Algorithmes et Intelligence Artificielle … »'
         source: WebtimeMedias
         date: octobre 2019
         url: https://www.webtimemedias.com/article/sophia-juan-toujours-le-meme-engouement-du-grand-public?old_id=64976
-      - title: "Fête de la Science – Château : les sciences se dévoilent par les jeux. Et si on jouait aux maths ?"
+      - title: 'Fête de la Science – Château : les sciences se dévoilent par les jeux. Et si on jouait aux maths ?'
         source: Nice-Matin
         date: octobre 2019
         url: https://www.nicematin.com/vie-locale/chateau-les-sciences-se-devoilent-par-les-jeux-et-si-on-jouait-aux-maths-l-union-fait-la-force-mentale-419700
-  - year: "2018"
+  - year: '2018'
     items:
       - title: Activités robotiques avec PoBot
         source: Infoville Antibes Juan-les-Pins
