@@ -39,6 +39,20 @@ export const email = matching(/^[^\s@]+@[^\s@]+\.[^\s@]+$/, "an e-mail address")
 
 export const color = matching(/^#[0-9a-fA-F]{6}$/, "a color (#RRGGBB)");
 
+/** Web address of a player or map embedded in a page: its site must be allowed by the CSP. */
+export const embedUrl =
+  (origins: readonly string[]): Check<string> =>
+  (v, path) => {
+    const origin = typeof v === "string" && /^https:\/\/\S+$/.test(v) ? new URL(v).origin : null;
+    return origin && origins.includes(origin)
+      ? (v as string)
+      : fail(
+          path,
+          `an https address from an allowed site (${origins.join(", ")}); to embed another site, ask the technical team to allow it (docs/content-maintenance.md)`,
+          v,
+        );
+  };
+
 export const youtubeId = matching(/^[\w-]{11}$/, "a YouTube video id (11 characters)");
 
 /** One of a fixed set of values. */
@@ -119,6 +133,15 @@ export const either =
         return fail(path, `${description} (${errorA.message} / ${errorB.message})`, v);
       }
     }
+  };
+
+/** Object whose shape depends on the value of one field (e.g. `kind: youtube` or `kind: external`). */
+export const variant =
+  <V extends Record<string, Check<unknown>>>(key: string, variants: V): Check<ReturnType<V[keyof V]>> =>
+  (v, path) => {
+    const tag = typeof v === "object" && v !== null ? (v as Record<string, unknown>)[key] : undefined;
+    const check = typeof tag === "string" && Object.hasOwn(variants, tag) ? variants[tag] : undefined;
+    return check ? (check(v, path) as ReturnType<V[keyof V]>) : fail(`${path}.${key}`, `one of ${Object.keys(variants).join(", ")}`, tag);
   };
 
 /** Validates a parsed data file; the error message names the file to fix. */
