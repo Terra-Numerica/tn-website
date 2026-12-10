@@ -1,5 +1,7 @@
 # Terra Numerica — site web
 
+[![CI](https://github.com/Terra-Numerica/tn-website/actions/workflows/ci.yml/badge.svg)](https://github.com/Terra-Numerica/tn-website/actions/workflows/ci.yml)
+
 Refonte du site [terra-numerica.org](https://terra-numerica.org) : Next.js 16 (App Router, export statique), React, Motion. Styles en CSS Modules (aucune bibliothèque CSS).
 Respecte la charte graphique Terra Numerica (sept. 2020) : Poppins, jaune `#F9BB12`, vert `#00A19A`, bleu `#24A1EB`, bleu marine `#1A182D` et le dégradé linéaire.
 
