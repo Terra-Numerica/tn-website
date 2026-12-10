@@ -15,7 +15,10 @@
 
 # next.js
 /.next/
-/out/
+/out/*
+# Versioned placeholder: Clever Cloud "Static" checks that CC_WEBROOT exists before
+# running the build. See README, "Build et déploiement".
+!/out/.gitkeep
 
 # production
 /build
