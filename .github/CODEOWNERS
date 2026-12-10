@@ -1,0 +1,12 @@
+# Reviewers required before merging into main (with the "Require review from
+# Code Owners" rule). The last matching pattern wins.
+
+# By default, everything belongs to the developers.
+*                 @Terra-Numerica/devs
+
+# Editorial data belongs to the content validators...
+/content/         @Terra-Numerica/validators
+
+# ...except the files tied to the site structure or awaiting an API.
+/content/navigation.yml  @Terra-Numerica/devs
+/content/rosette.yml     @Terra-Numerica/devs

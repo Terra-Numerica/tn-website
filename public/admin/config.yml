@@ -9,8 +9,7 @@
 
 backend:
   name: github
-  # Placeholder until the repository exists in the GitHub organization.
-  repo: terra-numerica/tn-website
+  repo: Terra-Numerica/tn-website
   branch: main
 
 publish_mode: editorial_workflow

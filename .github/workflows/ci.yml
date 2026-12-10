@@ -1,0 +1,33 @@
+# Checks every pull request and every push to main. The build also validates
+# the editorial data (content/*.yml): an invalid file makes this check fail,
+# which blocks the merge once the check is required on main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Lint
+        run: npx eslint src tools
+      - name: Type check
+        run: npx tsc --noEmit
+      - name: Build (validates content)
+        run: npm run build
