@@ -38,12 +38,20 @@ Les vidéos YouTube ne posent donc jamais de problème. La vigilance porte sur l
 d'autres chaînes** (Vimeo, Dailymotion, sites de chaînes de télévision, etc.) et les **cartes
 d'un autre fournisseur** que Google.
 
-### Symptôme
+### Ce qui se passe en cas d'oubli
 
-Si un contenu intégré vient d'un site non autorisé, le site se construit et se publie
-normalement, mais **le cadre du contenu reste vide** (ou affiche un message de blocage) dans la
-page publiée. La console du navigateur (F12) indique une erreur mentionnant
-`Content-Security-Policy` et `frame-src`.
+Une adresse de reportage ou de carte venant d'un site non autorisé est **refusée à la
+validation** : la vérification automatique (`build`) de la modification échoue, avec un message
+du type :
+
+```
+Invalid content in content/media.yml: tvReports[3].url: expected an https address from an
+allowed site (…); to embed another site, ask the technical team to allow it
+(docs/content-maintenance.md)
+```
+
+La modification ne peut alors pas être publiée tant que le site n'a pas été autorisé (ou
+l'adresse corrigée).
 
 ### Que faire pour ajouter un nouveau site ?
 
@@ -52,15 +60,21 @@ Les rédacteurs **ne peuvent pas** le faire eux-mêmes : il faut **demander à l
 contenu. Lors de la validation d'une modification ajoutant un contenu intégré externe, le
 validateur doit vérifier ce point.
 
-Pour l'équipe technique, l'autorisation se fait en ajoutant le domaine (par exemple
-`https://player.vimeo.com`) à la directive `frame-src` de la ligne `Content-Security-Policy`
-dans deux fichiers, à garder identiques :
+Pour l'équipe technique, l'autorisation se fait en ajoutant l'origine (par exemple
+`https://player.vimeo.com`) à trois endroits :
 
-- `sws.toml` (bloc `[[advanced.headers]]` dont la source est `**`) : configuration utilisée en
-  production ;
-- `public/.htaccess` : configuration de repli si le site est servi par Apache.
+- `src/lib/embed-origins.json` : liste utilisée par la validation du contenu ;
+- la directive `frame-src` de la ligne `Content-Security-Policy` de `sws.toml` (bloc
+  `[[advanced.headers]]` dont la source est `**`) : configuration utilisée en production ;
+- la même directive dans `public/.htaccess` : configuration de repli si le site est servi par
+  Apache.
+
+La CI vérifie que ces trois listes sont identiques (`tools/check-csp.mjs`). Ces fichiers relèvent
+de l'équipe `devs` (`.github/CODEOWNERS`) : les validateurs du contenu ne peuvent pas les
+modifier seuls.
 
 Pour une image hébergée ailleurs, c'est la directive `img-src` ; pour une requête de données
-(comme l'agenda tn-events), `connect-src`.
+(comme l'agenda tn-events), `connect-src` (non vérifiées automatiquement, aucun champ de contenu
+n'y faisant appel aujourd'hui).
 
 Une fois la modification publiée, vérifier que le contenu s'affiche dans la page en ligne.

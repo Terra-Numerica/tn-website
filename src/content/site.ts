@@ -15,8 +15,10 @@ import schoolsData from "@content/schools.yml";
 import seasonThemesData from "@content/season-themes.yml";
 import siteData from "@content/site.yml";
 import venuesData from "@content/venues.yml";
+import embedOrigins from "@/lib/embed-origins.json";
 import {
   anyText,
+  embedUrl,
   either,
   email,
   link,
@@ -28,8 +30,12 @@ import {
   optional,
   text,
   url,
+  variant,
   youtubeId,
 } from "@/lib/schema";
+
+/** Embedded players and maps: only from the sites allowed by the CSP. */
+const embed = embedUrl(embedOrigins.frame);
 
 const titleAndText = object({ title: text, text });
 
@@ -193,14 +199,13 @@ export const {
     /** YouTube playlists, ids copied as is from the former site: to check if they do not load. */
     playlists: object({ schools: text, media: text }),
     /** Embedded maps. */
-    maps: object({ partnerSpaces: url, sophia: url }),
+    maps: object({ partnerSpaces: embed, sophia: embed }),
     /** TV reports: the source page only gives embedded players, no titles. */
     tvReports: list(
-      either(
-        object({ kind: oneOf("youtube"), id: youtubeId }),
-        object({ kind: oneOf("external"), url, channel: text }),
-        "a YouTube video (kind: youtube, id) or an external player (kind: external, url, channel)",
-      ),
+      variant("kind", {
+        youtube: object({ kind: oneOf("youtube"), id: youtubeId }),
+        external: object({ kind: oneOf("external"), url: embed, channel: text }),
+      }),
     ),
   }),
 );

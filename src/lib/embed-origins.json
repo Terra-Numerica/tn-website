@@ -1,0 +1,9 @@
+{
+  "$comment": "Sites whose players and maps the pages embed (CSP frame-src). Keep in sync with sws.toml and public/.htaccess: checked by tools/check-csp.mjs in CI. See docs/content-maintenance.md.",
+  "frame": [
+    "https://www.youtube-nocookie.com",
+    "https://embed.francetv.fr",
+    "https://videos.tvmonaco.com",
+    "https://www.google.com"
+  ]
+}
