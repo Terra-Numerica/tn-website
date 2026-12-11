@@ -12,6 +12,7 @@ import { pageVideos, partners, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
+import { typo } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Partenaires et financeurs",
@@ -90,7 +91,7 @@ export default function Partners() {
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Construisons <span className={effects.textGradient}>ensemble</span> la suite</>} text="Un premier échange de 30 minutes suffit pour imaginer le partenariat qui vous ressemble.">
+      <CtaBand title={<>Construisons <span className={effects.textGradient}>ensemble</span> la suite</>} text={typo("Un premier échange de 30 minutes suffit pour imaginer le partenariat qui vous ressemble.")}>
         <Button href={mail}>Contacter l’équipe</Button>
       </CtaBand>
     </>
