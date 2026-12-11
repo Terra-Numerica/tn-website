@@ -24,7 +24,7 @@
 }
 
 .summary:focus-visible {
-  outline: 2px solid var(--tn-yellow);
+  outline: 2px solid var(--tn-navy);
   outline-offset: 2px;
 }
 
@@ -58,7 +58,7 @@
 
 @media (hover: hover) {
   .summary:hover {
-    color: #fff;
+    color: var(--tn-navy);
     text-decoration: underline;
   }
 
