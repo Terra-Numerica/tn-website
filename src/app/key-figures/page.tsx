@@ -15,7 +15,7 @@ import { typo } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Terra Numerica en chiffres",
-  description: typo("Depuis 2018, plus de 172 000 personnes sensibilisées ou formées au numérique, dans plus de 288 lieux d’action."),
+  description: typo("Depuis 2018, plus de 172 000 personnes sensibilisées ou formées aux sciences du numérique, dans plus de 288 lieux d’action."),
 };
 
 export default function KeyFigures() {
@@ -23,8 +23,8 @@ export default function KeyFigures() {
     <>
       <PageHero
         eyebrow="Terra Numerica en chiffres"
-        title={<>Depuis 2018, <span className={effects.textGradient}>{typo("172 000 personnes")}</span> sensibilisées ou formées</>}
-        intro="Au numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
+        title={<>Depuis 2018, <span className={effects.textGradient}>{typo("172 000 personnes")}</span> sensibilisées ou formées aux sciences du numérique</>}
+        intro="Fondements, applications et usages, enjeux, métiers et patrimoine."
       />
 
       <Section>
