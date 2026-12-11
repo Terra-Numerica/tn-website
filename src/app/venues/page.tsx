@@ -12,6 +12,7 @@ import { pageMaps, pageVideos, partnerSpaces, sciencetourTowns, site } from "@/c
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
+import { typo } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Espaces de Culture Numérique",
@@ -39,7 +40,7 @@ export default function Venues() {
       <Section>
         <div className={styles.split}>
           <div>
-            <SectionHeading eyebrow="Le lieu-totem" title="Terra Numerica Sophia, un lieu-totem de plus de 500 m²" intro="Mis à disposition par la ville de Valbonne Sophia Antipolis et inauguré le samedi 11 juin 2022, ce lieu unique est entièrement dédié à la diffusion de la culture des sciences du numérique : de la découverte à la formation." />
+            <SectionHeading eyebrow="Le lieu-totem" title={typo("Terra Numerica Sophia, un lieu-totem de plus de 500 m²")} intro={typo("Mis à disposition par la ville de Valbonne Sophia Antipolis et inauguré le samedi 11 juin 2022, ce lieu unique est entièrement dédié à la diffusion de la culture des sciences du numérique : de la découverte à la formation.")} />
             <Reveal delay={0.1} className={styles.video}>
               <CheckList items={["Ouvert au grand public chaque 1er samedi du mois", "Visites scolaires et team building en semaine", "18 rue Frédéric Mistral, 06560 Valbonne"]} />
             </Reveal>
@@ -48,7 +49,7 @@ export default function Venues() {
             <div className={styles.sophia}>
               <div className={styles.sophiaGlow} aria-hidden />
               <Building2 className={styles.sophiaIcon} aria-hidden />
-              <p className={cx(styles.sophiaArea, effects.textGradient)}><Counter value={500} suffix=" m²" /></p>
+              <p className={cx(styles.sophiaArea, effects.textGradient)}><Counter value={500} suffix={"\u00A0m²"} /></p>
               <p className={styles.sophiaAreaText}>d’ateliers, de jeux et d’expériences</p>
               <a href={site.address.mapsUrl} target="_blank" rel="noopener noreferrer" className={styles.sophiaLink}>
                 <MapPin className={styles.smallIcon} aria-hidden /> Voir sur la carte

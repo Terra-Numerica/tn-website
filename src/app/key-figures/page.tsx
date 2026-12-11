@@ -11,10 +11,11 @@ import { pageVideos, stats } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
+import { typo } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Terra Numerica en chiffres",
-  description: "Depuis 2018, plus de 172 000 personnes sensibilisées ou formées au numérique, dans plus de 288 lieux d’action.",
+  description: typo("Depuis 2018, plus de 172 000 personnes sensibilisées ou formées au numérique, dans plus de 288 lieux d’action."),
 };
 
 export default function KeyFigures() {
@@ -22,7 +23,7 @@ export default function KeyFigures() {
     <>
       <PageHero
         eyebrow="Terra Numerica en chiffres"
-        title={<>Depuis 2018, <span className={effects.textGradient}>172 000 personnes</span> sensibilisées ou formées</>}
+        title={<>Depuis 2018, <span className={effects.textGradient}>{typo("172 000 personnes")}</span> sensibilisées ou formées</>}
         intro="Au numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
       />
 

@@ -12,6 +12,7 @@ import { objectives, pageVideos, values } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
+import { typo } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Bienvenue à Terra Numerica",
@@ -49,7 +50,7 @@ export default function Project() {
               </p>
               <p>
                 Des centaines d’événements chaque année, et plus de{" "}
-                <Link className={effects.accentLink} href="/key-figures">172 000 personnes</Link> sensibilisées ou formées.
+                <Link className={effects.accentLink} href="/key-figures">{typo("172 000 personnes")}</Link> sensibilisées ou formées.
               </p>
             </Reveal>
           </div>

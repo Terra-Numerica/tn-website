@@ -35,6 +35,7 @@ import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import layout from "@/styles/layout.module.css";
 import styles from "./page.module.css";
+import { typo } from "@/lib/typography";
 
 export default function Home() {
   return (
@@ -243,7 +244,7 @@ export default function Home() {
               eyebrow="Terra Numerica Sophia"
               title={
                 <>
-                  500 m² pour <span className={effects.textGradient}>jouer avec la science</span>
+                  {typo("500 m² pour")} <span className={effects.textGradient}>jouer avec la science</span>
                 </>
               }
               intro="Notre lieu-totem, au cœur de Sophia Antipolis, est entièrement dédié aux sciences du numérique. Une fois par mois, il ouvre grand ses portes à tous les curieux."

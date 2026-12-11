@@ -2,10 +2,13 @@
  * Minimal runtime validation of the editorial data files (content/*.yml).
  *
  * Each check returns the value with its TypeScript type, or throws an error
- * naming the file and the faulty field, which makes the build fail:
+ * naming the file and the faulty field, which makes the build fail. Texts also
+ * get French typographic spaces (see typography.ts):
  *
  *   const data = load("faq.yml", raw, object({ faqs: list(object({ q: text, a: text })) }));
  */
+
+import { typo } from "./typography";
 
 export type Check<T> = (value: unknown, path: string) => T;
 
@@ -16,10 +19,10 @@ const fail = (path: string, expected: string, value: unknown): never => {
 };
 
 /** Non-empty text. */
-export const text: Check<string> = (v, path) => (typeof v === "string" && v.trim() !== "" ? v : fail(path, "a non-empty text", v));
+export const text: Check<string> = (v, path) => (typeof v === "string" && v.trim() !== "" ? typo(v) : fail(path, "a non-empty text", v));
 
 /** Text that may be empty. */
-export const anyText: Check<string> = (v, path) => (typeof v === "string" ? v : fail(path, "a text", v));
+export const anyText: Check<string> = (v, path) => (typeof v === "string" ? typo(v) : fail(path, "a text", v));
 
 export const number: Check<number> = (v, path) => (typeof v === "number" && Number.isFinite(v) ? v : fail(path, "a number", v));
 

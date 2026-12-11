@@ -10,6 +10,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
+import { typo } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Offre pour les professionnels",
@@ -73,7 +74,7 @@ export default function Professionals() {
         </div>
         <div className={styles.modules}>
           <FeatureCard Icon={Users} title="Team building & visite découverte">Parcours d’ateliers ludiques et conférences interactives pour vos collaborateurs.</FeatureCard>
-          <FeatureCard Icon={Building2} title="Privatisation d’espaces" delay={0.08}>Organisez vos réunions et événements à Terra Numerica Sophia, un lieu de 500 m² dédié au numérique.</FeatureCard>
+          <FeatureCard Icon={Building2} title="Privatisation d’espaces" delay={0.08}>Organisez vos réunions et événements à Terra Numerica Sophia, {typo("un lieu de 500 m² dédié au numérique.")}</FeatureCard>
           <FeatureCard Icon={GraduationCap} title="Formations personnalisées" delay={0.16}>Pour sensibiliser vos équipes aux sciences et aux horizons du numérique, dont l’IA.</FeatureCard>
         </div>
         <Reveal className={styles.video}>
