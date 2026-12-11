@@ -24,5 +24,26 @@ site:
       url: https://bsky.app/profile/terra-numerica.bsky.social
     - name: Mastodon
       url: https://mastodon.social/@TerraNumerica
+  founders:
+    - name: Fondation Université Côte d’Azur
+      logo: /brand/partners/univ-fondation.png
+      width: 359
+      height: 135
+      url: https://fondation-unica.org/
+    - name: CNRS
+      logo: /brand/partners/cnrs.png
+      width: 166
+      height: 166
+      url: https://www.cnrs.fr
+    - name: Inria
+      logo: /brand/partners/inria.png
+      width: 287
+      height: 84
+      url: https://www.inria.fr
+    - name: Université Côte d’Azur
+      logo: /brand/partners/univ.png
+      width: 380
+      height: 97
+      url: https://univ-cotedazur.fr
   award: Prix Gilles Dowek 2026 de la médiation en informatique — Société informatique de France, avec Inria et le CNRS
   heroVideoId: 4idsHKI4dDQ
