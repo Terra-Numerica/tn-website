@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  ArrowUpRight,
   Award,
   Hand,
   Lightbulb,
@@ -28,6 +27,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { Counter } from "@/components/ui/Counter";
 import { Marquee } from "@/components/ui/Marquee";
+import { LinkCard } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { founders, partners, pressHighlights, resources, site, stats, themes } from "@/content/site";
@@ -374,24 +374,9 @@ export default function Home() {
           </div>
           <div className={styles.resourceGrid}>
             {resources.map((r, i) => (
-              <Reveal key={r.title} delay={i * 0.08}>
-                <a
-                  href={r.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={styles.resourceCard}
-                >
-                  <span className={styles.resourceTag}>
-                    {r.tag}
-                  </span>
-                  <h3 className={styles.resourceTitle}>{r.title}</h3>
-                  <p className={styles.resourceText}>{r.text}</p>
-                  <span className={styles.resourceAction}>
-                    Ouvrir
-                    <ArrowUpRight className={styles.resourceArrow} aria-hidden />
-                  </span>
-                </a>
-              </Reveal>
+              <LinkCard key={r.title} href={r.href} kicker={r.tag} title={r.title} action="Ouvrir" delay={i * 0.08}>
+                {r.text}
+              </LinkCard>
             ))}
           </div>
         </div>

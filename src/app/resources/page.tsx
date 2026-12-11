@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, FlaskConical, Hammer, Scale } from "@/components/icons";
+import { FlaskConical, Hammer, Scale } from "@/components/icons";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { RosetteSection } from "@/components/RosetteSection";
 import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
-import { FeatureCard, Section } from "@/components/ui/Cards";
+import { FeatureCard, LinkCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageVideos, resources, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
@@ -32,15 +32,9 @@ export default function Resources() {
       <Section>
         <div className={styles.cards}>
           {resources.map((r, i) => (
-            <Reveal key={r.title} delay={(i % 2) * 0.08}>
-              <a href={r.href} target="_blank" rel="noopener noreferrer" className={styles.card}>
-                <span className={styles.cardGlow} aria-hidden />
-                <span className={styles.cardTag}>{r.tag}</span>
-                <h2 className={styles.cardTitle}>{r.title}</h2>
-                <p className={styles.cardText}>{r.text}</p>
-                <span className={styles.cardAction}>Accéder <ArrowUpRight className={styles.cardArrow} aria-hidden /></span>
-              </a>
-            </Reveal>
+            <LinkCard key={r.title} href={r.href} kicker={r.tag} title={r.title} titleAs="h2" action="Accéder" delay={(i % 2) * 0.08}>
+              {r.text}
+            </LinkCard>
           ))}
         </div>
         <Reveal className={styles.video}>

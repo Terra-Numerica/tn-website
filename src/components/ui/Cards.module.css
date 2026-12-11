@@ -5,7 +5,7 @@
   overflow: hidden;
   border-radius: 1.75rem;
   background-color: #fff;
-  padding: 1.75rem;
+  padding: 1rem 1.75rem;
   box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
   transition:
     transform 500ms cubic-bezier(0.4, 0, 0.2, 1),
@@ -69,9 +69,39 @@
   transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* LinkCard: a FeatureCard that is a link as a whole */
+.linkCard {
+  display: flex;
+  flex-direction: column;
+}
+
+.linkCardBody {
+  flex: 1;
+}
+
+.cardAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 1.5rem;
+  font-weight: 600;
+  color: var(--tn-navy);
+}
+
+.cardActionIcon {
+  width: 1rem;
+  height: 1rem;
+  transition: translate 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* A pictogram header needs more air above and below than a text-only card. */
+.featureCardWithIcon {
+  padding-block: 1.5rem;
+}
+
 @media (min-width: 40rem) {
   .featureCard {
-    padding: 2rem;
+    padding-inline: 2rem;
   }
 }
 
@@ -90,6 +120,14 @@
 
   .featureCard:hover .cardBar {
     transform: scaleX(1);
+  }
+
+  .linkCard:hover .cardActionIcon {
+    translate: 0.125rem 0;
+  }
+
+  .linkCard:hover .cardActionExternal .cardActionIcon {
+    translate: 0.125rem -0.125rem;
   }
 }
 

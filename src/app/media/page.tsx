@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, FileText, Mail, Newspaper, PlayCircle, Tv } from "@/components/icons";
+import { FileText, Mail, Newspaper, PlayCircle, Tv } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Cards";
+import { LinkCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { letterArchive, pressArchive, videoArchive } from "@/content/archives";
@@ -40,23 +39,13 @@ export default function Media() {
       </PageHero>
 
       <Section>
-        <ul className={styles.cards}>
+        <div className={styles.cards}>
           {sections.map(({ Icon, href, title, meta }, i) => (
-            <Reveal as="li" key={href} delay={(i % 3) * 0.06}>
-              <Link
-                href={href}
-                className={styles.card}
-              >
-                <Icon className={styles.cardIcon} aria-hidden />
-                <span className={styles.cardTitle}>{title}</span>
-                <span className={styles.cardText}>{meta}</span>
-                <span className={styles.cardAction}>
-                  Ouvrir <ArrowRight className={styles.cardArrow} aria-hidden />
-                </span>
-              </Link>
-            </Reveal>
+            <LinkCard key={href} href={href} Icon={Icon} title={title} action="Ouvrir" delay={(i % 3) * 0.06}>
+              {meta}
+            </LinkCard>
           ))}
-        </ul>
+        </div>
         <Reveal className={styles.playlist}>
           <YouTubeLite playlist={pagePlaylists.media} title="Les actions marquantes de Terra Numerica (liste de lecture)" />
         </Reveal>
