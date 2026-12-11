@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Briefcase, Hammer, School, Truck, Users } from "@/components/icons";
+import { Briefcase, Hammer, School, Truck, Users } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
-import { FeatureCard, Section } from "@/components/ui/Cards";
+import { FeatureCard, LinkCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { pageVideos, site } from "@/content/site";
@@ -56,22 +56,9 @@ export default function Offers() {
       <Section>
         <div className={styles.cards}>
           {offers.map(({ Icon, href, kicker, title, text }, i) => (
-            <Reveal key={href} delay={i * 0.08}>
-              <Link
-                href={href}
-                className={styles.card}
-              >
-                <span className={styles.cardIcon}>
-                  <Icon className={styles.cardIconSvg} aria-hidden />
-                </span>
-                <p className={styles.cardKicker}>{kicker}</p>
-                <h2 className={styles.cardTitle}>{title}</h2>
-                <p className={styles.cardText}>{text}</p>
-                <span className={styles.cardAction}>
-                  Voir l’offre <ArrowRight className={styles.cardArrow} aria-hidden />
-                </span>
-              </Link>
-            </Reveal>
+            <LinkCard key={href} href={href} Icon={Icon} kicker={kicker} title={title} titleAs="h2" action="Voir l’offre" delay={i * 0.08}>
+              {text}
+            </LinkCard>
           ))}
         </div>
         <Reveal className={styles.video}>

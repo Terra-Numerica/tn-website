@@ -1,6 +1,7 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import type { Icon } from "@/components/icons";
-import { Check } from "@/components/icons";
+import { ArrowRight, ArrowUpRight, Check } from "@/components/icons";
 import { cx } from "@/lib/cx";
 import { Reveal } from "./Reveal";
 import layout from "@/styles/layout.module.css";
@@ -21,7 +22,7 @@ export function FeatureCard({
 }) {
   return (
     <Reveal delay={delay} className={styles.fullHeight}>
-      <article className={styles.featureCard}>
+      <article className={cx(styles.featureCard, Icon && styles.featureCardWithIcon)}>
         {Icon && (
           <span className={styles.cardIcon}>
             <Icon className={styles.cardIconSvg} aria-hidden />
@@ -32,6 +33,63 @@ export function FeatureCard({
         <div className={styles.cardBody}>{children}</div>
         <span className={styles.cardBar} />
       </article>
+    </Reveal>
+  );
+}
+
+/**
+ * A FeatureCard that is a link as a whole: same layout and hover, plus an
+ * action line. Site paths use next/link; other addresses open in a new tab.
+ */
+export function LinkCard({
+  href,
+  Icon,
+  kicker,
+  title,
+  titleAs: Title = "h3",
+  children,
+  action,
+  delay = 0,
+}: {
+  href: string;
+  Icon?: Icon;
+  kicker?: string;
+  title: ReactNode;
+  titleAs?: "h2" | "h3";
+  children: ReactNode;
+  action: string;
+  delay?: number;
+}) {
+  const external = !href.startsWith("/");
+  const ActionIcon = external ? ArrowUpRight : ArrowRight;
+  const className = cx(styles.featureCard, styles.linkCard, Icon && styles.featureCardWithIcon);
+  const content = (
+    <>
+      {Icon && (
+        <span className={styles.cardIcon}>
+          <Icon className={styles.cardIconSvg} aria-hidden />
+        </span>
+      )}
+      {kicker && <p className={styles.cardKicker}>{kicker}</p>}
+      <Title className={cx(styles.cardTitle, kicker && styles.cardTitleAfterKicker)}>{title}</Title>
+      <div className={cx(styles.cardBody, styles.linkCardBody)}>{children}</div>
+      <span className={cx(styles.cardAction, external && styles.cardActionExternal)}>
+        {action} <ActionIcon className={styles.cardActionIcon} aria-hidden />
+      </span>
+      <span className={styles.cardBar} />
+    </>
+  );
+  return (
+    <Reveal delay={delay} className={styles.fullHeight}>
+      {external ? (
+        <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+          {content}
+        </a>
+      ) : (
+        <Link href={href} className={className}>
+          {content}
+        </Link>
+      )}
     </Reveal>
   );
 }
