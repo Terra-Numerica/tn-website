@@ -139,7 +139,7 @@ Agenda vide :
 | `.tne-event__when` / `time` | Résumé des dates du mois | `datetime` = premier jour (`AAAA-MM-JJ`). Formats en 4.4. |
 | `.tne-event__where` | Lieu | Texte brut. |
 | `.tne-event__details` | Bloc repliable « En savoir plus » | Présent seulement si l'événement a une description ou un lien complémentaire. |
-| `.tne-event__description` | Description | Retours à la ligne rendus par `<br>`. Longueur variable (peut faire plusieurs phrases). |
+| `.tne-event__description` | Texte de présentation | Informations complémentaires du **premier créneau du mois** qui en a (par exemple le programme d'une séance d'un événement récurrent), à défaut la description de l'événement. Retours à la ligne rendus par `<br>`. Longueur variable (peut faire plusieurs phrases). |
 | `.tne-event__see-also a` | Lien « Plus d'information » | URL externe, nouvel onglet. |
 | `.tne-event__registration` | Zone d'inscription | Toujours présente. Contient soit le lien, soit le statut. |
 | `.tne-event__register` | Lien « S'inscrire » | Présent seulement si `status = open`. URL absolue vers la page des créneaux de l'événement dans tn-events (choix du créneau, places restantes, formulaire). Nouvel onglet. |
