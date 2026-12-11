@@ -22,7 +22,7 @@ export default function Resources() {
     <>
       <PageHero
         eyebrow="Ressources ludiques"
-        title={<>Tout ce qu’on crée, <span className={effects.textGradient}>on le partage</span></>}
+        title={<><span className={effects.textGradient}>Nous partageons</span> tout ce que nous créons.</>}
         intro="Créées au sein du Lab Créativité, nos ressources ludiques permettent de découvrir, explorer et expérimenter le numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
       >
         <Button href={site.portalUrl}>Ouvrir le portail</Button>
