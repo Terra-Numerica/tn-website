@@ -100,6 +100,9 @@
 }
 
 .founders {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  justify-self: center;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -129,8 +132,9 @@
 }
 
 .legal {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
   gap: 1rem;
   padding-block: 1.5rem;
   font-size: 0.75rem;
@@ -139,6 +143,7 @@
 }
 
 .inline {
+  justify-self: end;
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
@@ -162,11 +167,15 @@
   }
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .legal {
-    flex-direction: row;
-    align-items: center;
+    display: flex;
     justify-content: space-between;
+  }
+
+  .founders {
+    grid-column: auto;
+    grid-row: auto;
   }
 }
 
