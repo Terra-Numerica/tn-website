@@ -52,6 +52,7 @@ export const { site } = load(
       portalUrl: url,
       gamesUrl: url,
       socials: list(object({ name: text, url })),
+      founders: list(object({ name: text, logo: text, width: number, height: number, url })),
       award: text,
       heroVideoId: youtubeId,
     }),

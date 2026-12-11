@@ -1,5 +1,7 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Mail, MapPin } from "@/components/icons";
+import { FooterPopover } from "./FooterPopover";
 import { Logo } from "./Logo";
 import { nav, site } from "@/content/site";
 import { cx } from "@/lib/cx";
@@ -10,6 +12,10 @@ import styles from "./Footer.module.css";
 const cols = nav
   .filter((item) => "items" in item)
   .map((item) => ({ title: item.label, links: item.items.map(({ label, href }) => ({ label, href })) }));
+
+// Display size of the founders' logos, in rem per source pixel: one common
+// scale keeps their relative proportions, whatever their cropped dimensions.
+const LOGO_SCALE = 0.0138;
 
 export function Footer() {
   return (
@@ -55,19 +61,40 @@ export function Footer() {
       </div>
       <div className={styles.legalBar}>
         <div className={cx(layout.container, styles.legal)}>
-          <ul className={styles.inline}>
-            {site.socials.map((s) => (
-              <li key={s.name}>
-                <a href={s.url} target="_blank" rel="noopener noreferrer">
-                  {s.name}
+          <FooterPopover label="Réseaux sociaux">
+            <ul className={styles.socials}>
+              {site.socials.map((s) => (
+                <li key={s.name}>
+                  <a href={s.url} target="_blank" rel="noopener noreferrer">
+                    {s.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </FooterPopover>
+          <ul className={styles.founders} aria-label="Partenaires fondateurs">
+            {site.founders.map((f) => (
+              <li key={f.name}>
+                <a href={f.url} target="_blank" rel="noopener noreferrer" className={styles.founderLink}>
+                  <Image
+                    src={f.logo}
+                    alt={f.name}
+                    width={f.width}
+                    height={f.height}
+                    unoptimized
+                    className={styles.founderLogo}
+                    style={{ height: `${f.height * LOGO_SCALE}rem` }}
+                  />
                 </a>
               </li>
             ))}
           </ul>
           <div className={styles.inline}>
             <Link href="/contact#legal-notice">Mentions légales</Link>
-            <span>Ressources sous licence CC BY-NC-SA 4.0</span>
-            <span>© Terra Numerica</span>
+            <FooterPopover label="Licence" align="end">
+              <p>© Terra Numerica</p>
+              <p>Ressources sous licence CC BY-NC-SA 4.0</p>
+            </FooterPopover>
           </div>
         </div>
       </div>
