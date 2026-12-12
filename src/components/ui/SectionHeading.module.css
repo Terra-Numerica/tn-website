@@ -31,6 +31,10 @@
   max-width: 48rem;
 }
 
+.headingWide {
+  max-width: 64rem;
+}
+
 .headingCentered {
   margin-inline: auto;
   text-align: center;

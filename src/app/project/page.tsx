@@ -5,7 +5,7 @@ import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Cards";
+import { RowCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { objectives, pageVideos, values } from "@/content/site";
@@ -77,13 +77,13 @@ export default function Project() {
         <ol className={styles.objectives}>
           {objectives.map((o, i) => (
             <Reveal as="li" key={o.title} delay={(i % 2) * 0.08}>
-              <div className={styles.objective}>
+              <RowCard hover fill>
                 <span className={cx(styles.objectiveNumber, effects.textGradient)}>{String(i + 1).padStart(2, "0")}</span>
                 <div>
                   <h3 className={styles.objectiveTitle}>{o.title}</h3>
                   <p className={styles.objectiveText}>{o.text}</p>
                 </div>
-              </div>
+              </RowCard>
             </Reveal>
           ))}
         </ol>

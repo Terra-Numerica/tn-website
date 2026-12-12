@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Briefcase, CalendarRange, Compass, GraduationCap, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "@/components/icons";
+import { Briefcase, Compass, GraduationCap, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "@/components/icons";
 import { EventSessions } from "@/components/EventSessions";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
@@ -91,17 +91,13 @@ export default function Schools() {
       </Section>
 
       <Section>
-        <SectionHeading eyebrow="Toute l’année" title="Nos grands rendez-vous scolaires" />
+        <SectionHeading wide eyebrow="Toute l’année" title={<>Nos grands <span className={styles.noBreak}>rendez-vous</span> scolaires</>} />
         <ol className={styles.events}>
           {flagshipEvents.map((e, i) => (
             <Reveal as="li" key={e.title} delay={(i % 3) * 0.06}>
-              <div className={styles.event}>
-                <span className={styles.eventWhen}>
-                  <CalendarRange className={styles.smallIcon} aria-hidden /> {e.when}
-                </span>
-                <h3 className={styles.eventTitle}>{e.title}</h3>
-                <p className={styles.eventText}>{e.where} · {e.text}</p>
-              </div>
+              <FeatureCard kicker={e.when} title={e.title}>
+                {e.where} · {e.text}
+              </FeatureCard>
             </Reveal>
           ))}
           <Reveal as="li" delay={0.12}>

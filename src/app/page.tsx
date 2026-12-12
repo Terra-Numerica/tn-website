@@ -27,7 +27,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { Counter } from "@/components/ui/Counter";
 import { Marquee } from "@/components/ui/Marquee";
-import { LinkCard } from "@/components/ui/Cards";
+import { CardIcon, LinkCard, RowCard } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { founders, partners, pressHighlights, resources, site, stats, themes } from "@/content/site";
@@ -257,12 +257,14 @@ export default function Home() {
                   { Icon: Sparkles, t: "Un thème par mois", d: "Magie, robotique, art, orientation…" },
                   { Icon: MapPin, t: "Valbonne", d: "18 rue Frédéric Mistral" },
                 ].map(({ Icon, t, d }) => (
-                  <li key={t} className={styles.fact}>
-                    <Icon className={styles.factIcon} aria-hidden />
-                    <span>
-                      <span className={styles.factTitle}>{t}</span>
-                      <span className={styles.factText}>{d}</span>
-                    </span>
+                  <li key={t}>
+                    <RowCard hover compact fill>
+                      <CardIcon Icon={Icon} />
+                      <span>
+                        <span className={styles.factTitle}>{t}</span>
+                        <span className={styles.factText}>{d}</span>
+                      </span>
+                    </RowCard>
                   </li>
                 ))}
               </ul>

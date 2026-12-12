@@ -37,13 +37,9 @@ export default function PublicOffer() {
             { Icon: Users, t: "Dès 7 ans", d: "Les parents jouent aussi !" },
             { Icon: House, t: "Valbonne", d: "18 rue Frédéric Mistral" },
           ].map(({ Icon, t, d }, i) => (
-            <Reveal key={t} delay={i * 0.06}>
-              <div className={styles.tier}>
-                <Icon className={styles.tierIcon} aria-hidden />
-                <p className={styles.tierTitle}>{t}</p>
-                <p className={styles.tierText}>{d}</p>
-              </div>
-            </Reveal>
+            <FeatureCard key={t} Icon={Icon} title={t} delay={i * 0.06}>
+              {d}
+            </FeatureCard>
           ))}
         </div>
         <p className={styles.note}>Les inscriptions ouvrent environ un mois avant chaque date.</p>
