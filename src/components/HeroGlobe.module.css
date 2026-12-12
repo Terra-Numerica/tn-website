@@ -1,4 +1,6 @@
 .globe {
+  /* How far the side labels stick out of the globe (see HeroGlobe.tsx). */
+  --chip-spread: 1;
   position: relative;
   margin-inline: auto;
   aspect-ratio: 1 / 1;
@@ -82,6 +84,14 @@
 @media (min-width: 40rem) {
   .chip {
     display: block;
+  }
+}
+
+/* Just after the hero splits in two, the labels would cover the text on the
+   left and reach the edge of the window on the right. */
+@media (min-width: 64rem) and (max-width: 79.99rem) {
+  .globe {
+    --chip-spread: 0.4;
   }
 }
 
