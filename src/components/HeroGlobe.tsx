@@ -10,8 +10,8 @@ import { Bot, Brain, Lock, Sparkles, Puzzle, Atom } from "@/components/icons";
 // The left labels sit level with the gaps between the text blocks beside them.
 const chips = [
   { label: "Intelligence artificielle", Icon: Brain, pos: { left: "2%", top: "6%" }, color: "var(--tn-yellow)", d: 0.9, dx: -140, dy: -90 },
-  { label: "Robotique", Icon: Bot, pos: { right: "6%", top: "7%" }, color: "var(--tn-blue)", d: 1.05, dx: 130, dy: -120 },
-  { label: "Cybersécurité", Icon: Lock, pos: { right: "-3%", top: "52%" }, color: "var(--tn-green)", d: 1.2, dx: 170, dy: 10 },
+  { label: "Robotique", Icon: Bot, pos: { right: "-3%", top: "52%" }, color: "var(--tn-blue)", d: 1.05, dx: 170, dy: 10 },
+  { label: "Cybersécurité", Icon: Lock, pos: { right: "6%", top: "7%" }, color: "var(--tn-green)", d: 1.2, dx: 130, dy: -120 },
   { label: "Algorithmes", Icon: Puzzle, pos: { left: "calc(-12% * var(--chip-spread))", top: "50%" }, color: "var(--tn-blue)", d: 1.35, dx: -170, dy: 30 },
   { label: "Quantique", Icon: Atom, pos: { left: "12%", bottom: "1%" }, color: "var(--tn-yellow)", d: 1.5, dx: -60, dy: 140 },
   { label: "Magie & maths", Icon: Sparkles, pos: { right: "10%", bottom: "2%" }, color: "var(--tn-green)", d: 1.65, dx: 80, dy: 130 },
