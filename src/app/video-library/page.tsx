@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, PlayCircle } from "@/components/icons";
+import { PlayCircle } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Cards";
+import { RowArrow, RowCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { videoArchive } from "@/content/archives";
 import { site } from "@/content/site";
@@ -56,18 +56,14 @@ export default function VideoLibrary() {
                           {[v.date, ...v.tags].filter(Boolean).join(" · ")}
                         </span>
                       </span>
-                      {href && <ArrowUpRight className={styles.cardArrow} aria-hidden />}
+                      {href && <RowArrow />}
                     </>
                   );
                   return (
                     <li key={v.title + v.date}>
-                      {href ? (
-                        <a href={href} target="_blank" rel="noopener noreferrer" className={cx(styles.card, styles.cardLink)}>
-                          {inner}
-                        </a>
-                      ) : (
-                        <div className={styles.card}>{inner}</div>
-                      )}
+                      <RowCard href={href} compact fill>
+                        {inner}
+                      </RowCard>
                     </li>
                   );
                 })}

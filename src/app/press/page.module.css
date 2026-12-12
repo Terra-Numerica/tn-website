@@ -14,24 +14,8 @@
 }
 
 .list {
-  overflow: hidden;
-  border-radius: 1.5rem;
-  background-color: #fff;
-  box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
-}
-
-.list > li + li {
-  border-top: 1px solid rgb(26 24 45 / 10%);
-}
-
-.item {
-  display: flex;
-  gap: 1rem;
-  padding: 1.25rem;
-}
-
-.itemLink {
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  display: grid;
+  gap: 0.75rem;
 }
 
 .itemIcon {
@@ -57,25 +41,6 @@
   font-size: 0.875rem;
   line-height: calc(1.25 / 0.875);
   color: var(--tn-muted);
-}
-
-.itemArrow {
-  width: 1rem;
-  height: 1rem;
-  flex-shrink: 0;
-  margin-top: 0.125rem;
-  color: var(--tn-muted);
-  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-@media (hover: hover) {
-  .itemLink:hover {
-    background-color: var(--tn-paper);
-  }
-
-  .itemLink:hover .itemArrow {
-    color: var(--tn-navy);
-  }
 }
 
 @media (min-width: 64rem) {

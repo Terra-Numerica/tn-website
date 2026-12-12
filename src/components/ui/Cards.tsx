@@ -94,6 +94,62 @@ export function LinkCard({
   );
 }
 
+/**
+ * A horizontal card for lists: leading picture or date, text, optional arrow.
+ * Same surface and hover as FeatureCard. With `href`, the whole card is a link;
+ * `hover` turns the effect on for a card made clickable some other way.
+ */
+export function RowCard({
+  href,
+  children,
+  compact,
+  smallRadius,
+  fill,
+  highlight,
+  hover = Boolean(href),
+}: {
+  href?: string;
+  children: ReactNode;
+  /** Smaller radius and padding, for long lists of short items. */
+  compact?: boolean;
+  /** Smaller radius only, keeping the usual padding. */
+  smallRadius?: boolean;
+  /** Takes the full height of its grid cell, to line up neighbours. */
+  fill?: boolean;
+  /** Navy surface, for the one card to notice first. */
+  highlight?: boolean;
+  hover?: boolean;
+}) {
+  const className = cx(styles.rowCard, compact && styles.rowCardCompact, smallRadius && styles.rowCardSmallRadius, fill && styles.fullHeight, hover && styles.rowCardHover, highlight && styles.rowCardHighlight);
+  const content = (
+    <>
+      {children}
+      <span className={styles.cardBar} />
+    </>
+  );
+  if (!href) return <div className={className}>{content}</div>;
+  const newTab = href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+  return (
+    <a href={href} className={className} {...newTab}>
+      {content}
+    </a>
+  );
+}
+
+/** The square pictogram of the cards. */
+export function CardIcon({ Icon }: { Icon: Icon }) {
+  return (
+    <span className={cx(styles.cardIcon, styles.rowCardIcon)}>
+      <Icon className={styles.cardIconSvg} aria-hidden />
+    </span>
+  );
+}
+
+/** Arrow of a RowCard leading to another site. */
+export function RowArrow({ centered }: { centered?: boolean }) {
+  return <ArrowUpRight className={cx(styles.rowArrow, centered && styles.rowArrowCentered)} aria-hidden />;
+}
+
 export function CheckList({ items, dark }: { items: ReactNode[]; dark?: boolean }) {
   return (
     <ul className={styles.checkList}>

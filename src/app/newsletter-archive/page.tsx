@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { FileText } from "@/components/icons";
+import { FileHtml, FilePdf } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Cards";
-import { Reveal } from "@/components/ui/Reveal";
+import { RowArrow, RowCard, Section } from "@/components/ui/Cards";
 import { letterArchive } from "@/content/archives";
 import { site } from "@/content/site";
-import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
+import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -27,28 +26,26 @@ export default function NewsletterArchive() {
       </PageHero>
 
       <Section>
-        <ul className={styles.letters}>
+        <div className={styles.letters}>
           {letterArchive.map((l, i) => {
             const latest = i === 0;
+            const pdf = l.url.endsWith(".pdf");
+            const formatName = pdf ? "Document PDF" : "Page web (HTML)";
+            const FormatIcon = pdf ? FilePdf : FileHtml;
             return (
-              <Reveal as="li" key={l.url} delay={(i % 4) * 0.04}>
-                <a
-                  href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cx(styles.letter, latest && styles.letterLatest)}
-                >
-                  <FileText className={styles.letterIcon} aria-hidden />
-                  {latest && <p className={styles.latestLabel}>Dernière lettre</p>}
-                  <p className={styles.letterTitle}>{l.label}</p>
-                  <span className={styles.letterAction}>
-                    {l.url.endsWith(".pdf") ? "Lire le PDF →" : "Lire la lettre →"}
-                  </span>
-                </a>
-              </Reveal>
+              <RowCard key={l.url} href={l.url} highlight={latest} smallRadius>
+                <span className={cx(styles.letterIcon, latest && styles.latestIcon)} role="img" aria-label={formatName} title={formatName}>
+                  <FormatIcon className={styles.letterIconSvg} />
+                </span>
+                <span className={styles.letterText}>
+                  <span className={cx(styles.letterTitle, latest && styles.latestTitle)}>{l.label}</span>
+                  {latest && <span className={styles.letterMeta}>Dernière lettre</span>}
+                </span>
+                <RowArrow centered />
+              </RowCard>
             );
           })}
-        </ul>
+        </div>
       </Section>
     </>
   );

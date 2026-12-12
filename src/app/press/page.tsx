@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, Newspaper } from "@/components/icons";
+import { Newspaper } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { Button } from "@/components/ui/Button";
-import { Section } from "@/components/ui/Cards";
+import { RowArrow, RowCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { pressArchive } from "@/content/archives";
 import effects from "@/styles/effects.module.css";
@@ -42,18 +42,14 @@ export default function Press() {
                           {it.date && ` · ${it.date}`}
                         </span>
                       </span>
-                      {it.url && <ArrowUpRight className={styles.itemArrow} aria-hidden />}
+                      {it.url && <RowArrow />}
                     </>
                   );
                   return (
                     <li key={it.title + it.source + it.date}>
-                      {it.url ? (
-                        <a href={it.url} target="_blank" rel="noopener noreferrer" className={cx(styles.item, styles.itemLink)}>
-                          {body}
-                        </a>
-                      ) : (
-                        <div className={styles.item}>{body}</div>
-                      )}
+                      <RowCard href={it.url} compact>
+                        {body}
+                      </RowCard>
                     </li>
                   );
                 })}

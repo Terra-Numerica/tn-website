@@ -568,3 +568,20 @@ export const LoaderCircle = icon(
       <path d="M21 12a9 9 0 1 1-6.219-8.56" />
   </>,
 );
+
+/** A document with its format written across it, for links to files and pages. */
+function fileType(label: string): Icon {
+  return icon(
+    <>
+      <path d="M5 9V4a2 2 0 0 1 2-2h8l5 5v2" />
+      <path d="M20 19v1a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-1" />
+      <rect x="1" y="9" width="22" height="10" rx="2" fill="currentColor" stroke="none" />
+      <text x="12" y="16.3" textAnchor="middle" fontSize={label.length > 3 ? 6.2 : 7} fontWeight="700" stroke="none" fill="var(--file-label, #fff)">
+        {label}
+      </text>
+    </>,
+  );
+}
+
+export const FilePdf = fileType("PDF");
+export const FileHtml = fileType("HTML");
