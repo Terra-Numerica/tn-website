@@ -116,7 +116,7 @@ export default function Home() {
             title={
               <>
                 Le numérique change nos vies.{" "}
-                <span className={effects.textGradient}>Comprenons-le ensemble.</span>
+                <span className={effects.textGradient}><span className={effects.noBreak}>Comprenons-le</span> ensemble.</span>
               </>
             }
             intro="On utilise l’IA, les réseaux et les algorithmes tous les jours, sans toujours savoir comment ils fonctionnent. Notre conviction : on comprend mieux ce qu’on a touché de ses mains."

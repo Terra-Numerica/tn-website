@@ -24,6 +24,11 @@
 }
 
 /* Visually hidden, still read by screen readers. */
+/* Keeps a hyphenated word on one line. */
+.noBreak {
+  white-space: nowrap;
+}
+
 .srOnly {
   position: absolute;
   width: 1px;
