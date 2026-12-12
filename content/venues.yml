@@ -25,9 +25,9 @@ partnerSpaces:
     address: 98, boulevard de la Madeleine, Nice
     activities: club (toute l’année), activités de médiation ponctuelles (toute l’année), projets de recherche en groupe (pendant l’année), expositions, exposés/conférences/tables rondes
     keywords: mathématiques, numérique
-  - name: Campus International de Valbonne (partenariat avec l’association PoBot)
+  - name: Campus International de Valbonne (partenariat avec l’association POBOT)
     address: 190, rue Frédéric Mistral, Valbonne 06650
-    activities: médiation scientifique ponctuelle (toute l’année) + projets de recherche en groupe, activités type concours (cf. Pobot-Junior-Cup), expositions, formations
+    activities: médiation scientifique ponctuelle (toute l’année) + projets de recherche en groupe, activités type concours (cf. POBOT-Junior-Cup), expositions, formations
     keywords: fablab, robotique, capteur, robots, scratch, programmation
   - name: Collège Sidney Bechet, Antibes Juan-les-Pins
     address: 45, avenue des amphores, Juan-les-Pins 06160
@@ -51,7 +51,7 @@ partnerSpaces:
     keywords: mathématiques, astronomie, robotique, informatique
   - name: Collège Emile Roux, Le Cannet
     address: 31, chemin des Plaines, 06110 Le Cannet
-    activities: MAths.en.JEANS, robotique, Pobot challenge, création d’automates comme des véhicules autonomes (cordée de la réussite)
+    activities: MAths.en.JEANS, robotique, POBOT challenge, création d’automates comme des véhicules autonomes (cordée de la réussite)
     keywords: mathématiques, technologie, français, robotique, informatique
   - name: Le Fablab du Collège Les Mimosas, Mandelieu
     address: 1216 av du Général Garbay, 06210 Mandelieu La Napoule
