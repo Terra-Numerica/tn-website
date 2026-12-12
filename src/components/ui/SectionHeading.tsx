@@ -18,15 +18,18 @@ export function SectionHeading({
   intro,
   dark,
   center,
+  wide,
 }: {
   eyebrow?: string;
   title: ReactNode;
   intro?: ReactNode;
   dark?: boolean;
   center?: boolean;
+  /** Lets a long title stay on one line on large screens. */
+  wide?: boolean;
 }) {
   return (
-    <Reveal className={cx(styles.heading, center && styles.headingCentered)}>
+    <Reveal className={cx(styles.heading, center && styles.headingCentered, wide && styles.headingWide)}>
       {eyebrow && <Eyebrow dark={dark}>{eyebrow}</Eyebrow>}
       <h2 className={cx(styles.title, dark && styles.titleDark)}>
         {title}

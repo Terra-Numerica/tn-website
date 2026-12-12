@@ -251,7 +251,7 @@
 /* Section */
 .section {
   scroll-margin-top: 6rem;
-  padding-block: 5rem;
+  padding-block: var(--tn-section-space);
 }
 
 .toneWhite {
@@ -269,20 +269,6 @@
 
 .flushBottom {
   padding-bottom: 0;
-}
-
-@media (min-width: 40rem) {
-  .section {
-    padding-block: 7rem;
-  }
-
-  .flushTop {
-    padding-top: 0;
-  }
-
-  .flushBottom {
-    padding-bottom: 0;
-  }
 }
 
 .fullHeight {

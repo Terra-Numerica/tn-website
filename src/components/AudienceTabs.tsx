@@ -44,6 +44,14 @@ export function AudienceTabs() {
                   transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
                 />
               )}
+              {selected && (
+                <motion.span
+                  layoutId="audience-tail"
+                  className={styles.tabTail}
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
+                  aria-hidden
+                />
+              )}
               <I className={styles.tabIcon} aria-hidden />
               <span className={styles.tabLabel}>{x.label}</span>
             </button>

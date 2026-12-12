@@ -8,7 +8,7 @@ import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pageVideos, partners, site } from "@/content/site";
+import { pagePlaylists, partnerGroups, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
@@ -70,24 +70,33 @@ export default function Partners() {
         <p className={styles.note}>Les modalités (convention, contreparties, cadre fiscal) sont étudiées au cas par cas avec nos établissements porteurs.</p>
       </Section>
 
-      <Section tone="navy" id="partners">
-        <SectionHeading dark eyebrow="Ils construisent Terra Numerica avec nous" title="Nos partenaires et nos financeurs" />
+      <Section tone="white" id="partners">
+        <SectionHeading eyebrow="Ils construisent Terra Numerica avec nous" title="Nos partenaires et nos financeurs" intro={typo("Une sélection parmi notre cinquantaine de partenaires.")} />
         <div className={styles.columns}>
           <Reveal>
             <p className={styles.columnLabel}>Nos partenaires</p>
-            <YouTubeLite id={pageVideos.partners} title="Les partenaires de Terra Numerica" />
+            <YouTubeLite playlist={pagePlaylists.partners} title="Les partenaires de Terra Numerica" />
           </Reveal>
           <Reveal delay={0.08}>
             <p className={styles.columnLabel}>Nos financeurs</p>
-            <YouTubeLite id={pageVideos.funders} title="Les financeurs de Terra Numerica" />
+            <YouTubeLite playlist={pagePlaylists.funders} title="Les financeurs de Terra Numerica" />
           </Reveal>
         </div>
-        <Reveal className={styles.logos}>
-          <ul className={styles.logoGrid}>
-            {partners.map((p) => (
-              <li key={p} className={styles.logo}>{p}</li>
+        <Reveal>
+          <dl className={styles.groups}>
+            {partnerGroups.map((g) => (
+              <div key={g.title} className={styles.group}>
+                <dt className={styles.groupTitle}>{g.title}</dt>
+                <dd>
+                  <ul className={styles.names}>
+                    {g.names.map((n) => (
+                      <li key={n} className={styles.name}>{n}</li>
+                    ))}
+                  </ul>
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
         </Reveal>
       </Section>
 

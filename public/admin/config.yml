@@ -66,11 +66,18 @@ collections:
         label: Partenaires
         file: content/partners.yml
         fields:
-          - name: partners
-            label: Partenaires et financeurs
-            label_singular: partenaire
+          - name: partnerGroups
+            label: Partenaires et financeurs, par familles
+            label_singular: famille
             widget: list
-            field: { name: name, label: Nom, widget: string }
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Titre de la famille, widget: string }
+              - name: names
+                label: Noms
+                label_singular: partenaire
+                widget: list
+                field: { name: name, label: Nom, widget: string }
 
       - name: season-themes
         label: Thèmes de la saison

@@ -2,7 +2,7 @@
   position: relative;
   scroll-margin-top: 5rem;
   overflow: hidden;
-  padding-block: 6rem;
+  padding-block: var(--tn-section-space);
 }
 
 .backdrop {
@@ -130,10 +130,6 @@
 }
 
 @media (min-width: 40rem) {
-  .section {
-    padding-block: 8rem;
-  }
-
   .card {
     padding: 2.25rem;
   }
