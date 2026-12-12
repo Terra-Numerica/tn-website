@@ -8,7 +8,7 @@ import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pageVideos, partners, site } from "@/content/site";
+import { pagePlaylists, partners, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
@@ -75,11 +75,11 @@ export default function Partners() {
         <div className={styles.columns}>
           <Reveal>
             <p className={styles.columnLabel}>Nos partenaires</p>
-            <YouTubeLite id={pageVideos.partners} title="Les partenaires de Terra Numerica" />
+            <YouTubeLite playlist={pagePlaylists.partners} title="Les partenaires de Terra Numerica" />
           </Reveal>
           <Reveal delay={0.08}>
             <p className={styles.columnLabel}>Nos financeurs</p>
-            <YouTubeLite id={pageVideos.funders} title="Les financeurs de Terra Numerica" />
+            <YouTubeLite playlist={pagePlaylists.funders} title="Les financeurs de Terra Numerica" />
           </Reveal>
         </div>
         <Reveal className={styles.logos}>

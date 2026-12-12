@@ -20,7 +20,16 @@
   --tn-hover-duration: 250ms;
   --tn-hover-easing: cubic-bezier(0, 0, 0.2, 1);
 
+  /* Space above and below the content of each page section. */
+  --tn-section-space: 3.5rem;
+
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
+}
+
+@media (min-width: 40rem) {
+  :root {
+    --tn-section-space: 5rem;
+  }
 }
 
 /* Reset */
