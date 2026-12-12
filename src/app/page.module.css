@@ -1,6 +1,6 @@
 /* Shared section shells */
 .section {
-  padding-block: 6rem;
+  padding-block: var(--tn-section-space);
 }
 
 .sectionHeader {
@@ -281,7 +281,7 @@
 /* Audiences */
 .audiences {
   background-color: var(--tn-paper);
-  padding-bottom: 6rem;
+  padding-bottom: var(--tn-section-space);
 }
 
 /* Impact */
@@ -290,7 +290,7 @@
   isolation: isolate;
   overflow: hidden;
   background-color: var(--tn-navy);
-  padding-block: 6rem;
+  padding-block: var(--tn-section-space);
   color: #fff;
 }
 
@@ -468,7 +468,7 @@
 /* Upcoming events */
 .upcoming {
   background-color: #fff;
-  padding-block: 6rem;
+  padding-block: var(--tn-section-space);
 }
 
 .upcomingList {
@@ -481,7 +481,7 @@
   isolation: isolate;
   overflow: hidden;
   background-color: var(--tn-navy);
-  padding-block: 6rem;
+  padding-block: var(--tn-section-space);
   color: #fff;
 }
 
@@ -572,7 +572,7 @@
 /* Press */
 .press {
   background-color: #fff;
-  padding-block: 6rem;
+  padding-block: var(--tn-section-space);
 }
 
 .quotes {
@@ -693,10 +693,6 @@
 }
 
 @media (min-width: 40rem) {
-  .section {
-    padding-block: 8rem;
-  }
-
   .hero {
     padding-top: 8rem;
   }
@@ -724,20 +720,6 @@
   .backer {
     font-size: 1.125rem;
     line-height: calc(1.75 / 1.125);
-  }
-
-  .audiences {
-    padding-bottom: 8rem;
-  }
-
-  .impact,
-  .press,
-  .upcoming {
-    padding-block: 7rem;
-  }
-
-  .patrons {
-    padding-block: 8rem;
   }
 
   .sectionHeader {
