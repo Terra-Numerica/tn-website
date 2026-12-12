@@ -184,8 +184,6 @@ export const {
       members: youtubeId,
       lab: youtubeId,
       coordination: youtubeId,
-      partners: youtubeId,
-      funders: youtubeId,
       venues: youtubeId,
       sophia: youtubeId,
       network: youtubeId,
@@ -198,7 +196,7 @@ export const {
       calendar: list(youtubeId),
     }),
     /** YouTube playlists, ids copied as is from the former site: to check if they do not load. */
-    playlists: object({ schools: text, media: text }),
+    playlists: object({ schools: text, media: text, partners: text, funders: text }),
     /** Embedded maps. */
     maps: object({ partnerSpaces: embed, sophia: embed }),
     /** TV reports: the source page only gives embedded players, no titles. */
