@@ -71,10 +71,6 @@
   height: 1.5rem;
 }
 
-.noBreak {
-  white-space: nowrap;
-}
-
 .eventsMore {
   display: flex;
   height: 100%;

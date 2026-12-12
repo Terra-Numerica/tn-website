@@ -91,7 +91,7 @@ export default function Schools() {
       </Section>
 
       <Section>
-        <SectionHeading wide eyebrow="Toute l’année" title={<>Nos grands <span className={styles.noBreak}>rendez-vous</span> scolaires</>} />
+        <SectionHeading wide eyebrow="Toute l’année" title={<>Nos grands <span className={effects.noBreak}>rendez-vous</span> scolaires</>} />
         <ol className={styles.events}>
           {flagshipEvents.map((e, i) => (
             <Reveal as="li" key={e.title} delay={(i % 3) * 0.06}>
