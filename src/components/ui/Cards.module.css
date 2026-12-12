@@ -8,8 +8,8 @@
   padding: 1rem 1.75rem;
   box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
   transition:
-    transform 500ms cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    transform var(--tn-hover-duration) var(--tn-hover-easing),
+    box-shadow var(--tn-hover-duration) var(--tn-hover-easing);
 }
 
 .cardIcon {
@@ -21,8 +21,8 @@
   background-color: var(--tn-navy);
   color: var(--tn-yellow);
   transition:
-    background-color 500ms cubic-bezier(0.4, 0, 0.2, 1),
-    color 500ms cubic-bezier(0.4, 0, 0.2, 1);
+    background-color var(--tn-hover-duration) var(--tn-hover-easing),
+    color var(--tn-hover-duration) var(--tn-hover-easing);
 }
 
 .cardIconSvg {
@@ -66,7 +66,7 @@
   transform-origin: left;
   transform: scaleX(0);
   background-image: var(--tn-gradient);
-  transition: transform 500ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition: transform var(--tn-hover-duration) var(--tn-hover-easing);
 }
 
 /* LinkCard: a FeatureCard that is a link as a whole */
@@ -129,6 +129,85 @@
   .linkCard:hover .cardActionExternal .cardActionIcon {
     translate: 0.125rem -0.125rem;
   }
+}
+
+/* RowCard: horizontal cards of lists, with the FeatureCard surface and hover */
+.rowCard {
+  position: relative;
+  display: flex;
+  gap: 1rem;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  background-color: #fff;
+  padding: 1.25rem 1.5rem;
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
+  transition:
+    transform var(--tn-hover-duration) var(--tn-hover-easing),
+    box-shadow var(--tn-hover-duration) var(--tn-hover-easing);
+}
+
+.rowCardCompact {
+  border-radius: 1rem;
+  padding: 1rem 1.25rem;
+}
+
+.rowArrow.rowArrowCentered {
+  align-self: center;
+  margin-top: 0;
+}
+
+.rowCardSmallRadius {
+  border-radius: 1rem;
+}
+
+.rowCardIcon {
+  flex-shrink: 0;
+}
+
+.rowArrow {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+  margin-top: 0.125rem;
+  margin-left: auto;
+  color: var(--tn-muted);
+  transition:
+    color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    translate 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .rowCardHover:hover {
+    transform: translateY(-0.25rem);
+    box-shadow:
+      0 0 0 1px rgb(26 24 45 / 10%),
+      0 20px 50px -25px rgb(26 24 45 / 45%);
+  }
+
+  .rowCardHover:hover .rowCardIcon {
+    background-image: var(--tn-gradient);
+    color: #fff;
+  }
+
+  .rowCardHover:hover .cardBar {
+    transform: scaleX(1);
+  }
+
+  .rowCardHover:hover .rowArrow {
+    color: var(--tn-navy);
+    translate: 0.125rem -0.125rem;
+  }
+}
+
+/* Highlighted RowCard; the arrow selectors outrank the hover rule above. */
+.rowCardHighlight {
+  background-color: var(--tn-navy);
+  color: #fff;
+}
+
+.rowCardHighlight .rowArrow,
+.rowCardHighlight.rowCardHighlight:hover .rowArrow {
+  color: var(--tn-yellow);
 }
 
 /* CheckList */

@@ -3,11 +3,10 @@ import { Mail, MapPin, Share2 } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { EmbedLite } from "@/components/YouTubeLite";
 import { ContactForm } from "@/components/ContactForm";
-import { Section } from "@/components/ui/Cards";
+import { CardIcon, RowCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageMaps, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
-import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -26,13 +25,13 @@ export default function Contact() {
               { Icon: Mail, t: "E-mail", d: site.email, href: `mailto:${site.email}` },
               { Icon: MapPin, t: site.address.place, d: `${site.address.street}, ${site.address.city}`, href: site.address.mapsUrl },
             ].map(({ Icon, t, d, href }) => (
-              <a key={t} href={href} className={cx(styles.card, styles.cardLink)} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                <span className={styles.cardIcon}><Icon className={styles.cardIconSvg} aria-hidden /></span>
+              <RowCard key={t} href={href}>
+                <CardIcon Icon={Icon} />
                 <span><span className={styles.cardTitle}>{t}</span><span className={styles.cardText}>{d}</span></span>
-              </a>
+              </RowCard>
             ))}
-            <div className={styles.card}>
-              <span className={styles.cardIcon}><Share2 className={styles.cardIconSvg} aria-hidden /></span>
+            <RowCard hover>
+              <CardIcon Icon={Share2} />
               <div>
                 <p className={styles.socialsTitle}>Réseaux sociaux</p>
                 <ul className={styles.socials}>
@@ -41,7 +40,7 @@ export default function Contact() {
                   ))}
                 </ul>
               </div>
-            </div>
+            </RowCard>
           </Reveal>
           <Reveal delay={0.1}>
             <ContactForm />

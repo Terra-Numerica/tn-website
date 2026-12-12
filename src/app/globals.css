@@ -15,6 +15,11 @@
   --tn-paper: #f6f6f9;
   --tn-muted: #5d5a73;
   --tn-gradient: linear-gradient(110deg, #f9bb12 0%, #00a19a 50%, #24a1eb 100%);
+
+  /* Hover motion of cards (lift, shadow, gradient bar, pictogram). */
+  --tn-hover-duration: 250ms;
+  --tn-hover-easing: cubic-bezier(0, 0, 0.2, 1);
+
   --font-sans: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
