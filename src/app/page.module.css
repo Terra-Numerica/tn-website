@@ -349,7 +349,7 @@
 
 .impactValue {
   display: block;
-  font-size: 3rem;
+  font-size: 2.25rem;
   line-height: 1;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -738,10 +738,6 @@
 
   .impactStat {
     padding: 2.5rem;
-  }
-
-  .impactValue {
-    font-size: 3.75rem;
   }
 
   .facts,
