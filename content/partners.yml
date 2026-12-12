@@ -1,25 +1,35 @@
-partners:
-  - CNRS
-  - Inria
-  - Université Côte d’Azur
-  - Éducation nationale
-  - Région Sud
-  - Ville de Valbonne Sophia Antipolis
-  - Banque des Territoires
-  - Orange
-  - Airbus
-  - Thales
-  - SAP Labs France
-  - Telecom Valley
-  - Les Petits Débrouillards
-  - EUR DS4H
-  - 3IA Côte d’Azur
-  - Laboratoire I3S
-  - Fondation Blaise Pascal
-  - Inspé de Nice
-  - Réseau Canopé
-  - CASA
-  - Norsys
-  - Kyndryl
-  - Animath
-  - PrimaSTEM
+partnerGroups:
+  - title: Porteurs
+    names:
+      - CNRS
+      - Inria
+      - Université Côte d’Azur
+  - title: Institutions et territoires
+    names:
+      - Éducation nationale
+      - Région Sud
+      - Ville de Valbonne Sophia Antipolis
+      - CASA
+      - Banque des Territoires
+  - title: Entreprises
+    names:
+      - Orange
+      - Airbus
+      - Thales
+      - SAP Labs France
+      - Norsys
+      - Kyndryl
+      - PrimaSTEM
+  - title: Recherche et enseignement
+    names:
+      - EUR DS4H
+      - 3IA Côte d’Azur
+      - Laboratoire I3S
+      - Inspé de Nice
+      - Réseau Canopé
+  - title: Associations et fondations
+    names:
+      - Les Petits Débrouillards
+      - Telecom Valley
+      - Fondation Blaise Pascal
+      - Animath

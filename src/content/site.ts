@@ -106,7 +106,13 @@ export const { stats, founders, themes, audiences, pressHighlights } = load(
 
 export type Audience = (typeof audiences)[number];
 
-export const { partners } = load("partners.yml", partnersData, object({ partners: list(text) }));
+export const { partnerGroups } = load(
+  "partners.yml",
+  partnersData,
+  object({ partnerGroups: list(object({ title: text, names: list(text) })) }),
+);
+
+export const partners = partnerGroups.flatMap((g) => g.names);
 
 export const { values, objectives } = load(
   "project.yml",
