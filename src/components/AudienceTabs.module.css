@@ -6,7 +6,10 @@
   display: flex;
   gap: 0.5rem;
   overflow-x: auto;
-  padding-bottom: 0.5rem;
+  /* The scroller clips what sticks out: leave room for the pill shadow, and
+     take it back with negative margins so the layout does not move. */
+  margin: -0.75rem -1rem -1.25rem;
+  padding: 0.75rem 1rem 1.75rem;
   scrollbar-width: none;
 }
 
@@ -22,11 +25,22 @@
   line-height: calc(1.25 / 0.875);
   font-weight: 600;
   color: var(--tn-muted);
-  transition: color 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    color var(--tn-hover-duration) var(--tn-hover-easing),
+    background-color var(--tn-hover-duration) var(--tn-hover-easing),
+    box-shadow var(--tn-hover-duration) var(--tn-hover-easing);
 }
 
 .tabSelected {
   color: var(--tn-navy);
+}
+
+@media (hover: hover) {
+  .tab:not(.tabSelected):hover {
+    color: var(--tn-navy);
+    background-color: #fff;
+    box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
+  }
 }
 
 .tabPill {
