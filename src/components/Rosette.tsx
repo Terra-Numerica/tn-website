@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useSpring } from "motion/react";
 import {
   ArrowLeft,
@@ -94,8 +94,16 @@ export function Rosette() {
   const [full, setFull] = useState(false);
   const [rotation, setRotation] = useState(0);
   const spring = useSpring(0, { stiffness: 55, damping: 15 });
-  const [rot, setRot] = useState(0);
-  useMotionValueEvent(spring, "change", setRot);
+  // The rotation is written straight to the SVG: going through React state would
+  // render the whole rosette at every frame, and each render makes motion
+  // measure the page again.
+  const ringRef = useRef<SVGGElement>(null);
+  useMotionValueEvent(spring, "change", (angle) => {
+    ringRef.current?.setAttribute("transform", `rotate(${f(angle)})`);
+    ringRef.current?.querySelectorAll("[data-upright]").forEach((label) => {
+      label.setAttribute("transform", `rotate(${f(-angle)})`);
+    });
+  });
 
   const sel = segs.find((s) => s.d.id === selected) ?? null;
 
@@ -161,7 +169,7 @@ export function Rosette() {
             </defs>
 
             {/* anneaux tournants : domaines + thématiques */}
-            <g transform={`rotate(${f(rot)})`}>
+            <g ref={ringRef}>
               {segs.map((s) => {
                 const isSel = s.d.id === selected;
                 const dim = selected && !isSel;
@@ -210,7 +218,7 @@ export function Rosette() {
                         animate={{ opacity: dim ? 0.35 : 1 }}
                         transition={{ duration: 0.3 }}
                       />
-                      <DomainLabel seg={s} rotation={rot} />
+                      <DomainLabel seg={s} />
                     </g>
                   </g>
                 );
@@ -407,12 +415,13 @@ export function Rosette() {
 }
 
 /** Étiquette d'un domaine, contre-tournée pour rester horizontale. */
-function DomainLabel({ seg, rotation }: { seg: Seg; rotation: number }) {
+function DomainLabel({ seg }: { seg: Seg }) {
   const [x, y] = pt((R.dom0 + R.dom1) / 2, seg.mid);
   const I = icons[seg.d.id];
   const words = seg.d.short.split(" ");
   return (
-    <g transform={`translate(${f(x)} ${f(y)}) rotate(${f(-rotation)})`} className={styles.passive}>
+    <g transform={`translate(${f(x)} ${f(y)})`} className={styles.passive}>
+      <g data-upright>
         <I x={-10} y={-24} width={20} height={20} color="#fff" strokeWidth={2} />
         <text y={10} textAnchor="middle" fontSize={Math.max(...words.map((w) => w.length)) > 11 ? 9.5 : 12} fontWeight={600} fill="#fff">
           {words.length > 1 && seg.d.short.length > 12 ? (
@@ -425,6 +434,7 @@ function DomainLabel({ seg, rotation }: { seg: Seg; rotation: number }) {
             seg.d.short
           )}
         </text>
+      </g>
     </g>
   );
 }
