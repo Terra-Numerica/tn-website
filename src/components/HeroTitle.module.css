@@ -1,5 +1,6 @@
 .title {
-  font-size: 2.6rem;
+  /* Shrinks on the narrowest phones so that no word is left alone. */
+  font-size: clamp(2.25rem, 12vw, 2.6rem);
   line-height: 1.02;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -37,6 +38,7 @@
 
 @media (min-width: 64rem) {
   .title {
-    font-size: 4.5rem;
+    /* The title column is narrow when the hero splits in two. */
+    font-size: clamp(3.75rem, 5.86vw, 4.5rem);
   }
 }
