@@ -91,7 +91,6 @@ export function Rosette() {
   const [selected, setSelected] = useState<string | null>(null);
   const [hoverDomain, setHoverDomain] = useState<string | null>(null);
   const [hoverTheme, setHoverTheme] = useState<string | null>(null);
-  const [full, setFull] = useState(false);
   const [rotation, setRotation] = useState(0);
   const spring = useSpring(0, { stiffness: 55, damping: 15 });
   // The rotation is written straight to the SVG: going through React state would
@@ -138,24 +137,6 @@ export function Rosette() {
     <div className={styles.layout}>
       {/* ───── Rosette ───── */}
       <div className={styles.chartColumn}>
-        <div className={styles.modeSwitch}>
-          {[
-            { v: false, l: "Vue simple" },
-            { v: true, l: "Vue complète" },
-          ].map((o) => (
-            <button
-              key={o.l}
-              type="button"
-              aria-pressed={full === o.v}
-              onClick={() => setFull(o.v)}
-              className={cx(styles.mode, full === o.v && styles.modeSelected)}
-            >
-              {full === o.v && <motion.span layoutId="rosette-mode" className={styles.modePill} />}
-              <span className={styles.modeLabel}>{o.l}</span>
-            </button>
-          ))}
-        </div>
-
         <div className={styles.chart}>
           <div className={styles.chartGlow} aria-hidden />
           <svg viewBox="-260 -260 520 520" className={styles.chartSvg} role="group" aria-label="Rosette thématique Terra Numerica">
@@ -178,7 +159,6 @@ export function Rosette() {
                     {/* thématiques */}
                     {s.d.themes.map((t, j) => {
                       const a0 = s.a0 + j * unit;
-                      const visible = full || isSel;
                       const hot = hoverTheme === t.id;
                       return (
                         <motion.path
@@ -186,8 +166,8 @@ export function Rosette() {
                           d={sector(R.th0, hot ? R.th1 + 6 : R.th1, a0, a0 + unit)}
                           fill={hot ? s.d.color : s.d.tint}
                           initial={false}
-                          animate={{ opacity: visible ? (dim ? 0.25 : 1) : 0.14 }}
-                          transition={{ duration: 0.4, delay: visible && isSel ? 0.15 + j * 0.05 : 0 }}
+                          animate={{ opacity: isSel ? 1 : 0.14 }}
+                          transition={{ duration: 0.4, delay: isSel ? 0.15 + j * 0.05 : 0 }}
                           className={styles.clickable}
                           onClick={() => selectFromWheel(s.d.id)}
                           onMouseEnter={() => (isSel ? setHoverTheme(t.id) : setHoverDomain(s.d.id))}
@@ -323,7 +303,8 @@ export function Rosette() {
                         onClick={() => select(d.id)}
                         onMouseEnter={() => setHoverDomain(d.id)}
                         onMouseLeave={() => setHoverDomain(null)}
-                        className={styles.domainButton}
+                        className={cx(styles.domainButton, hoverDomain === d.id && styles.domainButtonActive)}
+                        style={{ ["--accent" as string]: d.color }}
                       >
                         <span className={styles.swatch} style={{ background: d.color }}>
                           <I className={styles.swatchIcon} aria-hidden />
@@ -379,7 +360,7 @@ export function Rosette() {
                     transition={{ delay: 0.1 + i * 0.06 }}
                     onMouseEnter={() => setHoverTheme(t.id)}
                     onMouseLeave={() => setHoverTheme(null)}
-                    className={styles.theme}
+                    className={cx(styles.theme, hoverTheme === t.id && styles.themeActive)}
                     style={{ ["--accent" as string]: sel.d.color }}
                   >
                     <div className={styles.themeRow}>
