@@ -11,7 +11,7 @@ import layout from "@/styles/layout.module.css";
 
 export const metadata: Metadata = {
   title: "L’équipe de coordination",
-  description: "L’équipe de coordination anime le consortium Terra Numerica, ses partenaires et ses groupes de travail.",
+  description: "L’équipe de coordination anime le collectif Terra Numerica, ses partenaires et ses groupes de travail.",
 };
 
 export default function Coordination() {
@@ -20,7 +20,7 @@ export default function Coordination() {
       <PageHero
         eyebrow="Le collectif"
         title={<>L’équipe de <span className={effects.textGradient}>coordination</span></>}
-        intro="Elle anime le consortium, ses partenaires et ses groupes de travail."
+        intro="Elle anime le collectif, ses partenaires et ses groupes de travail."
       />
 
       <Section>

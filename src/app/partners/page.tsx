@@ -16,7 +16,7 @@ import { typo } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Partenaires et financeurs",
-  description: "Porté par le CNRS, Inria et Université Côte d’Azur, Terra Numerica regroupe l’Éducation nationale et cinquante partenaires. Devenez partenaire.",
+  description: "Créée par le CNRS, Inria et Université Côte d’Azur, Terra Numerica regroupe l’Éducation nationale et cinquante partenaires. Devenez partenaire.",
 };
 
 export default function Partners() {
@@ -25,8 +25,8 @@ export default function Partners() {
     <>
       <PageHero
         eyebrow="Partenaires et financeurs"
-        title={<>Un consortium fédérateur, <span className={effects.textGradient}>cinquante partenaires</span></>}
-        intro="Porté par le CNRS, Inria et Université Côte d’Azur, Terra Numerica regroupe l’Éducation nationale et cinquante partenaires : laboratoires de recherche, organismes d’enseignement supérieur et de recherche, entreprises, collectivités territoriales, fondations, associations, projets de médiation scientifique, institut de formation des professeurs…"
+        title={<>Une fondation fédératrice, <span className={effects.textGradient}>cinquante partenaires</span></>}
+        intro="Créée par le CNRS, Inria et Université Côte d’Azur, Terra Numerica regroupe l’Éducation nationale et cinquante partenaires : laboratoires de recherche, organismes d’enseignement supérieur et de recherche, entreprises, collectivités territoriales, fondations, associations, projets de médiation scientifique, institut de formation des professeurs…"
       >
         <Button href={mail}>Devenir partenaire</Button>
         <Button href="#support-types" variant="secondary">Les formes de soutien</Button>

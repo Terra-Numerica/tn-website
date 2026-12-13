@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { FileHtml, FilePdf } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
-import { EmbedLite } from "@/components/YouTubeLite";
-import { Button } from "@/components/ui/Button";
+import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { RowArrow, RowCard, Section } from "@/components/ui/Cards";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { letterArchive } from "@/content/archives";
@@ -23,15 +22,11 @@ export default function NewsletterArchive() {
         eyebrow="Médias"
         title={<>La lettre <span className={effects.textGradient}>Terra Numerica</span></>}
         intro={`Agenda, nouveaux ateliers, coulisses de la recherche : ${letterArchive.length} lettres depuis décembre 2020.`}
-      >
-        <Button href={site.newsletterUrl}>S’abonner à la lettre</Button>
-      </PageHero>
+      />
 
-      <Section tone="white">
+      <Section tone="white" id="signup">
         <SectionHeading center eyebrow="Inscription" title="Recevoir la lettre" />
-        <div className={styles.signup}>
-          <EmbedLite kind="form" src={site.newsletterFormUrl} title="Formulaire d’inscription à la lettre" source="Brevo" />
-        </div>
+        <NewsletterSignup src={site.newsletterFormUrl} />
       </Section>
 
       <Section>

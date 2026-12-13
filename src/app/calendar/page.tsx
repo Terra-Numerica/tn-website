@@ -24,7 +24,6 @@ export default function Calendar() {
         intro="Des samedis en famille, des soirées, des stages et des temps forts dans toute la région. Inscription en ligne, dans la limite des places disponibles."
       >
         <Button href="/contact">Réserver une session</Button>
-        <Button href={site.newsletterUrl} variant="secondary">Recevoir l’agenda</Button>
       </PageHero>
       <Section>
         <Agenda />

@@ -1,9 +1,3 @@
-.signup {
-  /* Width of the Brevo form. */
-  max-width: 33.75rem;
-  margin: 2rem auto 0;
-}
-
 .letters {
   display: grid;
   gap: 1rem;

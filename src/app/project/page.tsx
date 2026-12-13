@@ -35,13 +35,13 @@ export default function Project() {
       <Section>
         <div className={styles.split}>
           <div>
-            <SectionHeading eyebrow="Le consortium" title="Un consortium fédérateur" />
+            <SectionHeading eyebrow="La fondation" title="Une fondation fédératrice" />
             <Reveal delay={0.1} className={styles.story}>
               <p>
-                Terra Numerica émane du <strong className={styles.strong}>CNRS</strong>, d’<strong className={styles.strong}>Inria</strong> et d’
-                <strong className={styles.strong}>Université Côte d’Azur</strong>. Il regroupe une cinquantaine de{" "}
-                <Link className={effects.accentLink} href="/partners">partenaires et financeurs</Link> comme l’Éducation nationale, et une{" "}
-                <Link className={effects.accentLink} href="/members">centaine de membres</Link>.
+                Terra Numerica est une fondation qui émane du <strong className={styles.strong}>CNRS</strong>, d’<strong className={styles.strong}>Inria</strong> et d’
+                <strong className={styles.strong}>Université Côte d’Azur</strong>. Elle regroupe une cinquantaine de{" "}
+                <Link className={effects.accentLink} href="/partners">partenaires et financeurs</Link> comme l’Éducation nationale, ainsi qu’une{" "}
+                <Link className={effects.accentLink} href="/members">centaine de membres contributeurs</Link>.
               </p>
               <p>
                 Nous développons des <Link className={effects.accentLink} href="/resources">ressources ludiques</Link> qui favorisent la manipulation et

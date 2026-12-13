@@ -68,11 +68,14 @@ export function EmbedLite({
   title,
   source,
   kind = "video",
+  onShow,
 }: {
   src: string;
   title: string;
   source: string;
   kind?: "video" | "map" | "form";
+  /** Called when the visitor asks for the content. */
+  onShow?: () => void;
 }) {
   const [show, setShow] = useState(false);
   const action = { video: "Lire la vidéo", map: "Afficher la carte", form: "Afficher le formulaire" }[kind];
@@ -90,7 +93,10 @@ export function EmbedLite({
       ) : (
         <button
           type="button"
-          onClick={() => setShow(true)}
+          onClick={() => {
+            setShow(true);
+            onShow?.();
+          }}
           className={styles.trigger}
           aria-label={`${action} : ${title}`}
         >

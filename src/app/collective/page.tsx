@@ -14,13 +14,13 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Le collectif",
-  description: "Terra Numerica est porté par une centaine de membres et une cinquantaine de partenaires et financeurs. Rejoignez le collectif.",
+  description: "Terra Numerica est portée par une centaine de membres et une cinquantaine de partenaires et financeurs. Rejoignez le collectif.",
 };
 
 const pages = [
   { Icon: Users, href: "/members", title: "Les membres passionnés", text: "Une centaine de chercheurs, enseignants, étudiants et médiateurs, salariés ou bénévoles." },
   { Icon: FlaskConical, href: "/lab", title: "Lab Créativité Terra Numerica", text: "Les groupes de travail où naissent nos ressources." },
-  { Icon: UserRound, href: "/coordination", title: "L’équipe de coordination", text: "Celles et ceux qui animent le consortium au quotidien." },
+  { Icon: UserRound, href: "/coordination", title: "L’équipe de coordination", text: "Celles et ceux qui animent la fondation au quotidien." },
   { Icon: Handshake, href: "/partners", title: "Partenaires et financeurs", text: "Une cinquantaine de structures engagées à nos côtés." },
   { Icon: Briefcase, href: "/jobs", title: "Offres d’emploi", text: "CDD, apprentissage et candidatures spontanées." },
 ];
@@ -31,10 +31,10 @@ export default function Collective() {
       <PageHero
         eyebrow="Le collectif"
         title={<>Une centaine de passionnés, <span className={effects.textGradient}>et pourquoi pas vous ?</span></>}
-        intro="Terra Numerica est porté par une centaine de membres et une cinquantaine de partenaires et financeurs."
+        intro="Terra Numerica est portée par une centaine de membres et une cinquantaine de partenaires et financeurs."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Rejoindre le collectif</Button>
-        <Button href={site.newsletterUrl} variant="secondary">S’inscrire à la liste de diffusion</Button>
+        <Button href={`mailto:${site.email}?subject=Inscription%20%C3%A0%20la%20liste%20de%20diffusion`} variant="secondary">S’inscrire à la liste de diffusion</Button>
       </PageHero>
 
       <Section>
