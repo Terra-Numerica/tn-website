@@ -1,7 +1,8 @@
 "use client";
 
-import { useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useReducedMotion, useSpring } from "motion/react";
+import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -17,6 +18,7 @@ import {
 } from "@/components/icons";
 import { domains, skills, type Domain, type DomainId } from "@/content/rosette";
 import { site } from "@/content/site";
+import { useCatalogAvailable } from "@/lib/activities/useActivities";
 import { cx } from "@/lib/cx";
 import { RosetteTraces } from "./RosetteTraces";
 import effects from "@/styles/effects.module.css";
@@ -92,6 +94,7 @@ export function Rosette() {
   const [selected, setSelected] = useState<string | null>(null);
   const [hoverDomain, setHoverDomain] = useState<string | null>(null);
   const [hoverTheme, setHoverTheme] = useState<string | null>(null);
+  const catalog = useCatalogAvailable();
   const [rotation, setRotation] = useState(0);
   const spring = useSpring(0, { stiffness: 55, damping: 15 });
   // The rotation is written straight to the SVG: going through React state would
@@ -126,6 +129,19 @@ export function Rosette() {
     if (reduce) spring.jump(rotation + delta);
     else spring.set(rotation + delta);
   };
+
+  // Coming back from the activities (`#domain-…`): show that domain again.
+  useEffect(() => {
+    const id = window.location.hash.replace("#domain-", "");
+    if (!segs.some((s) => s.d.id === id)) return;
+    const timer = setTimeout(() => {
+      select(id);
+      layoutRef.current?.scrollIntoView({ block: "start" });
+    });
+    return () => clearTimeout(timer);
+    // On arrival only.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const step = (dir: 1 | -1) => {
     const i = segs.findIndex((s) => s.d.id === selected);
@@ -373,12 +389,18 @@ export function Rosette() {
                         <p className={styles.themeName}>{t.label}</p>
                         <p className={styles.themePitch}>{t.pitch}</p>
                       </div>
-                      <a
-                        href={`mailto:${site.email}?subject=${encodeURIComponent(`Atelier ${t.label}`)}`}
-                        className={styles.themeAsk}
-                      >
-                        Demander
-                      </a>
+                      {catalog ? (
+                        <Link href={`/resources/activities/?theme=${t.id}`} className={styles.themeAsk}>
+                          Voir les activités
+                        </Link>
+                      ) : (
+                        <a
+                          href={`mailto:${site.email}?subject=${encodeURIComponent(`Atelier ${t.label}`)}`}
+                          className={styles.themeAsk}
+                        >
+                          Demander
+                        </a>
+                      )}
                     </div>
                   </motion.li>
                 ))}

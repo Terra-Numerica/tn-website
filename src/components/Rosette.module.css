@@ -1,5 +1,6 @@
 .layout {
   position: relative;
+  scroll-margin-top: 6rem;
   display: grid;
   align-items: center;
   gap: 2.5rem;
