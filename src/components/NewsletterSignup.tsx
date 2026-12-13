@@ -34,7 +34,7 @@ export function NewsletterSignup({ src }: { src: string }) {
         </aside>
       )}
       <div className={styles.form}>
-        <EmbedLite kind="form" src={src} title="Formulaire d’inscription à la lettre" source="Brevo" onShow={() => setShown(true)} />
+        <EmbedLite kind="form" src={src} title="Formulaire d’inscription à la liste de diffusion" source="Brevo" onShow={() => setShown(true)} />
       </div>
     </div>
   );

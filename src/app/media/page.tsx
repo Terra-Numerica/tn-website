@@ -35,7 +35,7 @@ export default function Media() {
         title={<>Terra Numerica <span className={effects.textGradient}>avec un autre regard</span></>}
         intro="Découvrez nos actions pour l’éducation au numérique à travers nos lettres d’information, les articles de presse et les vidéos de nos actions marquantes."
       >
-        <Button href={NEWSLETTER_SIGNUP_HREF}>S’abonner à la lettre</Button>
+        <Button href={NEWSLETTER_SIGNUP_HREF}>S’inscrire à la liste de diffusion</Button>
         <Button href="/contact" variant="secondary">Nous contacter</Button>
       </PageHero>
 

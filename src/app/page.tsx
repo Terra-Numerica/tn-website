@@ -442,7 +442,7 @@ export default function Home() {
         }
         text="Agenda, nouveaux ateliers, coulisses de la recherche : recevez la lettre Terra Numerica, quelques fois par an. Zéro spam."
       >
-        <Button href={NEWSLETTER_SIGNUP_HREF}>S’inscrire à la lettre</Button>
+        <Button href={NEWSLETTER_SIGNUP_HREF}>S’inscrire à la liste de diffusion</Button>
         <Button href="/collective" variant="secondary">
           Rejoindre le collectif
         </Button>
