@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       EDITOR_LOGIN: EricPobot
-      ISSUE_TITLE: Liens morts
+      ISSUE_TITLE: Dead links
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v5
@@ -45,11 +45,11 @@ jobs:
           issue=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
             --jq "[.[] | select(.title == env.ISSUE_TITLE)][0].number // empty")
           if [ "$DEAD" -eq 0 ]; then
-            if [ -n "$issue" ]; then gh issue close "$issue" --comment "Plus aucun lien mort."; fi
+            if [ -n "$issue" ]; then gh issue close "$issue" --comment "No dead link left."; fi
           elif [ -z "$issue" ]; then
             gh issue create --title "$ISSUE_TITLE" --body-file report.md --assignee "$EDITOR_LOGIN"
           else
             # Editing the text notifies nobody: the comment does.
             gh issue edit "$issue" --body-file report.md
-            gh issue comment "$issue" --body "@$EDITOR_LOGIN : $DEAD lien(s) mort(s) à la dernière vérification."
+            gh issue comment "$issue" --body "@$EDITOR_LOGIN: $DEAD dead link(s) at the last check."
           fi
