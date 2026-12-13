@@ -18,15 +18,19 @@ domains:
       - id: probability
         label: Probabilités & statistiques
         pitch: 'Hasard, sondages, paradoxes : apprivoiser l’incertitude.'
+        keywords: [probabilité, statistique, hasard, sondage, paradoxe]
       - id: analysis
         label: Analyse
         pitch: Infinis, limites et courbes, rendus visibles et tangibles.
+        keywords: [analyse, infini, limite, courbe, fonction]
       - id: geometry
         label: Géométrie
         pitch: Pavages, polyèdres et formes impossibles à construire soi-même.
+        keywords: [géométrie, pavage, polyèdre, symétrie, forme]
       - id: algebra
         label: Algèbre
         pitch: Symétries et structures cachées derrière les puzzles.
+        keywords: [algèbre, groupe, symétrie, équation, structure]
   - id: algorithms
     label: Algorithmes
     short: Algos
@@ -37,15 +41,19 @@ domains:
       - id: quantum-algorithms
         label: Algorithmes quantiques
         pitch: Superposition et intrication expliquées avec des jeux.
+        keywords: [quantique, algorithme quantique, superposition, intrication, qubit]
       - id: complexity
         label: Complexité & jeux combinatoires
         pitch: Pourquoi certains problèmes résistent même aux superordinateurs.
+        keywords: [complexité, jeu combinatoire, stratégie, graphe, optimisation]
       - id: algorithmics
         label: Algorithmique
         pitch: 'Trier, chercher, optimiser : les recettes du numérique, en grandeur nature.'
+        keywords: [algorithme, algorithmique, tri, recherche, optimisation]
       - id: crypto
         label: Cryptographie
         pitch: 'De César au chiffrement moderne : créer et casser des codes secrets.'
+        keywords: [cryptographie, chiffrement, code secret, César, clé]
   - id: architecture
     label: Architecture & systèmes
     short: Systèmes
@@ -56,18 +64,23 @@ domains:
       - id: heritage
         label: Patrimoine informatique
         pitch: 'Des bouliers aux micro-ordinateurs : l’histoire qui a façonné le numérique.'
+        keywords: [histoire, patrimoine, boulier, calculatrice, micro-ordinateur]
       - id: quantum-computer
         label: Ordinateur quantique
         pitch: À quoi ressemblera l’ordinateur de demain, et pourquoi c’est si difficile.
+        keywords: [ordinateur quantique, quantique, qubit, superposition]
       - id: computer-architecture
         label: Architecture des ordinateurs
         pitch: Construire une machine de Turing, comprendre un processeur.
+        keywords: [architecture, processeur, machine de Turing, binaire, mémoire]
       - id: networks
         label: Réseaux
         pitch: Le voyage d’un message à travers Internet, joué en équipe.
+        keywords: [réseau, Internet, routage, protocole, message]
       - id: cyber
         label: Cybersécurité
         pitch: 'Mots de passe, hameçonnage, attaques : les bons réflexes en s’amusant.'
+        keywords: [cybersécurité, mot de passe, hameçonnage, attaque, sécurité]
   - id: ai
     label: IA & sciences des données
     short: IA & data
@@ -78,12 +91,15 @@ domains:
       - id: neuro
         label: Neurosciences
         pitch: 'Cerveau et machine : ce qui les rapproche, ce qui les sépare.'
+        keywords: [neuroscience, cerveau, neurone, cognition]
       - id: data
         label: Analyse des données
         pitch: Faire parler les données… et repérer quand elles mentent.
+        keywords: [donnée, analyse de données, graphique, visualisation, statistique]
       - id: nlp
         label: Apprentissage & langage
         pitch: Comment ChatGPT et ses cousins apprennent à écrire.
+        keywords: [apprentissage, intelligence artificielle, langage, ChatGPT, modèle]
   - id: interdisciplinarity
     label: Interdisciplinarité
     short: Inter- disciplinarité
@@ -94,18 +110,23 @@ domains:
       - id: art
         label: Art & numérique
         pitch: 'Créer avec des algorithmes : musique, image, art génératif.'
+        keywords: [art, musique, image, dessin, art génératif]
       - id: life-sciences
         label: Sciences du vivant & numérique
         pitch: 'ADN, biodiversité : le calcul au cœur du vivant.'
+        keywords: [vivant, biologie, ADN, biodiversité, évolution]
       - id: health
         label: Santé & numérique
         pitch: 'Imagerie, bloc opératoire augmenté : quand l’IA aide les soignants.'
+        keywords: [santé, médecine, imagerie médicale, diagnostic, chirurgie]
       - id: space
         label: Spatial & numérique
         pitch: Satellites, trajectoires et images venues de l’espace.
+        keywords: [espace, spatial, satellite, trajectoire, astronomie]
       - id: physics
         label: Physique & numérique
         pitch: Simuler le monde réel pour mieux le comprendre.
+        keywords: [physique, simulation, modélisation, percolation]
   - id: robotics
     label: Robotique & automatique
     short: Robotique
@@ -116,9 +137,11 @@ domains:
       - id: robots
         label: Robotique
         pitch: Programmer des robots, du Thymio au robot fabriqué maison.
+        keywords: [robot, robotique, Thymio, programmation, capteur]
       - id: iot
         label: Internet des objets
         pitch: 'Ces objets connectés qui nous entourent : comment, pourquoi, à quel prix.'
+        keywords: [objet connecté, Internet des objets, capteur, microcontrôleur, domotique]
   - id: ethics
     label: Éthique & usages
     short: Éthique
@@ -129,15 +152,19 @@ domains:
       - id: careers
         label: Emploi & numérique
         pitch: Découvrir les métiers du numérique et casser les clichés.
+        keywords: [métier, emploi, orientation, stéréotype]
       - id: education
         label: Numérique & éducation
         pitch: Apprendre et enseigner autrement avec le numérique.
+        keywords: [éducation, enseignement, pédagogie, classe, apprendre]
       - id: sustainable
         label: Numérique responsable & durable
         pitch: L’empreinte écologique du numérique, et comment la réduire.
+        keywords: [environnement, écologie, sobriété, énergie, numérique responsable]
       - id: inclusive
         label: Numérique inclusif
         pitch: Un numérique accessible à toutes et à tous.
+        keywords: [inclusion, accessibilité, handicap, égalité]
 sdgs:
   - n: 4
     label: Éducation de qualité
