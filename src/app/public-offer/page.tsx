@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/Button";
 import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pageVideos, seasonThemes, site } from "@/content/site";
+import { pageVideos, seasonThemes } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
@@ -89,7 +89,6 @@ export default function PublicOffer() {
 
       <CtaBand title={<>On vous garde <span className={effects.textGradient}>une place</span> ?</>} text="Écrivez-nous en indiquant le nom et le prénom de chaque participant.">
         <Button href="/contact">Réserver</Button>
-        <Button href={site.newsletterUrl} variant="secondary">Recevoir l’agenda</Button>
       </CtaBand>
     </>
   );

@@ -31,6 +31,7 @@ import { CardIcon, LinkCard, RowCard } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { founders, partners, pressHighlights, resources, site, stats, themes } from "@/content/site";
+import { NEWSLETTER_SIGNUP_HREF } from "@/lib/newsletter";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import layout from "@/styles/layout.module.css";
@@ -441,7 +442,7 @@ export default function Home() {
         }
         text="Agenda, nouveaux ateliers, coulisses de la recherche : recevez la lettre Terra Numerica, quelques fois par an. Zéro spam."
       >
-        <Button href={site.newsletterUrl}>S’inscrire à la lettre</Button>
+        <Button href={NEWSLETTER_SIGNUP_HREF}>S’inscrire à la lettre</Button>
         <Button href="/collective" variant="secondary">
           Rejoindre le collectif
         </Button>

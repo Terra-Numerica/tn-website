@@ -34,7 +34,7 @@ export default function Collective() {
         intro="Terra Numerica est porté par une centaine de membres et une cinquantaine de partenaires et financeurs."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Rejoindre le collectif</Button>
-        <Button href={site.newsletterUrl} variant="secondary">S’inscrire à la liste de diffusion</Button>
+        <Button href={`mailto:${site.email}?subject=Inscription%20%C3%A0%20la%20liste%20de%20diffusion`} variant="secondary">S’inscrire à la liste de diffusion</Button>
       </PageHero>
 
       <Section>

@@ -13,9 +13,9 @@
 }
 
 /* A form is read from another site, which cannot tell its height: these fit the
-   Brevo one, whose fields wrap more on narrow screens. */
+   Brevo one, whose text wraps more on narrow screens, with room for its messages. */
 .formLoaded {
-  height: 62rem;
+  height: 44rem;
 }
 
 .iframe {
@@ -160,6 +160,6 @@
 
 @media (min-width: 40rem) {
   .formLoaded {
-    height: 46rem;
+    height: 32rem;
   }
 }

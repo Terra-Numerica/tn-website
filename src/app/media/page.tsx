@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { letterArchive, pressArchive, videoArchive } from "@/content/archives";
 import { pagePlaylists, site, tvReports } from "@/content/site";
+import { NEWSLETTER_SIGNUP_HREF } from "@/lib/newsletter";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
@@ -34,7 +35,7 @@ export default function Media() {
         title={<>Terra Numerica <span className={effects.textGradient}>avec un autre regard</span></>}
         intro="Découvrez nos actions pour l’éducation au numérique à travers nos lettres d’information, les articles de presse et les vidéos de nos actions marquantes."
       >
-        <Button href={site.newsletterUrl}>S’abonner à la lettre</Button>
+        <Button href={NEWSLETTER_SIGNUP_HREF}>S’abonner à la lettre</Button>
         <Button href="/contact" variant="secondary">Nous contacter</Button>
       </PageHero>
 

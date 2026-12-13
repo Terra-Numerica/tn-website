@@ -1,0 +1,46 @@
+.signup {
+  display: grid;
+  gap: 1.5rem;
+  /* Width of the Brevo form. */
+  max-width: 33.75rem;
+  margin: 2rem auto 0;
+}
+
+.note {
+  align-self: start;
+  border-radius: 1rem;
+  border-top: 4px solid var(--tn-yellow);
+  background-color: var(--tn-paper);
+  padding: 1.25rem 1.5rem;
+  font-size: 0.875rem;
+  line-height: 1.625;
+  color: var(--tn-muted);
+}
+
+.noteTitle {
+  font-weight: 700;
+  color: var(--tn-navy);
+}
+
+.note p {
+  margin-top: 0.75rem;
+}
+
+/* Beside the form when there is room, above it otherwise: read before typing. */
+@media (min-width: 64rem) {
+  .withNote {
+    grid-template-columns: minmax(0, 33.75rem) 18rem;
+    justify-content: center;
+    max-width: none;
+  }
+
+  .note {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .form {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
