@@ -75,7 +75,7 @@ export default function Schools() {
             <div className={styles.benefits}>
               <CheckList
                 items={[
-                  "Rencontrer des pros des métiers du numérique",
+                  "Rencontrer des professionnels des métiers du numérique",
                   "Mener un projet en mode ingénieur chez Airbus",
                   "Créativité, collaboration, esprit critique",
                   "Stages aussi avec les unités CNRS et le centre Inria",
