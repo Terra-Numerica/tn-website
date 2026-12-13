@@ -29,7 +29,16 @@ export const { skills, domains, sdgs } = load(
         /** Themes ring color. */
         tint: color,
         pitch: text,
-        themes: list(object({ id: text, label: text, pitch: text }), { min: 1, uniqueBy: (t) => t.id }),
+        themes: list(
+          object({
+            id: text,
+            label: text,
+            pitch: text,
+            /** Terms to look up in the activity sheets of the portal (full-text search). */
+            keywords: list(text, { min: 1 }),
+          }),
+          { min: 1, uniqueBy: (t) => t.id },
+        ),
       }),
       { min: 1, uniqueBy: (d) => d.id },
     ),
