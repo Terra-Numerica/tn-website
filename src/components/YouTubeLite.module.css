@@ -7,6 +7,17 @@
   box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
 }
 
+.formShell {
+  aspect-ratio: auto;
+  height: 20rem;
+}
+
+/* A form is read from another site, which cannot tell its height: these fit the
+   Brevo one, whose fields wrap more on narrow screens. */
+.formLoaded {
+  height: 62rem;
+}
+
 .iframe {
   position: absolute;
   inset: 0;
@@ -144,5 +155,11 @@
   .captionTitle {
     font-size: 1rem;
     line-height: 1.5;
+  }
+}
+
+@media (min-width: 40rem) {
+  .formLoaded {
+    height: 46rem;
   }
 }

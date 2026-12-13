@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { FileHtml, FilePdf } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
+import { EmbedLite } from "@/components/YouTubeLite";
 import { Button } from "@/components/ui/Button";
 import { RowArrow, RowCard, Section } from "@/components/ui/Cards";
+import { SectionHeading } from "@/components/ui/SectionHeading";
 import { letterArchive } from "@/content/archives";
 import { site } from "@/content/site";
 import { cx } from "@/lib/cx";
@@ -24,6 +26,13 @@ export default function NewsletterArchive() {
       >
         <Button href={site.newsletterUrl}>S’abonner à la lettre</Button>
       </PageHero>
+
+      <Section tone="white">
+        <SectionHeading center eyebrow="Inscription" title="Recevoir la lettre" />
+        <div className={styles.signup}>
+          <EmbedLite kind="form" src={site.newsletterFormUrl} title="Formulaire d’inscription à la lettre" source="Brevo" />
+        </div>
+      </Section>
 
       <Section>
         <div className={styles.letters}>

@@ -49,6 +49,7 @@ export const { site } = load(
       email,
       address: object({ place: text, street: text, city: text, region: text, mapsUrl: url }),
       newsletterUrl: url,
+      newsletterFormUrl: embed,
       portalUrl: url,
       gamesUrl: url,
       socials: list(object({ name: text, url })),
