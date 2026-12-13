@@ -39,6 +39,7 @@ export default function Media() {
       </PageHero>
 
       <Section>
+        <h2 className={effects.srOnly}>Nos médias</h2>
         <div className={styles.cards}>
           {sections.map(({ Icon, href, title, meta }, i) => (
             <LinkCard key={href} href={href} Icon={Icon} title={title} action="Ouvrir" delay={(i % 3) * 0.06}>
