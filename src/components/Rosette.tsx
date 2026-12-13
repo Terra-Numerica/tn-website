@@ -18,6 +18,7 @@ import {
 import { domains, skills, type Domain, type DomainId } from "@/content/rosette";
 import { site } from "@/content/site";
 import { cx } from "@/lib/cx";
+import { RosetteTraces } from "./RosetteTraces";
 import effects from "@/styles/effects.module.css";
 import styles from "./Rosette.module.css";
 
@@ -97,6 +98,9 @@ export function Rosette() {
   // render the whole rosette at every frame, and each render makes motion
   // measure the page again.
   const ringRef = useRef<SVGGElement>(null);
+  const layoutRef = useRef<HTMLDivElement>(null);
+  const chartRef = useRef<HTMLDivElement>(null);
+  const [themeList, setThemeList] = useState<HTMLUListElement | null>(null);
   useMotionValueEvent(spring, "change", (angle) => {
     ringRef.current?.setAttribute("transform", `rotate(${f(angle)})`);
     ringRef.current?.querySelectorAll("[data-upright]").forEach((label) => {
@@ -134,10 +138,10 @@ export function Rosette() {
   const focusDomain = hovered ?? sel;
 
   return (
-    <div className={styles.layout}>
+    <div ref={layoutRef} className={styles.layout}>
       {/* ───── Rosette ───── */}
       <div className={styles.chartColumn}>
-        <div className={styles.chart}>
+        <div ref={chartRef} className={styles.chart}>
           <div className={styles.chartGlow} aria-hidden />
           <svg viewBox="-260 -260 520 520" className={styles.chartSvg} role="group" aria-label="Rosette thématique Terra Numerica">
             <defs>
@@ -351,7 +355,7 @@ export function Rosette() {
                 </div>
               </div>
 
-              <ul className={styles.themes}>
+              <ul ref={setThemeList} data-domain={sel.d.id} className={styles.themes}>
                 {sel.d.themes.map((t, i) => (
                   <motion.li
                     key={t.id}
@@ -391,6 +395,22 @@ export function Rosette() {
           )}
         </AnimatePresence>
       </div>
+
+      {/* The list of the previous domain stays while it fades out: wait for the right one. */}
+      {desktop && sel && themeList?.dataset.domain === sel.d.id && (
+        <RosetteTraces
+          key={sel.d.id}
+          container={layoutRef}
+          chart={chartRef}
+          list={themeList}
+          themes={sel.d.themes}
+          // The selected domain turns to the right, its middle at 90°.
+          angles={sel.d.themes.map((_, j) => 90 + (j + 0.5 - sel.d.themes.length / 2) * unit)}
+          radius={(R.th1 + 9) / 520}
+          color={sel.d.color}
+          active={hoverTheme}
+        />
+      )}
     </div>
   );
 }
