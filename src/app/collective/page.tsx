@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Briefcase, FlaskConical, Handshake, Mail, Megaphone, UserRound, Users } from "@/components/icons";
+import { ArrowRight, Briefcase, FlaskConical, Handshake, Megaphone, UserRound, Users } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { YouTubeLite } from "@/components/YouTubeLite";
@@ -34,7 +34,6 @@ export default function Collective() {
         intro="Terra Numerica est portée par une centaine de membres et une cinquantaine de partenaires et financeurs."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Rejoindre le collectif</Button>
-        <Button href={`mailto:${site.email}?subject=Inscription%20%C3%A0%20la%20liste%20de%20diffusion`} variant="secondary">S’inscrire à la liste de diffusion</Button>
       </PageHero>
 
       <Section>
@@ -57,9 +56,6 @@ export default function Collective() {
           </FeatureCard>
           <FeatureCard Icon={Megaphone} title="Animer des ateliers" delay={0.08}>
             Partagez votre passion lors des samedis, de la Fête de la science ou des visites scolaires.
-          </FeatureCard>
-          <FeatureCard Icon={Mail} title="Suivre l’actualité" delay={0.16}>
-            Inscrivez-vous à la liste de diffusion pour ne rien manquer des appels à contributions.
           </FeatureCard>
         </div>
       </Section>

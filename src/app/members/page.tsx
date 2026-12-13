@@ -33,9 +33,8 @@ export default function Members() {
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Envie de <span className={effects.textGradient}>vous impliquer</span> ?</>} text="Écrivez-nous pour rejoindre le collectif, ou inscrivez-vous à la liste de diffusion.">
+      <CtaBand title={<>Envie de <span className={effects.textGradient}>vous impliquer</span> ?</>} text="Écrivez-nous pour rejoindre le collectif.">
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Écrire à l’équipe</Button>
-        <Button href={`mailto:${site.email}?subject=Inscription%20%C3%A0%20la%20liste%20de%20diffusion`} variant="secondary">Liste de diffusion</Button>
       </CtaBand>
     </>
   );

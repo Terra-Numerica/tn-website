@@ -25,7 +25,12 @@ export default function NewsletterArchive() {
       />
 
       <Section tone="white" id="signup">
-        <SectionHeading center eyebrow="Inscription" title="Recevoir la lettre" />
+        <SectionHeading
+          center
+          eyebrow="Inscription"
+          title="S’inscrire à la liste de diffusion"
+          intro="Vous y recevrez la lettre Terra Numerica."
+        />
         <NewsletterSignup src={site.newsletterFormUrl} />
       </Section>
 
