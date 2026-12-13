@@ -135,7 +135,8 @@ export function HeroGlobe() {
               width={400}
               height={400}
               unoptimized
-              priority
+              loading="eager"
+              fetchPriority="high"
               className={styles.coreImage}
             />
           </div>
