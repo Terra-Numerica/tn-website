@@ -64,6 +64,7 @@ export default function Contact() {
               <a className={effects.accentLink} href="https://portail.terra-numerica.org/cookies" target="_blank" rel="noopener noreferrer">utilisation des cookies</a>.
             </p>
             <ul className={styles.small}>
+              <li>Éditeur&nbsp;: Fondation Terra Numerica</li>
               <li>Directeur de la publication&nbsp;: Dorian MAZAURIC</li>
               <li>Hébergeur&nbsp;: Clever Cloud</li>
               <li>Mailing&nbsp;: Brevo</li>
