@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { pageVideos, site } from "@/content/site";
+import { typo } from "@/lib/typography";
 import effects from "@/styles/effects.module.css";
 import layout from "@/styles/layout.module.css";
 
@@ -19,7 +20,7 @@ export default function Members() {
     <>
       <PageHero
         eyebrow="Le collectif"
-        title={<>{"Les\u00A0membres\u00A0du\u00A0collectif"} <span className={effects.textGradient}>Terra Numerica</span></>}
+        title={<>{typo("Les membres du collectif")} <span className={effects.textGradient}>Terra Numerica</span></>}
         intro="Chercheurs, enseignants, étudiants, ingénieurs, médiateurs : une centaine de membres créent et animent nos ateliers."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Devenir membre</Button>
