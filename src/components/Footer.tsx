@@ -25,7 +25,7 @@ export function Footer() {
         <div>
           <Logo variant="dark" className={styles.logo} />
           <p className={styles.about}>
-            Le numérique, ça s’apprend en jouant. Un consortium porté par le CNRS, Inria et Université Côte d’Azur,
+            Une fondation créée par le CNRS, Inria et Université Côte d’Azur,
             avec l’Éducation nationale et une cinquantaine de partenaires.
           </p>
           <p className={styles.agenda}>
