@@ -12,7 +12,7 @@ export function Logo({ variant = "dark", className, href = "/" }: Props) {
       alt="Terra Numerica"
       width={512}
       height={138}
-      priority
+      loading="eager"
       unoptimized
       className={className}
     />

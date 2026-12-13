@@ -95,3 +95,12 @@
     display: block;
   }
 }
+
+/* Purely decorative and driven by the scroll: removed altogether. Kept last to
+   win over the media queries above. */
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .orbit {
+    display: none;
+  }
+}
