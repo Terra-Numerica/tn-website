@@ -25,9 +25,10 @@ export interface EventsClient {
 
 /**
  * Public tn-events page, used as fallback link when config.json cannot be read.
- * Clever Cloud host: stays valid once events.terra-numerica.org is routed.
+ * Official address. Until the domain is switched, config.json overrides the
+ * base URL with the Clever Cloud host (eventsBaseUrl).
  */
-export const DEFAULT_EVENTS_APP_URL = "https://app-176e3df1-f666-4625-bb50-7a1d8ee59411.cleverapps.io/events/";
+export const DEFAULT_EVENTS_APP_URL = "https://events.terra-numerica.org/events/";
 
 type SiteConfig = { eventsBaseUrl?: string };
 
