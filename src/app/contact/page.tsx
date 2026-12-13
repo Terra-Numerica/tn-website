@@ -63,15 +63,22 @@ export default function Contact() {
               et{" "}
               <a className={effects.accentLink} href="https://portail.terra-numerica.org/cookies" target="_blank" rel="noopener noreferrer">utilisation des cookies</a>.
             </p>
-            <ul className={styles.small}>
-              <li>Éditeur&nbsp;: Fondation Terra Numerica</li>
-              <li>Directeur de la publication&nbsp;: Dorian MAZAURIC</li>
-              <li>
-                Hébergeur&nbsp;: Clever Cloud SAS, 4&nbsp;rue Voltaire, 44000&nbsp;Nantes, téléphone&nbsp;:
+            <dl className={styles.imprint}>
+              <dt>Éditeur</dt>
+              <dd>Fondation Terra Numerica</dd>
+              <dt>Directeur de la publication</dt>
+              <dd>Dorian MAZAURIC</dd>
+              <dt>Hébergeur</dt>
+              <dd>
+                Clever Cloud SAS
+                <br />
+                4&nbsp;rue Voltaire, 44000&nbsp;Nantes
+                <br />
                 +33&nbsp;2&nbsp;85&nbsp;52&nbsp;07&nbsp;69
-              </li>
-              <li>Mailing&nbsp;: Brevo</li>
-            </ul>
+              </dd>
+              <dt>Mailing</dt>
+              <dd>Brevo</dd>
+            </dl>
           </div>
         </div>
       </Section>

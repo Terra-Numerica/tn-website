@@ -68,9 +68,35 @@
   color: var(--tn-navy);
 }
 
-.small {
+/* Who publishes and hosts the site: labels above their values on phones,
+   beside them on wider screens. */
+.imprint {
+  display: grid;
+  column-gap: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(26 24 45 / 10%);
   font-size: 0.875rem;
-  line-height: calc(1.25 / 0.875);
+  line-height: 1.625;
+}
+
+.imprint dt {
+  font-weight: 600;
+  color: var(--tn-navy);
+}
+
+.imprint dd {
+  margin-bottom: 0.75rem;
+}
+
+@media (min-width: 40rem) {
+  .imprint {
+    grid-template-columns: max-content 1fr;
+    row-gap: 0.75rem;
+  }
+
+  .imprint dd {
+    margin-bottom: 0;
+  }
 }
 
 @media (hover: hover) {
