@@ -1,0 +1,55 @@
+# Monthly check of the external links. Dead links are reported in a single issue,
+# updated at each run and closed once none is left. Can also be started by hand
+# (Actions tab, "Run workflow").
+#
+# GitHub disables the schedule of a public repository after 60 days without
+# activity; it then has to be enabled again from the Actions tab.
+name: Check links
+
+on:
+  schedule:
+    # 06:17 UTC on the first day of each month (off the hour: less queueing).
+    - cron: "17 6 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: check-links
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      EDITOR_LOGIN: EricPobot
+      ISSUE_TITLE: Liens morts
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Check the links
+        id: links
+        run: node tools/check-links.mjs report.md
+      - name: Show the report
+        run: cat report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Update the issue
+        env:
+          DEAD: ${{ steps.links.outputs.dead }}
+        run: |
+          issue=$(gh issue list --state open --search "\"$ISSUE_TITLE\" in:title" --json number,title \
+            --jq "[.[] | select(.title == env.ISSUE_TITLE)][0].number // empty")
+          if [ "$DEAD" -eq 0 ]; then
+            if [ -n "$issue" ]; then gh issue close "$issue" --comment "Plus aucun lien mort."; fi
+          elif [ -z "$issue" ]; then
+            gh issue create --title "$ISSUE_TITLE" --body-file report.md --assignee "$EDITOR_LOGIN"
+          else
+            # Editing the text notifies nobody: the comment does.
+            gh issue edit "$issue" --body-file report.md
+            gh issue comment "$issue" --body "@$EDITOR_LOGIN : $DEAD lien(s) mort(s) à la dernière vérification."
+          fi
