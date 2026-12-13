@@ -30,6 +30,7 @@ export default function PublicOffer() {
       </PageHero>
 
       <Section>
+        <h2 className={effects.srOnly}>Infos pratiques</h2>
         <div className={styles.tiers}>
           {[
             { Icon: CalendarDays, t: "1er samedi du mois", d: "Toute l’année, y compris l’été" },

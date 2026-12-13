@@ -29,6 +29,7 @@ export default function Lab() {
       </PageHero>
 
       <Section>
+        <h2 className={effects.srOnly}>Nos missions</h2>
         <div className={styles.groups}>
           <FeatureCard Icon={FlaskConical} title="Créer des ressources">
             Susciter et accompagner les projets : réflexion, conception, réalisation, expérimentation.

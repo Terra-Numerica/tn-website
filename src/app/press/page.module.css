@@ -33,6 +33,9 @@
 
 .itemTitle {
   display: block;
+  /* Some titles hold words wider than a phone ("TerraNumerica@Sophia"). */
+  overflow-wrap: anywhere;
+  hyphens: auto;
   font-weight: 500;
   color: var(--tn-navy);
 }

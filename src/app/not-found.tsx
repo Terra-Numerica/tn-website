@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { Button } from "@/components/ui/Button";
 import { NetworkCanvas } from "@/components/NetworkCanvas";
 import { cx } from "@/lib/cx";
 import effects from "@/styles/effects.module.css";
 import styles from "./not-found.module.css";
+
+export const metadata: Metadata = { title: "Page introuvable" };
 
 export default function NotFound() {
   return (
