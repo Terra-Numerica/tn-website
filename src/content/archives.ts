@@ -12,7 +12,9 @@ const byYear = <T,>(item: (v: unknown, path: string) => T) => object({ years: li
 export const pressArchive = load(
   "archives/press.yml",
   pressData,
-  byYear(object({ title: text, source: text, date: text, url: optional(url) })),
+  // `unavailable`: why the article can no longer be opened; its address is kept
+  // in the file but no longer linked.
+  byYear(object({ title: text, source: text, date: text, url: optional(url), unavailable: optional(text) })),
 ).years;
 
 export const videoArchive = load(

@@ -32,22 +32,26 @@ export default function Press() {
               <h2 className={cx(styles.yearLabel, effects.textGradient)}>{y.year}</h2>
               <ul className={styles.list}>
                 {y.items.map((it) => {
+                  const href = it.unavailable ? undefined : it.url;
                   const body = (
                     <>
                       <Newspaper className={styles.itemIcon} aria-hidden />
                       <span className={styles.itemBody}>
                         <span className={styles.itemTitle}>{it.title}</span>
                         <span className={styles.itemMeta}>
-                          {it.source}
-                          {it.date && ` · ${it.date}`}
+                          <span>
+                            {it.source}
+                            {it.date && ` · ${it.date}`}
+                          </span>
+                          {it.unavailable && <span className={styles.itemNotice}>{it.unavailable}</span>}
                         </span>
                       </span>
-                      {it.url && <RowArrow />}
+                      {href && <RowArrow />}
                     </>
                   );
                   return (
                     <li key={it.title + it.source + it.date}>
-                      <RowCard href={it.url} compact>
+                      <RowCard href={href} compact>
                         {body}
                       </RowCard>
                     </li>

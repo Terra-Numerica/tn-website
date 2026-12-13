@@ -1,3 +1,5 @@
+# Article no longer online: keep the entry and add `unavailable: 'reason shown to
+# visitors'`; its address stays in the file but is no longer linked.
 years:
   - year: '2026'
     items:
@@ -101,10 +103,12 @@ years:
         source: EUR DS4H
         date: mai 2025
         url: https://ds4h.univ-cotedazur.fr/semaine-du-numerique
+        unavailable: 'Cet article n’est plus en ligne chez son éditeur'
       - title: Semaine du numérique éducatif de Nouvelle-Calédonie
         source: vice-rectorat de la Nouvelle-Calédonie
         date: avril 2025
         url: https://www.ac-noumea.nc/spip.php?article7631
+        unavailable: 'Cet article n’est plus en ligne chez son éditeur'
       - title: Championnat international de jeux mathématiques et logiques
         source: CIV
         date: mars 2025
@@ -163,6 +167,7 @@ years:
         source: WebtimeMedias
         date: octobre 2023
         url: https://www.webtimemedias.com/article/fete-de-la-science-les-pouvoirs-insoupconnes-du-ballon-rond-inria
+        unavailable: 'Cet article n’est plus en ligne chez son éditeur'
       - title: Inauguration de la Semaine du numérique Valbonne Sophia Antipolis
         source: Université Côte d’Azur
         date: mai 2023
@@ -192,6 +197,7 @@ years:
         source: WebtimeMedias
         date: octobre 2022
         url: https://www.webtimemedias.com/article/sophia-terra-numerica-un-village-de-la-science-ouvert-lannee
+        unavailable: 'Cet article n’est plus en ligne chez son éditeur'
       - title: Un Palais de la Découverte des Sciences du numérique
         source: blog binaire du Monde.fr
         date: septembre 2022
@@ -252,6 +258,7 @@ years:
         source: Pixees
         date: '2020'
         url: https://pixees.fr/terra-numerica-vers-une-cite-du-numerique/
+        unavailable: 'Cet article n’est plus en ligne chez son éditeur'
   - year: '2019'
     items:
       - title: Voyage en train au pays des réseaux, des algorithmes et de l’intelligence artificielle
