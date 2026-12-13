@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
+import { motion, useScroll, useSpring, useTransform, type MotionValue } from "motion/react";
 import styles from "./HeroGlobe.module.css";
 import { Bot, Brain, Lock, Sparkles, Puzzle, Atom } from "@/components/icons";
 
@@ -20,25 +20,25 @@ const chips = [
 function Chip({
   chip,
   progress,
-  reduce,
 }: {
   chip: (typeof chips)[number];
   progress: MotionValue<number>;
-  reduce: boolean;
 }) {
   const { label, Icon, pos, color, d, dx, dy } = chip;
   const x = useTransform(progress, [0, 1], [0, dx]);
   const y = useTransform(progress, [0, 1], [0, dy]);
   const opacity = useTransform(progress, [0, 0.7], [1, 0]);
   return (
-    <motion.div className={styles.chip} style={{ ...pos, ...(reduce ? {} : { x, y, opacity }) }}>
+    <motion.div className={styles.chip} style={{ ...pos, x, y, opacity }} data-entrance>
       <motion.div
-        initial={reduce ? false : { opacity: 0, scale: 0.8, y: 10 }}
+        data-entrance
+        initial={{ opacity: 0, scale: 0.8, y: 10 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ delay: d, duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       >
         <motion.div
-          animate={reduce ? undefined : { y: [0, -6, 0] }}
+          data-entrance
+          animate={{ y: [0, -6, 0] }}
           transition={{ duration: 4 + d, repeat: Infinity, ease: "easeInOut" }}
           className={styles.chipLabel}
         >
@@ -51,7 +51,6 @@ function Chip({
 }
 
 export function HeroGlobe() {
-  const reduce = !!useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
 
   // 0 quand le globe est à sa place, 1 quand il a quitté le haut de l'écran.
@@ -72,14 +71,15 @@ export function HeroGlobe() {
       {/* halo */}
       <motion.div
         className={styles.halo}
-        style={reduce ? undefined : { scale: haloScale, opacity: haloOpacity }}
+        style={{ scale: haloScale, opacity: haloOpacity }}
         aria-hidden
       />
 
       {/* orbites : rotation continue + rotation et ouverture pilotées par le scroll */}
       <motion.div
         className={styles.orbits}
-        style={reduce ? undefined : { rotate: orbitsRotate, scale: orbitsScale, opacity: orbitsOpacity }}
+        style={{ rotate: orbitsRotate, scale: orbitsScale, opacity: orbitsOpacity }}
+        data-entrance
         aria-hidden
       >
         <svg viewBox="0 0 400 400" className={styles.orbitsSvg}>
@@ -90,12 +90,13 @@ export function HeroGlobe() {
               <stop offset="1" stopColor="#24A1EB" />
             </linearGradient>
           </defs>
-          <g className={reduce ? undefined : styles.slowSpin}>
+          <g className={styles.slowSpin}>
             <ellipse cx="200" cy="200" rx="190" ry="190" fill="none" stroke="url(#orbit)" strokeOpacity=".25" strokeDasharray="2 8" />
           </g>
           <motion.g
             style={{ originX: "200px", originY: "200px" }}
-            animate={reduce ? undefined : { rotate: 360 }}
+            data-still
+            animate={{ rotate: 360 }}
             transition={{ duration: 28, ease: "linear", repeat: Infinity }}
           >
             <ellipse cx="200" cy="200" rx="165" ry="165" fill="none" stroke="url(#orbit)" strokeOpacity=".35" />
@@ -104,7 +105,8 @@ export function HeroGlobe() {
           </motion.g>
           <motion.g
             style={{ originX: "200px", originY: "200px" }}
-            animate={reduce ? undefined : { rotate: -360 }}
+            data-still
+            animate={{ rotate: -360 }}
             transition={{ duration: 40, ease: "linear", repeat: Infinity }}
           >
             <ellipse cx="200" cy="200" rx="140" ry="140" fill="none" stroke="#fff" strokeOpacity=".08" />
@@ -116,15 +118,17 @@ export function HeroGlobe() {
       {/* globe officiel : apparition, puis rotation / recul au scroll */}
       <motion.div
         className={styles.core}
-        style={reduce ? undefined : { rotate: globeRotate, scale: globeScale, y: globeY }}
+        style={{ rotate: globeRotate, scale: globeScale, y: globeY }}
+        data-still
       >
         <motion.div
           className={styles.coreInner}
-          initial={reduce ? false : { scale: 0.6, opacity: 0, rotate: -25 }}
+          data-entrance
+          initial={{ scale: 0.6, opacity: 0, rotate: -25 }}
           animate={{ scale: 1, opacity: 1, rotate: 0 }}
           transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
         >
-          <div className={reduce ? undefined : styles.floating}>
+          <div className={styles.floating}>
             <Image
               src="/brand/isotype-dark.svg"
               alt=""
@@ -140,7 +144,7 @@ export function HeroGlobe() {
 
       {/* étiquettes thématiques : s'éparpillent au scroll */}
       {chips.map((chip) => (
-        <Chip key={chip.label} chip={chip} progress={progress} reduce={reduce} />
+        <Chip key={chip.label} chip={chip} progress={progress} />
       ))}
     </div>
   );

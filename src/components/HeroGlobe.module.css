@@ -110,3 +110,16 @@
     transform: translateY(-14px);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .slowSpin,
+  .floating {
+    animation: none;
+  }
+
+  /* The scroll also fades the halo: keep its resting value. */
+  .halo {
+    transform: none !important;
+    opacity: 0.4 !important;
+  }
+}

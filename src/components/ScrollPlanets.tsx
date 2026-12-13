@@ -4,7 +4,7 @@ import Image from "next/image";
 import { cx } from "@/lib/cx";
 import styles from "./ScrollPlanets.module.css";
 import { useRef } from "react";
-import { motion, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
+import { motion, useScroll, useSpring, useTransform } from "motion/react";
 
 const SPRING = { stiffness: 110, damping: 28, mass: 0.4 };
 
@@ -13,7 +13,6 @@ const SPRING = { stiffness: 110, damping: 28, mass: 0.4 };
  * À placer dans une section `relative overflow-hidden`.
  */
 export function PlanetRise({ className }: { className?: string }) {
-  const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
   const p = useSpring(scrollYProgress, SPRING);
@@ -23,8 +22,6 @@ export function PlanetRise({ className }: { className?: string }) {
   const scale = useTransform(p, [0, 0.5, 1], [0.8, 1, 1.08]);
   const opacity = useTransform(p, [0, 0.25, 0.85, 1], [0, 0.16, 0.16, 0]);
   const ringRotate = useTransform(p, [0, 1], [20, -60]);
-
-  if (reduce) return null;
 
   return (
     <div
@@ -58,7 +55,6 @@ const ORBIT = "M -60 60 C 250 20, 650 20, 880 90 S 1120 200, 1260 170";
  * À placer dans une section sombre `relative isolate overflow-hidden`.
  */
 export function PlanetOrbit() {
-  const reduce = useReducedMotion();
   const ref = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
   // Le trajet se fait pendant que le haut de la section traverse l'écran (de 90 % à 15 %).
@@ -75,8 +71,6 @@ export function PlanetOrbit() {
   const top = useTransform(p, (t) => `${(point(t).y / 600) * 100}%`);
   const rotate = useTransform(p, [0, 1], [0, 300]);
   const planetOpacity = useTransform(p, [0, 0.08, 1], [0, 1, 1]);
-
-  if (reduce) return null;
 
   return (
     <div ref={ref} className={styles.orbit} aria-hidden>

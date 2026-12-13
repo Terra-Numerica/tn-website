@@ -143,3 +143,19 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/*
+ * Entrance and scroll animations of motion are inline styles. They are cancelled
+ * here rather than in the components: the page must render the same HTML at build
+ * time and in the browser, whatever the visitor's preference.
+ */
+@media (prefers-reduced-motion: reduce) {
+  [data-entrance] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  [data-still] {
+    transform: none !important;
+  }
+}
