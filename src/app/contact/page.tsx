@@ -66,7 +66,10 @@ export default function Contact() {
             <ul className={styles.small}>
               <li>Éditeur&nbsp;: Fondation Terra Numerica</li>
               <li>Directeur de la publication&nbsp;: Dorian MAZAURIC</li>
-              <li>Hébergeur&nbsp;: Clever Cloud</li>
+              <li>
+                Hébergeur&nbsp;: Clever Cloud SAS, 4&nbsp;rue Voltaire, 44000&nbsp;Nantes, téléphone&nbsp;:
+                +33&nbsp;2&nbsp;85&nbsp;52&nbsp;07&nbsp;69
+              </li>
               <li>Mailing&nbsp;: Brevo</li>
             </ul>
           </div>
