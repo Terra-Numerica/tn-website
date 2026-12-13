@@ -1,0 +1,77 @@
+/**
+ * Access to the activities API of the portal (docs/activities-api.md).
+ *
+ * The client is chosen at runtime from `/config.json`:
+ * - `activitiesApiUrl` and `activitiesApiKey` set → HTTP client;
+ * - otherwise → the catalog is not offered, and the rosette keeps its e-mail button.
+ *
+ * For local development only, `NEXT_PUBLIC_ACTIVITIES_API_URL` (a URL, or
+ * `mock`) and `NEXT_PUBLIC_ACTIVITIES_API_KEY` (in the untracked `.env.local`)
+ * override it. Next inlines them at build time, so they must never be defined
+ * on the hosting platform.
+ */
+import type { ActivityDetail, ActivityPage } from "./types";
+
+export const PAGE_SIZE = 10;
+
+export interface ActivitiesClient {
+  /** Activities matching any of the keywords; `page` starts at 1. */
+  search(keywords: readonly string[], page: number): Promise<ActivityPage>;
+  /** Full description of one activity, its long texts rendered as HTML. */
+  get(id: string): Promise<ActivityDetail>;
+  /** Address of an illustration or document returned by the API. */
+  mediaUrl(path: string): string;
+}
+
+/** Search syntax of PostgreSQL `websearch`: any of the terms, quoted when made of several words. */
+const anyOf = (keywords: readonly string[]) => keywords.map((k) => (k.includes(" ") ? `"${k}"` : k)).join(" or ");
+
+function httpClient(baseUrl: string, key: string): ActivitiesClient {
+  async function getJson<T>(path: string, query: Record<string, string>): Promise<T> {
+    const res = await fetch(`${baseUrl}${path}?${new URLSearchParams(query)}`, {
+      headers: { "X-API-Key": key },
+      credentials: "omit",
+    });
+    if (!res.ok) throw new Error(`activities API ${path}: HTTP ${res.status}`);
+    return (await res.json()) as T;
+  }
+
+  return {
+    search: (keywords, page) =>
+      getJson<ActivityPage>("/act/", {
+        search: anyOf(keywords),
+        no_alias: "true",
+        limit: String(PAGE_SIZE),
+        offset: String((page - 1) * PAGE_SIZE),
+      }),
+    get: (id) => getJson<ActivityDetail>(`/act/${encodeURIComponent(id)}`, { rich_text: "html" }),
+    mediaUrl: (path) => new URL(path, baseUrl).href,
+  };
+}
+
+type SiteConfig = { activitiesApiUrl?: string; activitiesApiKey?: string };
+
+async function setup(): Promise<ActivitiesClient | null> {
+  let url = process.env.NEXT_PUBLIC_ACTIVITIES_API_URL?.trim();
+  let key = process.env.NEXT_PUBLIC_ACTIVITIES_API_KEY?.trim();
+  if (url === "mock") return (await import("./mock")).mockClient;
+  if (!url) {
+    const res = await fetch("/config.json", { cache: "no-cache" });
+    if (!res.ok) throw new Error(`config.json: HTTP ${res.status}`);
+    const config = (await res.json()) as SiteConfig;
+    url = config.activitiesApiUrl?.trim();
+    key = config.activitiesApiKey?.trim();
+  }
+  return url && key ? httpClient(url.replace(/\/+$/, ""), key) : null;
+}
+
+let setupPromise: Promise<ActivitiesClient | null> | null = null;
+
+/** `null` when the site is not connected to the portal. */
+export function getActivitiesClient(): Promise<ActivitiesClient | null> {
+  setupPromise ??= setup().catch((err) => {
+    setupPromise = null;
+    throw err;
+  });
+  return setupPromise;
+}

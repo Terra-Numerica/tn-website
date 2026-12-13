@@ -1,0 +1,70 @@
+/**
+ * Offline stand-in for the portal, with invented activities, for development
+ * (`NEXT_PUBLIC_ACTIVITIES_API_URL=mock`). Whatever the theme, the same list is
+ * returned. Test the other states with `&mock=error` or `&mock=empty` in the URL.
+ */
+import { PAGE_SIZE, type ActivitiesClient } from "./client";
+import type { ActivityDetail } from "./types";
+
+const names = [
+  "Le trésor des pirates",
+  "Messages secrets",
+  "La machine à trier",
+  "Le robot facteur",
+  "Pavages à manipuler",
+  "Le jeu de la bête",
+  "Cerveau et neurones",
+  "Voyage d’un paquet",
+  "Le mur de César",
+  "Grille de Polybe",
+  "Tours de Hanoï",
+  "Qui est-ce ?",
+];
+
+const activities: ActivityDetail[] = names.map((name, i) => ({
+  id: `00000000-0000-0000-0000-${String(i + 1).padStart(12, "0")}`,
+  name,
+  short_description: "Activité fictive : une description courte, telle que la saisit la personne qui propose l’atelier.",
+  type: i % 3 === 2 ? { name: "demonstrator", label: "Démonstrateur" } : { name: "workshop", label: "Atelier" },
+  levels: [{ label: "Cycle 3" }, { label: "Collège" }],
+  long_description:
+    "<p>Texte <strong>fictif</strong> servant à la mise au point de la fiche.</p><h2>Objectifs</h2><ul><li>Observer</li><li>Formuler une hypothèse</li><li>La mettre à l’épreuve</li></ul>",
+  provider: { name: "Terra Numerica Sophia" },
+  related_subjects: ["Mathématiques", "Technologie"],
+  variant_of: null,
+  addit_info: {
+    duration: "PT1H30M",
+    deployment_duration: "PT15M",
+    group_size_max: 16,
+    minimal_free_space: 20,
+    dependencies: ["Tables", "Écran"],
+    no_screen: i % 2 === 0,
+    comments: "<p>Prévoir deux animateurs au-delà de douze participants.</p>",
+  },
+  illustrations: [
+    { legend: "Le matériel", url: "/brand/logo.svg" },
+    { legend: "En séance", url: "/brand/logo.svg" },
+  ],
+  attachments: [{ title: "Fiche d’animation (PDF)", url: "/brand/logo.svg", restricted: false }],
+  see_also_links: [{ title: "Terra Numerica", url: "https://terra-numerica.org/" }],
+}));
+
+function state() {
+  const value = new URLSearchParams(window.location.search).get("mock");
+  if (value === "error") throw new Error("mock failure");
+  return value;
+}
+
+export const mockClient: ActivitiesClient = {
+  async search(_keywords, page) {
+    const all = state() === "empty" ? [] : activities;
+    return { activities: all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total_count: all.length };
+  },
+  async get(id) {
+    state();
+    const found = activities.find((a) => a.id === id);
+    if (!found) throw new Error("unknown activity");
+    return found;
+  },
+  mediaUrl: (path) => path,
+};
