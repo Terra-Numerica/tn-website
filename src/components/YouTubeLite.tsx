@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPinned, Play } from "@/components/icons";
+import { Mail, MapPinned, Play } from "@/components/icons";
 import { cx } from "@/lib/cx";
 import styles from "./YouTubeLite.module.css";
 
@@ -60,7 +60,7 @@ export function YouTubeLite({ id, playlist, title }: { id?: string; playlist?: s
 }
 
 /**
- * Intégration externe (France TV, TV Monaco, carte Google…) chargée uniquement au clic,
+ * Intégration externe (France TV, TV Monaco, carte Google, formulaire Brevo…) chargée uniquement au clic,
  * pour ne déposer aucun cookie tiers sans action du visiteur.
  */
 export function EmbedLite({
@@ -72,11 +72,12 @@ export function EmbedLite({
   src: string;
   title: string;
   source: string;
-  kind?: "video" | "map";
+  kind?: "video" | "map" | "form";
 }) {
   const [show, setShow] = useState(false);
+  const action = { video: "Lire la vidéo", map: "Afficher la carte", form: "Afficher le formulaire" }[kind];
   return (
-    <div className={styles.shell}>
+    <div className={cx(styles.shell, kind === "form" && styles.formShell, kind === "form" && show && styles.formLoaded)}>
       {show ? (
         <iframe
           className={styles.iframe}
@@ -91,15 +92,15 @@ export function EmbedLite({
           type="button"
           onClick={() => setShow(true)}
           className={styles.trigger}
-          aria-label={`${kind === "map" ? "Afficher la carte" : "Lire la vidéo"} : ${title}`}
+          aria-label={`${action} : ${title}`}
         >
           <span className={styles.glow} aria-hidden />
-          {kind === "map" ? (
-            <span className={cx(styles.badge, styles.mapBadge)}>
-              <MapPinned className={styles.mapIcon} aria-hidden />
-            </span>
-          ) : (
+          {kind === "video" ? (
             <PlayBadge />
+          ) : (
+            <span className={cx(styles.badge, styles.mapBadge)}>
+              {kind === "map" ? <MapPinned className={styles.mapIcon} aria-hidden /> : <Mail className={styles.mapIcon} aria-hidden />}
+            </span>
           )}
           <span className={styles.caption}>
             <span className={styles.captionTitle}>{title}</span>

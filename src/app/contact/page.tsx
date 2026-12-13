@@ -55,7 +55,7 @@ export default function Contact() {
           <h2 className={styles.legalTitle}>Mentions légales</h2>
           <div className={styles.legalBody}>
             <p>Terra Numerica est un consortium porté par le CNRS, Inria et Université Côte d’Azur. Contact : {site.email}.</p>
-            <p><strong className={styles.strong}>Données personnelles.</strong> Ce site ne dépose pas de cookie de suivi. Les vidéos YouTube ne sont chargées qu’après un clic (mode « nocookie »). Les messages envoyés par e-mail ne sont utilisés que pour répondre à votre demande, conformément au RGPD.</p>
+            <p><strong className={styles.strong}>Données personnelles.</strong> Ce site ne dépose pas de cookie de suivi. Les vidéos YouTube ne sont chargées qu’après un clic (mode « nocookie »). Le formulaire d’inscription à la lettre, chargé lui aussi après un clic, est fourni par Brevo, qui reçoit les informations que vous y saisissez. Les messages envoyés par e-mail ne sont utilisés que pour répondre à votre demande, conformément au RGPD.</p>
             <p><strong className={styles.strong}>Propriété intellectuelle.</strong> Les ressources Terra Numerica sont diffusées sous licence Creative Commons BY-NC-SA 4.0, sauf mention contraire. Le logo et la charte graphique restent la propriété de Terra Numerica.</p>
             <p>
               Voir aussi, sur le portail Terra Numerica :{" "}
@@ -63,7 +63,11 @@ export default function Contact() {
               et{" "}
               <a className={effects.accentLink} href="https://portail.terra-numerica.org/cookies" target="_blank" rel="noopener noreferrer">utilisation des cookies</a>.
             </p>
-            <p className={styles.small}>À compléter : directeur de la publication, hébergeur (Vercel Inc.) et éditeur.</p>
+            <ul className={styles.small}>
+              <li>Directeur de la publication&nbsp;: Dorian MAZAURIC</li>
+              <li>Hébergeur&nbsp;: Clever Cloud</li>
+              <li>Mailing&nbsp;: Brevo</li>
+            </ul>
           </div>
         </div>
       </Section>
