@@ -1,11 +1,11 @@
 // Checks the external links and YouTube videos of the site, and writes a report
-// in French for the editor (see .github/workflows/check-links.yml).
+// for the editor (see .github/workflows/check-links.yml).
 //
 //   node tools/check-links.mjs [report.md]
 //
 // Entries marked `unavailable` in content/ are skipped. Only 404 and 410 count
-// as dead: many sites refuse automated requests or are slow from CI, so any
-// other failure is listed apart, to be checked by hand.
+// as dead (and 400 for a YouTube video): many sites refuse automated requests or
+// are slow from CI, so other failures are only counted, per site.
 
 import { appendFileSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -95,24 +95,31 @@ await Promise.all(
 
 const table = (entries) =>
   [
-    "| Adresse | Réponse | Fichier |",
+    "| Address | Answer | File |",
     "| --- | --- | --- |",
     ...entries
       .sort((a, b) => a.address.localeCompare(b.address))
       .map((e) => `| <${e.address}> | ${e.code} | ${e.files.map((f) => `\`${f}\``).join(", ")} |`),
   ].join("\n");
 
+/** Number of unverified addresses per site and answer. */
+const summary = (entries) => {
+  const groups = Map.groupBy(entries, (e) => `| ${new URL(e.address).host} | ${e.code} |`);
+  return ["| Site | Answer | Addresses |", "| --- | --- | --- |", ...[...groups].map(([row, list]) => `${row} ${list.length} |`).sort()].join("\n");
+};
+
 const report = [
-  `${links.size} adresses vérifiées.`,
-  dead.length && `## Liens morts (${dead.length})\n\nÀ corriger. Dans la revue de presse, un article retiré se signale avec \`unavailable: 'raison affichée'\`.\n\n${table(dead)}`,
+  `${links.size} addresses checked.`,
+  dead.length && `## Dead links (${dead.length})\n\nTo be fixed. A press article that was taken down is marked with \`unavailable: 'reason shown to visitors'\` (in French).\n\n${table(dead)}`,
   doubtful.length &&
-    `## À vérifier à la main (${doubtful.length})\n\nCertains sites refusent les robots ou répondent trop lentement : ouvrir l’adresse dans un navigateur.\n\n${table(doubtful)}`,
+    `## Not verified (${doubtful.length})\n\nSites refusing robots or not answering: nothing to do, unless a site stays silent for long.\n\n${summary(doubtful)}`,
 ]
   .filter(Boolean)
   .join("\n\n");
 
 const [output] = process.argv.slice(2);
 if (output) writeFileSync(output, `${report}\n`);
-else console.log(report);
+// Also in the log of the run, which can be read from a terminal.
+console.log(report);
 
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `dead=${dead.length}\n`);
