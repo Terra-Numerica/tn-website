@@ -2,12 +2,20 @@ stats:
   - value: 172000
     suffix: +
     label: personnes initiées aux sciences du numérique depuis 2018
+  - value: 52145
+    label: 'élèves et jeunes, soit 1 891 classes (1h45 en moyenne)'
+  - value: 7100
+    label: enseignants (2h en moyenne)
+  - value: 2618
+    label: professionnels
+  - value: 1396
+    label: événements (1 704 jours d’actions)
   - value: 288
     label: lieux d’action en Région Sud et au-delà
   - value: 50
     label: partenaires et financeurs engagés
   - value: 100
-    label: 'membres passionné·es : chercheurs, profs, médiateurs'
+    label: 'membres passionnés : chercheurs, profs, médiateurs, salariés et bénévoles'
 founders:
   - CNRS
   - Inria

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const pages = [
-  { Icon: Users, href: "/members", title: "Les membres passionné(e)s", text: "Une centaine de chercheurs, enseignants, étudiants et médiateurs." },
+  { Icon: Users, href: "/members", title: "Les membres passionnés", text: "Une centaine de chercheurs, enseignants, étudiants et médiateurs, salariés ou bénévoles." },
   { Icon: FlaskConical, href: "/lab", title: "Lab Créativité Terra Numerica", text: "Les groupes de travail où naissent nos ressources." },
   { Icon: UserRound, href: "/coordination", title: "L’équipe de coordination", text: "Celles et ceux qui animent le consortium au quotidien." },
   { Icon: Handshake, href: "/partners", title: "Partenaires et financeurs", text: "Une cinquantaine de structures engagées à nos côtés." },
@@ -30,7 +30,7 @@ export default function Collective() {
     <>
       <PageHero
         eyebrow="Le collectif"
-        title={<>Une centaine de passionné(e)s, <span className={effects.textGradient}>et pourquoi pas vous ?</span></>}
+        title={<>Une centaine de passionnés, <span className={effects.textGradient}>et pourquoi pas vous ?</span></>}
         intro="Terra Numerica est porté par une centaine de membres et une cinquantaine de partenaires et financeurs."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Rejoindre le collectif</Button>

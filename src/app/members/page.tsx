@@ -11,8 +11,8 @@ import effects from "@/styles/effects.module.css";
 import layout from "@/styles/layout.module.css";
 
 export const metadata: Metadata = {
-  title: "Les membres passionné(e)s",
-  description: "Une centaine de membres portent Terra Numerica : chercheurs, enseignants, étudiants, ingénieurs, médiateurs.",
+  title: "Les membres passionnés",
+  description: "Une centaine de membres portent Terra Numerica : chercheurs, enseignants, étudiants, ingénieurs, médiateurs, salariés ou bénévoles.",
 };
 
 export default function Members() {
@@ -21,7 +21,7 @@ export default function Members() {
       <PageHero
         eyebrow="Le collectif"
         title={<>{typo("Les membres du collectif")} <span className={effects.textGradient}>Terra Numerica</span></>}
-        intro="Chercheurs, enseignants, étudiants, ingénieurs, médiateurs : une centaine de membres créent et animent nos ateliers."
+        intro="Chercheurs, enseignants, étudiants, ingénieurs, médiateurs : une centaine de membres salariés ou bénévoles créent et animent nos ateliers."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Devenir membre</Button>
         <Button href="/collective" variant="secondary">Le collectif</Button>

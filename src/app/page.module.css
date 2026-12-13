@@ -334,17 +334,15 @@
 
 .impactStats {
   display: grid;
-  gap: 1px;
-  overflow: hidden;
+  gap: 1rem;
   margin-top: 3.5rem;
-  border-radius: 1.75rem;
-  background-color: rgb(255 255 255 / 10%);
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
 }
 
 .impactStat {
+  border-radius: 1.75rem;
   background-color: var(--tn-navy);
-  padding: 2rem;
+  padding: 1.25rem 2rem;
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
 }
 
 .impactValue {
@@ -720,7 +718,7 @@
   }
 
   .impactStat {
-    padding: 2.5rem;
+    padding: 1.5rem 2.5rem;
   }
 
   .facts,
