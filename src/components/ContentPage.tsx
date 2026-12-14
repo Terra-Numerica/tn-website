@@ -50,6 +50,19 @@ export function ContentPage({ eyebrow, title, intro, actions, video, sections }:
                   {section.items.map((item) => <li key={item}>{withLinks(item)}</li>)}
                 </ul>
               )}
+              {section.images && (
+                <div className={styles.images}>
+                  {section.images.map((image) => (
+                    // Opens full size: the text of a poster is unreadable in a thumbnail.
+                    <a key={image.src} href={image.src} target="_blank" rel="noopener noreferrer">
+                      {/* Sizes unknown, and a static export does not optimise images. */}
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={image.src} alt={image.alt} loading="lazy" />
+                    </a>
+                  ))}
+                </div>
+              )}
+              {section.videos?.map((v) => <YouTubeLite key={v.id} id={v.id} title={v.title} />)}
             </section>
           ))}
         </div>
