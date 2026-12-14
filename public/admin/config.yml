@@ -154,3 +154,23 @@ collections:
               - { name: title, label: Titre, widget: string }
               - { name: source, label: Média, widget: string }
               - { name: date, label: Date, widget: string, hint: "Ex. : Juin 2026" }
+
+      - name: letters
+        label: La lettre Terra Numerica
+        file: content/archives/letters.yml
+        fields:
+          - name: letters
+            label: Lettres
+            label_singular: lettre
+            widget: list
+            add_to_top: true
+            summary: "{{fields.label}}"
+            fields:
+              - { name: label, label: Date affichée, widget: string, hint: "Ex. : Novembre 2026" }
+              - name: file
+                label: Fichier PDF
+                widget: file
+                accept: application/pdf
+                media_folder: /public/newsletters
+                public_folder: /newsletters
+                hint: "PDF compressé (10 Mo au plus), nommé par date : 2026-11.pdf"

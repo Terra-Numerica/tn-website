@@ -1,83 +1,91 @@
 letters:
+  - label: Novembre 2026
+    file: /newsletters/2026-11.pdf
   - label: Juin 2026
-    url: https://terra-numerica.org/files/2026/06/Lettre-30-06-2026.pdf
+    file: /newsletters/2026-06.pdf
   - label: Mai 2026
-    url: https://terra-numerica.org/files/2026/05/Lettre-12-05-2026.pdf
+    file: /newsletters/2026-05.pdf
   - label: Janvier 2026
-    url: https://terra-numerica.org/files/2026/01/Lettre-29-01-2026.pdf
+    file: /newsletters/2026-01.pdf
   - label: Novembre 2025
-    url: https://terra-numerica.org/files/2025/11/Lettre-19-11-2025.pdf
+    file: /newsletters/2025-11.pdf
   - label: Juin 2025
-    url: https://terra-numerica.org/files/2025/06/Lettre-13-06-2025.pdf
+    file: /newsletters/2025-06.pdf
   - label: Mars 2025
-    url: https://terra-numerica.org/files/2025/03/Lettre-13-03-2025.pdf
+    file: /newsletters/2025-03.pdf
   - label: Janvier 2025
-    url: https://terra-numerica.org/files/2025/01/Lettre-24-01-2025.pdf
+    file: /newsletters/2025-01.pdf
   - label: Décembre 2024
-    url: https://terra-numerica.org/files/2024/12/Lettre-19-12-2024.pdf
+    file: /newsletters/2024-12.pdf
   - label: Novembre 2024
-    url: https://terra-numerica.org/files/2024/11/Lettre-20-11-2024.pdf
+    file: /newsletters/2024-11.pdf
   - label: Septembre 2024
-    url: https://terra-numerica.org/files/2024/09/Lettre-10-09-2024.pdf
+    file: /newsletters/2024-09.pdf
   - label: Juillet 2024
-    url: https://terra-numerica.org/files/2024/07/Lettre-22-07-2024.pdf
+    file: /newsletters/2024-07.pdf
   - label: 17 juin 2024
-    url: https://terra-numerica.org/files/2024/07/Lettre-17-06-2024.pdf
+    file: /newsletters/2024-06.pdf
   - label: 27 mai 2024
-    url: https://terra-numerica.org/files/2024/06/Lettre-27-05-2024.pdf
+    file: /newsletters/2024-05.pdf
   - label: 24 avril 2024
-    url: https://terra-numerica.org/files/2024/04/lettre-24-04-2024.pdf
+    file: /newsletters/2024-04-24.pdf
   - label: 8 avril 2024
-    url: https://terra-numerica.org/files/2024/04/lettre-08-04-2024.pdf
+    file: /newsletters/2024-04-08.pdf
   - label: Janvier 2024
-    url: https://terra-numerica.org/files/2024/03/lettre-janvier-2024.pdf
+    file: /newsletters/2024-01.pdf
   - label: Décembre 2023
-    url: https://terra-numerica.org/files/2024/03/Lettre-décembre-2023.pdf
+    file: /newsletters/2023-12.pdf
   - label: Septembre 2023
-    url: https://sh1.sendinblue.com/airvg12ef9pfe.html?t=1695195720
+    file: /newsletters/2023-09.pdf
   - label: Juin-juillet 2023
-    url: https://sh1.sendinblue.com/mk/sc/dLlvfKGgV2gBpOzhkcxkypF3jhXpqL2NTXD3kobOdVkoe84oi6Kg2WAUhuF3R_FhQuc7PUjHvEKCsqPSwcV3Wd5dNB8YwQ
+    file: /newsletters/2023-06.pdf
   - label: Mai 2023
-    url: https://sh1.sendinblue.com/aif8c12ef9pfe.html?t=1685624946
+    file: /newsletters/2023-05.pdf
   - label: Avril 2023
-    url: https://sh1.sendinblue.com/ai6sxd2ef9pfe.html?t=1683212100
+    file: /newsletters/2023-04.pdf
   - label: Mars 2023
-    url: https://sh1.sendinblue.com/ahydip2ef9pfe.html?t=1680535498
+    file: /newsletters/2023-03.pdf
   - label: Février 2023
-    url: https://sh1.sendinblue.com/ahhipd2ef9pfe.html?t=1677687949
+    file: /newsletters/2023-02.pdf
   - label: Janvier 2023
-    url: https://sh1.sendinblue.com/ah4vld2ef9pfe.html?t=1675166011
+    file: /newsletters/2023-01.pdf
   - label: Novembre – décembre 2022
-    url: https://sh1.sendinblue.com/agwg6p2ef9pfe.html?t=1671208703
+    file: /newsletters/2022-11.pdf
   - label: Octobre 2022
-    url: https://sh1.sendinblue.com/ago0s12ef9pfe.html?t=1667916359
+    file: /newsletters/2022-10.pdf
   - label: Septembre 2022
-    url: https://sh1.sendinblue.com/ag75yp2ef9pfe.html?t=1664530814
+    file: /newsletters/2022-09.pdf
   - label: Été 2022
-    url: https://sh1.sendinblue.com/ag2y9d2ef9pfe.html?t=1662385701
+    file: /newsletters/2022-summer.pdf
   - label: Juin 2022
-    url: https://sh1.sendinblue.com/af9gc12ef9pfe.html?t=1657117638
+    file: /newsletters/2022-06.pdf
   - label: Mai 2022
-    url: https://sh1.sendinblue.com/mk/sc/ugHnZMlm7aoXfvg7kdfJhRX6eoUa59QnLyetzWb7A1zmQlqhCOwfcUzrWNqA3ATP85_VaA7tNnX-rpbO-dk2W0UGIc9xSg
+    file: /newsletters/2022-05.pdf
   - label: Avril 2022
-    url: https://sh1.sendinblue.com/mk/sc/vufo44aXvLnlZqS5gkocgQtYFDzhzsaAjPpToMqj0TQ8LPdqCqc2PKoVV022AoXAlsQDXRbopr6LHunRsE0AGqnTQcZkNA
+    file: /newsletters/2022-04.pdf
   - label: Mars 2022
-    url: https://sh1.sendinblue.com/mk/sc/_boqFG97mecVXaZwcKmfCAj8q8QvJKpAt-Wn4asKsQ3v1xM5RjG72TsGOhw9tRGHBjIsvLRAR6lUNaglqaq5WieBZzYG2A
+    file: /newsletters/2022-03.pdf
+  - label: Février 2022
+    file: /newsletters/2022-02.pdf
   - label: Janvier 2022
-    url: https://sh1.sendinblue.com/adqo6p2ef9pfe.html?t=1643638972
+    file: /newsletters/2022-01.pdf
   - label: Novembre – décembre 2021
-    url: https://sh1.sendinblue.com/ade12p2ef9pfe.html?t=1640172406
+    file: /newsletters/2021-11.pdf
   - label: Octobre 2021
-    url: https://sh1.sendinblue.com/ad5lo12ef9pfe.html?t=1637312116
+    file: /newsletters/2021-10.pdf
+  - label: Septembre 2021
+    file: /newsletters/2021-09.pdf
   - label: Été 2021
-    url: https://sh1.sendinblue.com/v1cyc3779t7e.html?t=1629447664
+    file: /newsletters/2021-summer.pdf
   - label: Mai 2021
-    url: https://sh1.sendinblue.com/v10b83779t7e.html?t=1629447491
+    file: /newsletters/2021-05.pdf
   - label: Avril 2021
-    url: https://sh1.sendinblue.com/2ntg43779t7e.html?t=1623338121
+    file: /newsletters/2021-04.pdf
   - label: Mars 2021
-    url: https://sh1.sendinblue.com/2n45w3779t7e.html?t=1623338121
+    file: /newsletters/2021-03.pdf
   - label: Février 2021
-    url: https://sh1.sendinblue.com/2mevo3779t7e.html?t=1623335267
+    file: /newsletters/2021-02.pdf
   - label: Janvier 2021
-    url: https://sh1.sendinblue.com/2lcyc3779t7e.html?t=1623335267
+    file: /newsletters/2021-01.pdf
+  - label: Décembre 2020
+    file: /newsletters/2020-12.pdf

@@ -5,7 +5,7 @@
 import lettersData from "@content/archives/letters.yml";
 import pressData from "@content/archives/press.yml";
 import videosData from "@content/archives/videos.yml";
-import { list, load, object, optional, text, url, youtubeId } from "@/lib/schema";
+import { list, load, matching, object, optional, text, url, youtubeId } from "@/lib/schema";
 
 const byYear = <T,>(item: (v: unknown, path: string) => T) => object({ years: list(object({ year: text, items: list(item) })) });
 
@@ -23,10 +23,13 @@ export const videoArchive = load(
   byYear(object({ title: text, date: text, tags: list(text), youtubeId: optional(youtubeId), url: optional(url) })),
 ).years;
 
+/** PDF stored in public/newsletters/; tools/check-letters.mjs checks that it exists. */
+const letterFile = matching(/^\/newsletters\/[^/]+\.pdf$/, "a PDF of the site (/newsletters/….pdf)");
+
 export const letterArchive = load(
   "archives/letters.yml",
   lettersData,
-  object({ letters: list(object({ label: text, url })) }),
+  object({ letters: list(object({ label: text, file: letterFile })) }),
 ).letters;
 
 export type PressItem = (typeof pressArchive)[number]["items"][number];

@@ -128,7 +128,7 @@ export function RowCard({
     </>
   );
   if (!href) return <div className={className}>{content}</div>;
-  const newTab = href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+  const newTab = href.startsWith("http") || href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {};
   return (
     <a href={href} className={className} {...newTab}>
       {content}
