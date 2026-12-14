@@ -29,6 +29,8 @@ jobs:
         run: npx eslint src tools
       - name: CSP matches the allowed embedded sites
         run: node tools/check-csp.mjs
+      - name: Content editor matches the content files
+        run: node tools/check-editor.mjs
       - name: Type check
         run: npx tsc --noEmit
       - name: Build (validates content)
