@@ -7,7 +7,7 @@ import { Section } from "@/components/ui/Cards";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pageVideos, stats } from "@/content/site";
+import { pagePlaylists, stats } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
@@ -49,7 +49,7 @@ export default function KeyFigures() {
             intro="Terra Numerica participe à des événements en Région Sud et sur l’ensemble du territoire, avec plus de 288 lieux d’action différents."
           />
           <Reveal delay={0.1}>
-            <YouTubeLite id={pageVideos.keyFigures} title="Terra Numerica en chiffres" />
+            <YouTubeLite playlist={pagePlaylists.keyFigures} title="L’impact des actions Terra Numerica (liste de lecture)" />
           </Reveal>
         </div>
       </Section>

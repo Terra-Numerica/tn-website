@@ -185,7 +185,6 @@ export const {
     /** Header videos of the pages (YouTube ids). */
     videos: object({
       project: youtubeId,
-      keyFigures: youtubeId,
       collective: youtubeId,
       members: youtubeId,
       lab: youtubeId,
@@ -202,7 +201,7 @@ export const {
       calendar: list(youtubeId),
     }),
     /** YouTube playlists, ids copied as is from the former site: to check if they do not load. */
-    playlists: object({ schools: text, media: text, partners: text, funders: text }),
+    playlists: object({ schools: text, media: text, partners: text, funders: text, keyFigures: text }),
     /** Embedded maps. */
     maps: object({ partnerSpaces: embed, sophia: embed }),
     /** TV reports: the source page only gives embedded players, no titles. */
