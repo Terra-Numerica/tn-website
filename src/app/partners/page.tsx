@@ -100,7 +100,7 @@ export default function Partners() {
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Construisons <span className={effects.textGradient}>ensemble</span> la suite</>} text={typo("Un premier échange de 30 minutes suffit pour imaginer le partenariat qui vous ressemble.")}>
+      <CtaBand id="become-partner" title={<>Construisons <span className={effects.textGradient}>ensemble</span> la suite</>} text={typo("Un premier échange de 30 minutes suffit pour imaginer le partenariat qui vous ressemble.")}>
         <Button href={mail}>Contacter l’équipe</Button>
       </CtaBand>
     </>

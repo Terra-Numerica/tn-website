@@ -8,12 +8,15 @@ import layout from "@/styles/layout.module.css";
 import styles from "./Cards.module.css";
 
 export function FeatureCard({
+  id,
   Icon,
   title,
   children,
   kicker,
   delay = 0,
 }: {
+  /** Anchor, for a direct link to the card. */
+  id?: string;
   Icon?: Icon;
   title: ReactNode;
   children: ReactNode;
@@ -22,7 +25,7 @@ export function FeatureCard({
 }) {
   return (
     <Reveal delay={delay} className={styles.fullHeight}>
-      <article className={cx(styles.featureCard, Icon && styles.featureCardWithIcon)}>
+      <article id={id} className={cx(styles.featureCard, Icon && styles.featureCardWithIcon)}>
         {Icon && (
           <span className={styles.cardIcon}>
             <Icon className={styles.cardIconSvg} aria-hidden />

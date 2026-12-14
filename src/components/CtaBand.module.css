@@ -1,4 +1,5 @@
 .band {
+  scroll-margin-top: 6rem;
   padding-block: var(--tn-section-space);
 }
 

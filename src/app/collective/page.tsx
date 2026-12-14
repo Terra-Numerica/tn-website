@@ -36,7 +36,7 @@ export default function Collective() {
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Rejoindre le collectif</Button>
       </PageHero>
 
-      <Section>
+      <Section id="join">
         <div className={styles.split}>
           <div>
             <SectionHeading
@@ -50,11 +50,11 @@ export default function Collective() {
           </Reveal>
         </div>
         <div className={styles.features}>
-          <FeatureCard Icon={FlaskConical} title="Créer des contenus">
+          <FeatureCard id="create-content" Icon={FlaskConical} title="Créer des contenus">
             Rejoignez l’un des groupes de travail du{" "}
             <Link className={effects.accentLink} href="/lab">Lab Créativité</Link> : IA, robotique, magie, quantique…
           </FeatureCard>
-          <FeatureCard Icon={Megaphone} title="Animer des ateliers" delay={0.08}>
+          <FeatureCard id="run-workshops" Icon={Megaphone} title="Animer des ateliers" delay={0.08}>
             Partagez votre passion lors des samedis, de la Fête de la science ou des visites scolaires.
           </FeatureCard>
         </div>
@@ -81,7 +81,7 @@ export default function Collective() {
         </ul>
       </Section>
 
-      <CtaBand title={<>Une idée d’atelier ? <span className={effects.textGradient}>Parlons-en.</span></>}>
+      <CtaBand id="propose-workshop" title={<>Une idée d’atelier ? <span className={effects.textGradient}>Parlons-en.</span></>}>
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Écrire à l’équipe</Button>
       </CtaBand>
     </>

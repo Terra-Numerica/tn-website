@@ -90,7 +90,7 @@ export default function Venues() {
             ))}
           </ul>
         </Reveal>
-        <p className={styles.note}>
+        <p className={styles.note} id="become-partner-space">
           Votre établissement veut devenir Espace Partenaire ? <a className={effects.accentLink} href={`mailto:${site.email}?subject=Espace%20Partenaire`}>Écrivez-nous</a>, on vous accompagne.
         </p>
         <div className={styles.media}>
@@ -122,7 +122,7 @@ export default function Venues() {
         </div>
       </Section>
 
-      <CtaBand title={<>Et si le Science Tour passait <span className={effects.textGradient}>chez vous</span> ?</>} text="Collectivités, associations, établissements : construisons ensemble un projet pour votre territoire.">
+      <CtaBand id="host-science-tour" title={<>Et si le Science Tour passait <span className={effects.textGradient}>chez vous</span> ?</>} text="Collectivités, associations, établissements : construisons ensemble un projet pour votre territoire.">
         <Button href={`mailto:${site.email}?subject=Science%20Tour`}>Proposer mon territoire</Button>
       </CtaBand>
     </>

@@ -5,9 +5,9 @@ import layout from "@/styles/layout.module.css";
 import styles from "./CtaBand.module.css";
 import { cx } from "@/lib/cx";
 
-export function CtaBand({ title, text, children }: { title: ReactNode; text?: ReactNode; children: ReactNode }) {
+export function CtaBand({ id, title, text, children }: { id?: string; title: ReactNode; text?: ReactNode; children: ReactNode }) {
   return (
-    <section className={cx(layout.container, styles.band)}>
+    <section id={id} className={cx(layout.container, styles.band)}>
       <Reveal>
         <div className={styles.panel}>
           <NetworkCanvas density={0.5} className={styles.canvas} />

@@ -47,6 +47,11 @@ html {
   -webkit-text-size-adjust: 100%;
   tab-size: 4;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Smooth scrolling for the links followed within a page only: when a page is
+   opened on an anchor, nothing has the focus yet and it shows in place. */
+html:focus-within {
   scroll-behavior: smooth;
 }
 
