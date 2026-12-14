@@ -31,6 +31,29 @@
   margin-top: 0.5rem;
 }
 
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.images a {
+  max-width: 100%;
+}
+
+.images img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+}
+
+/* Several pictures side by side, as far as the column allows. */
+.images a:not(:only-child) {
+  flex: 1 1 14rem;
+}
+
 .video {
   max-width: 56rem;
   margin: 3.5rem auto 0;

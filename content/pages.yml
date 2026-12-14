@@ -109,3 +109,142 @@ pages:
       - title: 'Jeudi 14 et vendredi 15 janvier, collèges et lycées : les fondements du numérique et l’intelligence artificielle'
         paragraphs:
           - 'Deux classes sont accueillies le matin (9 h-11 h) et deux classes l’après-midi (14 h-16 h), avec un parcours mettant en lumière les fondements et les applications du numérique et de l’IA de manière ludique : [Crêpier psychorigide](https://portail.terra-numerica.org/res/rsrc/785) / [Tour de Hanoï](https://portail.terra-numerica.org/res/rsrc/880), [Réseau de tri](https://portail.terra-numerica.org/res/rsrc/842), jeux combinatoires ([tour butée](https://portail.terra-numerica.org/res/rsrc/938), [roi buté](https://portail.terra-numerica.org/res/rsrc/939)), Chifoumi IA, [Machine IA](https://portail.terra-numerica.org/res/rsrc/822), [Devin binaire](https://portail.terra-numerica.org/res/rsrc/815).'
+  elementaryProgramme:
+    eyebrow: Scolaires
+    title: Programme pédagogique élémentaire
+    intro: Les ateliers Terra Numerica pour les classes du CP au CM2, et les compétences du programme scolaire qu’ils développent.
+    actions:
+      - label: Télécharger le programme (PDF)
+        href: /documents/2026-programme-elementaire.pdf
+    sections:
+      - paragraphs:
+          - Télécharger le [programme pédagogique élémentaire](/documents/2026-programme-elementaire.pdf).
+  elementaryProgrammeVsa:
+    eyebrow: Scolaires
+    title: Programme pédagogique élémentaire Valbonne Sophia Antipolis
+    intro: Le programme des ateliers Terra Numerica pour les écoles élémentaires de Valbonne Sophia Antipolis.
+    actions:
+      - label: Télécharger le programme (PDF)
+        href: /documents/2026-programme-elementaire-vsa.pdf
+    sections:
+      - paragraphs:
+          - Télécharger le [programme pédagogique élémentaire](/documents/2026-programme-elementaire-vsa.pdf).
+  scienceTour:
+    eyebrow: Dispositif mobile
+    title: Science Tour Terra Numerica
+    intro: Le dispositif mobile porté par Terra Numerica et Les Petits Débrouillards, pour développer des consortiums éducatifs et culturels locaux et co-produire des actions éducatives pérennes autour du numérique.
+    actions:
+      - label: Livret d’activités (PDF)
+        href: /documents/2025-science-tour-booklet.pdf
+      - label: Dossier du projet (PDF)
+        href: /documents/2022-science-tour-dossier.pdf
+    sections:
+      - paragraphs:
+          - 'Le Science Tour Terra Numerica a été initialement développé au sein de trois départements et dix villes : Alpes-de-Haute-Provence (Château-Arnoux, Digne-les-Bains, Manosque), Alpes-Maritimes (Saint-Martin-Vésubie, Breil-sur-Roya), Var (Aups, Brignoles, Draguignan, Folcalquier, La Seyne-sur-Mer). Ce dispositif sera prochainement amplifié et accessible sur demande.'
+          - 'Il est issu d’un projet lauréat de [l’AAP « Numérique inclusif, numérique éducatif » 2e vague de la Banque des territoires](https://www.banquedesterritoires.fr/sites/default/files/2022-03/NINE_Cahier%20des%20charges_V2.pdf). Il développe une pédagogie axée sur l’investigation, l’expérimentation et la co-créativité pour encourager la participation de tous, et crée une nouvelle dynamique de territoire en Région Sud au service des collectivités locales, notamment en milieu rural, avec la création de 10 consortiums locaux durables issus de trois départements (04, 06 et 83) et la remise d’un livret d’activités Science Tour Terra Numerica, afin qu’ils deviennent autonomes dans l’appropriation de la culture numérique.'
+          - Voir le [dossier Science Tour Terra Numerica déposé](/documents/2022-science-tour-dossier.pdf) et le [reportage de BFM TV sur le passage à Manosque](https://www.bfmtv.com/bfm-dici/replay-emissions/bonjour-dici/alpes-de-haute-provence-le-science-tour-terra-numerica-fait-escale-a-manosque_VN-202402150309.html) (Alpes-de-Haute-Provence).
+        videos:
+          - id: VD5A0-0Kmhs
+            title: Le Science Tour Terra Numerica dans 10 territoires
+      - title: Impact depuis septembre 2022
+        items:
+          - Référencement et mobilisation de plus de 100 partenaires sur 10 territoires (13 villes) issus de 3 départements.
+          - Forte mobilisation sur les 25 événements du STTN qui ont accueilli parfois plusieurs centaines de personnes.
+          - Belle articulation entre les réseaux scolaires, hors scolaires et grand public.
+          - Formation de plusieurs acteurs sur des dispositifs existants (professeurs stagiaires primaire et secondaire au Centre Inspé de la Seyne-sur-Mer, jeunes des missions locales, Unis-Cité et E2C). Création de nouvelles ressources.
+          - Réalisation d’un [livret d’activités Science Tour Terra Numerica](/documents/2025-science-tour-booklet.pdf) (juin 2025) à destination des médiateurs, enseignants et citoyens à partir des ateliers proposés par les 2 porteurs ainsi que par 10 partenaires locaux ou non.
+        videos:
+          - id: Cx0ehYmd6gg
+            title: Le livret d’activités du Science Tour
+      - title: Perspectives et suites (juillet 2025)
+        items:
+          - 'Poursuivre la coopération éducative sur les territoires : création commune de contenus, événements communs.'
+          - Revaloriser les usages positifs du numérique et accompagner la parentalité.
+          - Poursuivre nos efforts sur la création de nouvelles ressources sur des sujets socialement brûlants comme l’IA, le cyberharcèlement, la cybersécurité, etc.
+          - Proposer des formations aux acteurs des territoires.
+      - title: Les partenaires
+        images:
+          - src: /images/science-tour-partners-06.png
+            alt: Logos des partenaires du Science Tour dans les Alpes-Maritimes
+          - src: /images/science-tour-partners-83.png
+            alt: Logos des partenaires du Science Tour dans le Var
+          - src: /images/science-tour-partners-04.png
+            alt: Logos des partenaires du Science Tour dans les Alpes-de-Haute-Provence
+  year10Internships:
+    eyebrow: Stages de seconde
+    title: Stages de seconde
+    intro: Une semaine pour découvrir, s’inspirer et créer, à Terra Numerica, avec les unités du CNRS ou au centre Inria.
+    sections:
+      - title: Stage Terra Numerica x Entreprises
+        paragraphs:
+          - Une semaine sur mesure à Terra Numerica pour découvrir, s’inspirer et créer !
+          - Terra Numerica propose deux stages d’une semaine pour les élèves de seconde, en partenariat avec les entreprises Airbus, SAP Labs France, Orange, Thales, Norsys, Kyndryl, ainsi qu’Inria, le laboratoire I3S, 3IA Côte d’Azur et l’association WHAT 06.
+          - 'Une immersion unique pour les lycéens :'
+        items:
+          - Explorer et échanger sur les métiers du numérique avec SAP Labs France, Thales, Orange, Norsys, Kyndryl.
+          - Développer un projet en mode ingénieur chez Airbus.
+          - S’inspirer des innovations du laboratoire I3S et des actions de WHAT 06.
+      - paragraphs:
+          - 'Un focus sur les compétences du 21e siècle : créativité, collaboration et esprit critique sont au cœur de cette expérience riche et inclusive !'
+          - L’offre 2026-2027 ainsi que les modalités de candidature seront prochainement mises en ligne.
+        videos:
+          - id: l4NDEkHacAM
+            title: Stage de seconde Terra Numerica x Entreprises 2025
+      - title: Stage avec les unités du CNRS
+        paragraphs:
+          - 'Les unités de recherche du CNRS à Sophia Antipolis se mobilisent pour proposer un stage pluridisciplinaire d’observation aux élèves de seconde et leur faire découvrir les activités de la recherche en biologie, physique, informatique, imagerie, géosciences. Les stagiaires vont à la rencontre des scientifiques successivement sur une à quatre journées sur chacun des sites suivants : CRHEA, Géoazur, IPMC, MinesParis-PSL et Terra Numerica Sophia.'
+          - Pour toute question, merci d’écrire à [dr20.stagesmutualises@services.cnrs.fr](mailto:dr20.stagesmutualises@services.cnrs.fr).
+          - L’offre 2026-2027 ainsi que les modalités de candidature seront prochainement mises en ligne.
+        images:
+          - src: /images/internship-cnrs.jpg
+            alt: Illustrations des activités de recherche et logos des unités qui accueillent les stagiaires
+      - title: Stage au sein du centre Inria d’Université Côte d’Azur
+        paragraphs:
+          - Le centre Inria d’Université Côte d’Azur, le Campus International de Valbonne, l’académie de Nice, Animath, la Région Sud et Terra Numerica ont fait découvrir à une quarantaine de lycéennes et lycéens de l’académie de Nice les mathématiques autrement pendant 4 jours dans le cadre du stage MathC2+ du mardi 17 juin au vendredi 20 juin 2025.
+          - Pour toute question, merci d’écrire à [mediation-sam@inria.fr](mailto:mediation-sam@inria.fr).
+        images:
+          - src: /images/internship-mathc2.jpg
+            alt: 'Affiche du stage MathC2+ : « Décode les maths et programme ton avenir »'
+        videos:
+          - id: rLj5I1Gu1uI
+            title: Algorithme grandeur nature pour le problème de l’arbre couvrant de poids minimal
+          - id: PCcEUpba628
+            title: Préparation du stage MathC2+
+  year9Internships:
+    eyebrow: Stages de troisième
+    title: 'Stages de troisième : plongez au cœur des sciences du numérique'
+    intro: Pour l’année scolaire 2026-2027, trois sessions de stages d’une semaine sont proposées aux élèves de troisième, avec une offre Terra Numerica x Inria pour les sessions de décembre 2026.
+    sections:
+      - title: Décembre 2026
+        items:
+          - Du lundi 14 au vendredi 18 décembre 2026 à [Terra Numerica Sophia](/venues/) (Complet)
+          - Du lundi 14 au vendredi 18 décembre 2026 au [centre Inria d’Université Côte d’Azur](https://www.inria.fr/fr/centre-inria-universite-cote-azur) (Complet)
+      - title: Février 2027
+        items:
+          - Du lundi 15 au vendredi 19 février 2027 à [Terra Numerica Sophia](/venues/)
+      - title: Horaires du stage
+        items:
+          - 'Lundi, mardi, jeudi et vendredi : 9 h-16 h'
+          - 'Mercredi : 9 h-12 h'
+      - title: Au programme du stage
+        paragraphs:
+          - 'Pendant une semaine, les stagiaires partent à la découverte de différents domaines de la recherche en sciences du numérique et de ses fondements mathématiques et informatiques :'
+        items:
+          - Robotique
+          - Géométrie et vision
+          - Intelligence artificielle
+          - Informatique pour la biologie
+          - Fonctionnement d’un ordinateur
+          - Algorithmes et applications
+          - Réseaux
+          - Recherche en informatique théorique…
+      - paragraphs:
+          - 'L’occasion également de découvrir plusieurs acteurs de la recherche et de l’enseignement supérieur de Sophia Antipolis : [Terra Numerica](/), le [centre Inria d’Université Côte d’Azur](https://www.inria.fr/fr/centre-inria-universite-cote-azur), le [Laboratoire d’Informatique, Signaux et Systèmes de Sophia Antipolis](https://univ-cotedazur.fr/laboratoires/laboratoire-dinformatique-signaux-et-syste%CC%80mes-de-sophia-antipolis-i3s) et [Polytech Nice Sophia](https://polytech.univ-cotedazur.fr/).'
+      - title: Comment candidater
+        paragraphs:
+          - Pour candidater, il suffit d’envoyer un curriculum vitæ et une lettre de motivation d’une page maximum, en indiquant la ou les sessions souhaitées, à [stages-troisieme@terra-numerica.org](mailto:stages-troisieme@terra-numerica.org).
+          - 'Date limite de candidature : dimanche 18 octobre 2026.'
+          - Les réponses seront envoyées au plus tard au cours de la première semaine de novembre 2026.
+        videos:
+          - id: 8kyvJNXcxEA
+            title: Les stages de troisième à Terra Numerica
