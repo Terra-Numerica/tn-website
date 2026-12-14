@@ -117,20 +117,36 @@ du site (`/…`), un fichier (`/documents/…`) ou une adresse web (`https://…
   aux visiteurs. L’adresse reste dans le fichier mais n’est plus proposée.
 - Article sans `url` : la page indique que le lien n’est pas disponible.
 
+## Documents à télécharger (`content/documents.yml`)
+
+La liste des documents que les rédacteurs peuvent ajouter. Elle n’est affichée sur aucune page : un
+document se publie d’abord ici, puis son adresse (`/documents/nom-du-fichier.pdf`) se recopie dans un
+lien, par exemple un bouton d’une page de ressources.
+
+La construction du site échoue si un contenu renvoie vers un fichier absent de `public/documents/`
+ou de `public/newsletters/`.
+
 ## Où ranger les fichiers
 
 | Dossier | Intitulé dans « Ressources » | Ce qu'il contient | Ce qu'il ne doit pas contenir |
 |---|---|---|---|
 | `public/newsletters/` | « Lettres » | Les lettres Terra Numerica, et elles seules : un PDF par parution, nommé par date (`2026-11.pdf`) | Les pièces jointes ou documents cités par une lettre |
-| `public/documents/` | « Ressources globales » | Les autres documents à télécharger (livret, manuel, pièce liée à une page), nommés `année-sujet.pdf`, sans espaces ni accents | Les lettres |
+| `public/documents/` | « Ressources globales » | Les autres documents à télécharger (livret, manuel, pièce liée à une page), nommés `année-sujet.pdf` | Les lettres |
 | `public/brand/` | absent de l'éditeur | Les logos et éléments de la charte, gérés par l'équipe technique | |
 
 « Toutes les ressources » réunit les deux premiers dossiers.
 
 - **Ajouter une lettre** : depuis la rubrique « La lettre Terra Numerica », champ « Fichier PDF ». Le
   fichier est alors proposé à la relecture avec le reste de la lettre.
-- **Ajouter un document** : la page « Ressources » de l'éditeur commite directement sur `main`, ce que
-  la protection de la branche refuse aux rédacteurs. Demander à l'équipe technique.
+- **Ajouter un document** : depuis la rubrique « Documents à télécharger », pour la même raison. La
+  page « Ressources » de l'éditeur commite directement sur `main`, ce que la protection de la branche
+  refuse aux rédacteurs.
+- **Noms** : en minuscules, sans espaces ni accents. L'éditeur renomme de lui-même un fichier envoyé
+  (`Programme été.pdf` devient `programme-ete.pdf`) ; un nom mal formé ajouté autrement fait échouer la
+  construction du site.
+- **Retirer un fichier** d'un champ ou d'une liste ne le supprime pas : il reste dans le dossier, en
+  ligne. Seule l'équipe technique peut le supprimer ; la construction du site signale, sans échouer,
+  les fichiers de `public/documents/` qu'aucun contenu ne cite. De plus, renvoyer le même PDF sous un autre nom peut faire reprendre l'ancien fichier.
 - **Ne pas renommer ni supprimer un fichier publié** : des lettres, des courriels ou d'autres sites
   peuvent y renvoyer.
 - **Poids** : 10 Mo au plus par fichier, sinon la construction du site échoue (commande de compression

@@ -22,6 +22,16 @@ output:
 media_folder: public/documents
 public_folder: /documents
 
+# Uploaded files are renamed so that their address can be written in a link:
+# lower case, no accents, hyphens instead of spaces.
+slug:
+  encoding: ascii
+  clean_accents: true
+media_libraries:
+  default:
+    config:
+      slugify_filename: true
+
 # Other folders of the asset library (besides the one above).
 asset_collections:
   - name: newsletters
@@ -33,6 +43,24 @@ collections:
   - name: content
     label: Contenu du site
     files:
+      - name: documents
+        label: Documents à télécharger
+        file: content/documents.yml
+        fields:
+          - name: documents
+            label: Documents
+            label_singular: document
+            widget: list
+            add_to_top: true
+            summary: "{{fields.title}} · {{fields.file}}"
+            fields:
+              - { name: title, label: Titre, widget: string }
+              - name: file
+                label: Fichier PDF
+                widget: file
+                accept: application/pdf
+                hint: "10 Mo au plus, nommé année-sujet.pdf. Son adresse, à recopier dans un lien : /documents/nom-du-fichier.pdf"
+
       - name: faq
         label: Questions fréquentes
         file: content/faq.yml
