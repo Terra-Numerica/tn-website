@@ -48,6 +48,7 @@ export const { site } = load(
       tagline: text,
       email,
       address: object({ place: text, street: text, city: text, region: text, mapsUrl: url }),
+      /** Signup form made with Brevo, embedded on the newsletter page. */
       newsletterFormUrl: embed,
       portalUrl: url,
       gamesUrl: url,

@@ -39,7 +39,7 @@ Les données modifiables sans connaître le code sont des fichiers YAML dans `co
 - **Ajouter un champ** : le déclarer dans le schéma du module `src/content/*.ts` correspondant, puis l'utiliser dans la page.
 - **Clés techniques** : certains champs relient les données au code (`id` des publics de l'accueil, `id` des domaines de la rosette). Leurs valeurs autorisées sont déclarées dans `src/content/*.ts` (`audienceIds`, `domainIds`) : une valeur modifiée fait échouer le build, et le CMS les affiche en lecture seule.
 - **Contenus intégrés depuis un autre site** (reportages, cartes) : le site d'origine doit être autorisé dans la CSP ; la validation refuse les autres (liste : `src/lib/embed-origins.json`, synchronisée avec la CSP et vérifiée en CI). Voir `docs/content-maintenance.md`.
-- **Style YAML** : guillemets simples, celui qu'écrit le CMS, pour que ses modifications produisent des diffs minimaux.
+- **Style YAML** : guillemets simples, celui qu'écrit le CMS, pour que ses modifications produisent des diffs minimaux. Pas de commentaires ni de lignes vides dans ces fichiers : le CMS les supprime à l’enregistrement.
 
 ### Éditeur de contenu (Sveltia CMS)
 
