@@ -119,9 +119,9 @@ du site (`/…`), un fichier (`/documents/…`) ou une adresse web (`https://…
 
 ## Documents à télécharger (`content/documents.yml`)
 
-La liste des documents que les rédacteurs peuvent ajouter. Elle n’est affichée sur aucune page : un
-document se publie d’abord ici, puis son adresse (`/documents/nom-du-fichier.pdf`) se recopie dans un
-lien, par exemple un bouton d’une page de ressources.
+La liste des documents disponibles et de leur adresse. Elle n’est affichée sur aucune page : on y
+recopie l’adresse (`/documents/nom-du-fichier.pdf`) à placer dans un lien, par exemple un bouton
+d’une page de ressources.
 
 La construction du site échoue si un contenu renvoie vers un fichier absent de `public/documents/`
 ou de `public/newsletters/`.
@@ -136,17 +136,19 @@ ou de `public/newsletters/`.
 
 « Toutes les ressources » réunit les deux premiers dossiers.
 
-- **Ajouter une lettre** : depuis la rubrique « La lettre Terra Numerica », champ « Fichier PDF ». Le
-  fichier est alors proposé à la relecture avec le reste de la lettre.
-- **Ajouter un document** : depuis la rubrique « Documents à télécharger », pour la même raison. La
-  page « Ressources » de l'éditeur commite directement sur `main`, ce que la protection de la branche
-  refuse aux rédacteurs.
-- **Noms** : en minuscules, sans espaces ni accents. L'éditeur renomme de lui-même un fichier envoyé
-  (`Programme été.pdf` devient `programme-ete.pdf`) ; un nom mal formé ajouté autrement fait échouer la
-  construction du site.
+- **Les rédacteurs n'envoient pas de fichier** : le dépôt est public, un fichier choisi par erreur
+  serait visible de tous dès l'enregistrement, sans moyen simple de l'effacer. Ils transmettent le
+  PDF à l'équipe technique par un canal privé (courriel, par exemple).
+- **Ajouter un fichier** (équipe technique) : vérifier que c'est le bon, le compresser au besoin, puis
+  l'ajouter au dossier voulu par une PR. Pour une lettre ou un document, le rédacteur saisit ensuite
+  son adresse dans l'éditeur ; la construction du site échoue tant que le fichier n'y est pas.
+- **Ne pas utiliser la page « Ressources »** de l'éditeur pour envoyer un fichier : elle commite
+  directement sur `main`, sans relecture (la protection de la branche le refuse aux rédacteurs, mais
+  pas forcément à un administrateur).
+- **Noms** : en minuscules, sans espaces ni accents, sinon la construction du site échoue.
 - **Retirer un fichier** d'un champ ou d'une liste ne le supprime pas : il reste dans le dossier, en
-  ligne. Seule l'équipe technique peut le supprimer ; la construction du site signale, sans échouer,
-  les fichiers de `public/documents/` qu'aucun contenu ne cite. De plus, renvoyer le même PDF sous un autre nom peut faire reprendre l'ancien fichier.
+  ligne. La construction du site signale, sans échouer, les fichiers de `public/documents/` qu'aucun
+  contenu ne cite.
 - **Ne pas renommer ni supprimer un fichier publié** : des lettres, des courriels ou d'autres sites
   peuvent y renvoyer.
 - **Poids** : 10 Mo au plus par fichier, sinon la construction du site échoue (commande de compression

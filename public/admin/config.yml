@@ -19,6 +19,9 @@ publish_mode: editorial_workflow
 output:
   omit_empty_optional_fields: true
 
+# No file field in the forms: the repository is public, so a file picked by
+# mistake would be published as soon as it is saved. The technical team adds the
+# files; the forms only take their address.
 media_folder: public/documents
 public_folder: /documents
 
@@ -56,10 +59,10 @@ collections:
             fields:
               - { name: title, label: Titre, widget: string }
               - name: file
-                label: Fichier PDF
-                widget: file
-                accept: application/pdf
-                hint: "10 Mo au plus, nommé année-sujet.pdf. Son adresse, à recopier dans un lien : /documents/nom-du-fichier.pdf"
+                label: Adresse du fichier PDF
+                widget: string
+                pattern: ['^/documents/[a-z0-9._/-]+\.pdf$', "Adresse du type /documents/nom-du-fichier.pdf"]
+                hint: "Ne pas envoyer le fichier ici : le transmettre à l’équipe technique, qui l’ajoute au site"
 
       - name: faq
         label: Questions fréquentes
@@ -237,12 +240,10 @@ collections:
             fields:
               - { name: label, label: Date affichée, widget: string, hint: "Ex. : Novembre 2026" }
               - name: file
-                label: Fichier PDF
-                widget: file
-                accept: application/pdf
-                media_folder: /public/newsletters
-                public_folder: /newsletters
-                hint: "PDF compressé (10 Mo au plus), nommé par date : 2026-11.pdf"
+                label: Adresse du fichier PDF
+                widget: string
+                pattern: ['^/newsletters/[a-z0-9._-]+\.pdf$', "Adresse du type /newsletters/2026-11.pdf"]
+                hint: "/newsletters/ suivi de la date (2026-11.pdf). Transmettre le PDF à l’équipe technique, qui l’ajoute au site"
 
       - name: pages
         label: Pages de ressources et d’événements
