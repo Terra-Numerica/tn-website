@@ -75,7 +75,7 @@ export default function Offers() {
           </FeatureCard>
           <FeatureCard Icon={Hammer} title="Le Trophée des Makers du numérique" kicker="Avec Telecom Valley · sponsor Orange" delay={0.08}>
             Chaque année, des équipes fabriquent l’atelier de médiation de demain.{" "}
-            <a className={effects.accentLink} href="https://terra-numerica.org/trophees-des-makers-du-numerique/" target="_blank" rel="noopener noreferrer">En savoir plus</a>
+            <Link className={effects.accentLink} href="/resources/makers-trophy">En savoir plus</Link>
           </FeatureCard>
         </div>
       </Section>

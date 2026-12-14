@@ -1,0 +1,116 @@
+# Simple pages taken over from the former website. In paragraphs and list items,
+# a link is written [text](https://… or /page).
+pages:
+  galejadeManual:
+    eyebrow: Ressources ludiques
+    title: Manuel Galéjade
+    intro: S’initier aux mathématiques et à l’informatique en jouant avec les graphes. Volume I de la collection Terra Numerica.
+    actions:
+      - label: Télécharger le manuel (version 2025)
+        href: https://hal.science/hal-03787593
+      - label: Le consulter sur Épi-revel
+        href: https://epi-revel.univ-cotedazur.fr/publication/item/100528
+    video:
+      id: NDYDFO8cgpY
+      title: Le manuel Galéjade
+    sections:
+      - title: Le manuel
+        paragraphs:
+          - Ce manuel recense les ateliers Galéjade (issus des groupes de travail Terra Numerica Algorithmes et Jeux), les résultats mathématiques et les algorithmes qui les sous-tendent. Différentes manières de présenter les ateliers, notamment en variant les supports, sont évoquées pour trouver des solutions ainsi que des manières de les présenter.
+          - Il s’adresse à toutes les personnes (enseignants, médiateurs scientifiques, animateurs, parents, etc.) souhaitant proposer à leur public, aux enfants comme aux adultes, des activités ludiques permettant d’acquérir des compétences essentielles en mathématiques et informatique.
+          - Ce document a été réalisé par des membres du collectif Terra Numerica et est signé, comme pour les autres volumes à venir, Rose Desvents.
+      - title: Sans (presque) aucun calcul
+        paragraphs:
+          - Les mathématiques étant malheureusement trop souvent réduites au calcul dans l’imaginaire collectif, nous avons délibérément décidé de présenter des activités qui ne requièrent pas (ou très peu) de calculs. L’idée est d’insister sur le fait que les mathématiques ne sont pas le calcul et que les techniques calculatoires ne sont qu’un outil, bien loin d’être toujours nécessaire.
+          - Ainsi, les activités décrites dans ce document ont pour but de développer toutes les compétences mathématiques, telles que décrites au Bulletin officiel de l’éducation nationale du 30 juillet 2020, hormis Calculer, à savoir Chercher, Modéliser, Représenter, Raisonner et Communiquer.
+      - title: Graphes et algorithmes
+        paragraphs:
+          - Les activités de ce manuel permettent aussi de se familiariser avec les notions de graphes et d’algorithmes qui sont au cœur de l’informatique. Tout en renforçant le développement des cinq compétences mathématiques globales, cela permet également d’aborder les capacités d’abstraction et le raisonnement logique.
+          - Les graphes sont en effet un excellent concept d’introduction aux mathématiques et à l’informatique. Tout en étant une abstraction, ils ont une représentation graphique qui permet de les manipuler concrètement. De plus, ils permettent de modéliser un très grand nombre de situations de la vie courante.
+          - 'Enfin, il est un point important que nous tenons à mettre en évidence dans ce manuel : la grande multiplicité aussi bien des représentations et des problèmes modélisés que des solutions et des méthodes pour arriver à une solution.'
+      - title: Un document évolutif
+        paragraphs:
+          - Ce document est évolutif et est une graine dans un travail collaboratif plus vaste. Nous espérons de nombreux retours des lecteurs et utilisateurs de ce manuel afin de l’améliorer ([cspt@terra-numerica.org](mailto:cspt@terra-numerica.org)), et qu’il se verra complété par de nombreuses fiches pédagogiques expliquant comment mettre en œuvre l’ensemble des jeux dans différents contextes, avec des retours d’expérience détaillant ce qui a et ce qui n’a pas fonctionné.
+          - Le [portail des ressources Terra Numerica](https://portail.terra-numerica.org/) permet d’initier cette co-construction.
+
+  scienceTourBooklet:
+    eyebrow: Ressources ludiques
+    title: Livret d’activités du Science Tour
+    intro: 60 pages et 40 fiches d’activités, à destination des médiateurs, des enseignants et des citoyens.
+    actions:
+      - label: Télécharger le livret (PDF)
+        href: /documents/2025-science-tour-booklet.pdf
+    video:
+      id: Cx0ehYmd6gg
+      title: Le Science Tour Terra Numerica
+    sections:
+      - paragraphs:
+          - Dans le cadre du Science Tour Terra Numerica, un livret d’activités a été publié le 1er juillet 2025 par ses deux porteurs, [Les Petits Débrouillards PACA](https://lespetitsdebrouillardspaca.org/) et Terra Numerica, ainsi que par dix partenaires du projet.
+          - Il est construit à partir de quarante ateliers proposés lors des événements réalisés au sein de dix territoires de trois départements.
+
+  makersTrophy:
+    eyebrow: Avec Telecom Valley · sponsor Orange
+    title: Trophée des Makers du numérique
+    intro: Construire collectivement les ateliers de médiation scientifique de demain.
+    video:
+      id: pcTto2C3eEA
+      title: Le Trophée des Makers du numérique
+    sections:
+      - title: Le trophée
+        paragraphs:
+          - Le Trophée des Makers du numérique, porté par Telecom Valley et Terra Numerica, est une initiative ambitieuse pour nos territoires, visant à construire collectivement les ateliers de médiation scientifique de demain qui susciteront les envies d’apprentissage et les vocations scientifiques chez les filles et les garçons. En participant à ce projet, vous contribuez à façonner l’avenir de l’éducation au numérique et à stimuler le développement de compétences numériques essentielles pour aujourd’hui et demain !
+          - Chaque année, les équipes ont pour mission de fabriquer un atelier de médiation en sciences du numérique, soit avec un des sujets proposés, soit en proposant leur propre atelier dans les thèmes demandés. Pour cela, chaque équipe (de 3 à 5 personnes) peut profiter des compétences et des machines du SoFAB (ainsi que d’un budget de matières premières) et de l’expertise de Terra Numerica (sciences, pédagogie). Des formations (modélisation 3D, utilisation des machines, etc.) sont également proposées. Orange est partenaire et sponsor depuis 2024.
+      - title: Les sites concernés
+        items:
+          - 'Terra Numerica Sophia : lieu totem pour la diffusion de la culture des sciences du numérique dans notre région. Ce lieu accueille les ateliers co-construits et déployés, partagés au quotidien avec le plus grand nombre (scolaires, enseignants, grand public, entreprises, collectivités, etc.).'
+          - 'SoFAB par Telecom Valley : lieu de fabrication high-tech et de partage du savoir propice à l’apprentissage, à l’innovation et à la créativité. SoFAB encourage, entre autres, la collaboration et la création de communautés autour de la fabrication numérique.'
+      - title: Les thèmes scientifiques
+        paragraphs:
+          - 'De manière non exhaustive, les thèmes abordés pourront être les suivants :'
+        items:
+          - 'Intelligence artificielle (dont IA générative), véhicules autonomes : par exemple, expliquer le processus de prise de décision d’un véhicule autonome, ou le fonctionnement de ChatGPT'
+          - Quantique
+          - 'Numérique et environnement : par exemple, expliquer comment le réseau électrique est programmé et géré en temps réel pour répondre à une demande qui varie au cours du temps'
+          - Art et science
+          - 'Santé et médecine : par exemple, expliquer comment l’IA arrive à détecter un cancer à partir d’imagerie médicale'
+          - 'Crypto (dont blockchain) : par exemple, expliquer comment fonctionnent les algorithmes de blockchain'
+          - Réalité virtuelle
+          - Robotique
+          - Citoyenneté numérique
+          - 'Architecture des ordinateurs : construction d’une machine de Turing, macro-processeur…'
+          - 'Géométrie : ateliers sur aire et périmètre, formes à largeur constante, conchoïde'
+
+  nsiWeekMarseille:
+    eyebrow: Événement · du 11 au 15 janvier 2027
+    title: Semaine Numérique et Sciences Informatiques de Marseille – Région Sud
+    intro: Au lycée polyvalent Jean Perrin, pour la 2e année.
+    actions:
+      - label: S’inscrire (gratuit)
+        href: https://amuform.univ-amu.fr/inscription-semaine-nsi-2027-a-marseille
+    video:
+      id: kLBC6mVaR3A
+      title: La Semaine Numérique et Sciences Informatiques de Marseille
+    sections:
+      - paragraphs:
+          - Pour la 2e année, un événement exceptionnel de diffusion de la culture des sciences du numérique se déroulera à Marseille du 11 au 15 janvier 2027 au sein du lycée polyvalent Jean Perrin. Cette semaine permettra de découvrir les sciences du numérique (de ses fondements aux applications, usages et enjeux), de mettre en œuvre la démarche scientifique, de replacer les sciences dans le contexte sociétal et de développer l’esprit critique.
+          - Elle est organisée par l’IRES (Institut de Recherche pour l’Enseignement des Sciences de la faculté des Sciences d’Aix-Marseille Université), Terra Numerica (fondation CNRS, Inria, Université Côte d’Azur), le LIS (Laboratoire d’Informatique et des Systèmes) et l’I2M (Institut de Mathématiques de Marseille), avec le soutien du rectorat de l’académie d’Aix-Marseille et du lycée polyvalent Jean Perrin.
+      - title: Objectifs de l’événement
+        items:
+          - Participer à la diffusion de la culture scientifique
+          - Promouvoir la méthode scientifique et développer l’esprit scientifique
+          - Lutter contre la désaffection des élèves pour les filières scientifiques
+          - Sensibiliser les filles aux carrières scientifiques
+          - Agir pour une plus grande mixité dans les filières scientifiques et techniques
+          - Implanter le savoir-faire de Terra Numerica au sein de la faculté des sciences, en dupliquant certaines de leurs installations et en formant les doctorants
+      - title: 'Lundi 11 et mardi 12 janvier, primaires : expérimenter le numérique sans écran'
+        paragraphs:
+          - 'Deux classes sont accueillies le matin (9 h-11 h) et deux classes l’après-midi (14 h-16 h), avec des ateliers sans ordinateur et sans écran : [Devin binaire](https://portail.terra-numerica.org/res/rsrc/815), [Réseau de tri](https://portail.terra-numerica.org/res/rsrc/842), Coloration ([introduction](https://portail.terra-numerica.org/res/rsrc/799) et [grandeur nature](https://portail.terra-numerica.org/res/rsrc/937)), Pixel art, jeux combinatoires ([tour butée](https://portail.terra-numerica.org/res/rsrc/938), [tablette de chocolat](https://portail.terra-numerica.org/res/rsrc/803)).'
+      - title: 'Mercredi 13 janvier, matin : les fondements du numérique et l’intelligence artificielle'
+        paragraphs:
+          - 'Les classes du lycée Jean Perrin expérimentent les ateliers ludiques : [Crêpier psychorigide](https://portail.terra-numerica.org/res/rsrc/785) / [Tour de Hanoï](https://portail.terra-numerica.org/res/rsrc/880), [Réseau de tri](https://portail.terra-numerica.org/res/rsrc/842), jeux combinatoires ([tour butée](https://portail.terra-numerica.org/res/rsrc/938), [roi buté](https://portail.terra-numerica.org/res/rsrc/939)), Chifoumi IA, [Machine IA](https://portail.terra-numerica.org/res/rsrc/822), [Devin binaire](https://portail.terra-numerica.org/res/rsrc/815).'
+      - title: 'Mercredi 13 janvier, après-midi : expérimenter le numérique en jouant'
+        paragraphs:
+          - Accueil de groupes de centres de loisirs autour d’ateliers ludiques.
+      - title: 'Jeudi 14 et vendredi 15 janvier, collèges et lycées : les fondements du numérique et l’intelligence artificielle'
+        paragraphs:
+          - 'Deux classes sont accueillies le matin (9 h-11 h) et deux classes l’après-midi (14 h-16 h), avec un parcours mettant en lumière les fondements et les applications du numérique et de l’IA de manière ludique : [Crêpier psychorigide](https://portail.terra-numerica.org/res/rsrc/785) / [Tour de Hanoï](https://portail.terra-numerica.org/res/rsrc/880), [Réseau de tri](https://portail.terra-numerica.org/res/rsrc/842), jeux combinatoires ([tour butée](https://portail.terra-numerica.org/res/rsrc/938), [roi buté](https://portail.terra-numerica.org/res/rsrc/939)), Chifoumi IA, [Machine IA](https://portail.terra-numerica.org/res/rsrc/822), [Devin binaire](https://portail.terra-numerica.org/res/rsrc/815).'

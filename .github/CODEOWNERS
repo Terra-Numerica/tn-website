@@ -7,6 +7,7 @@
 # Editorial data belongs to the content validators...
 /content/         @Terra-Numerica/validators
 /public/newsletters/  @Terra-Numerica/validators
+/public/documents/    @Terra-Numerica/validators
 
 # ...except the files tied to the site structure or awaiting an API.
 /content/navigation.yml  @Terra-Numerica/devs

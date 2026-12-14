@@ -1,5 +1,5 @@
 // Fails the build when a file of public/ is too heavy for the repository, listed
-// or not, or when a newsletter of content/archives/letters.yml is missing (see
+// or not, or when a file named by the content is missing (see
 // docs/content-maintenance.md).
 
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
@@ -21,6 +21,11 @@ for (const folder of FOLDERS.filter((name) => existsSync(name))) {
 
 for (const { label, file } of parse(readFileSync("content/archives/letters.yml", "utf8")).letters) {
   if (!existsSync(path.join("public", file))) errors.push(`content/archives/letters.yml, ${label}: no file public${file}`);
+}
+
+// Documents linked by the pages.
+for (const [address] of readFileSync("content/pages.yml", "utf8").matchAll(/\/documents\/[^\s)'"]+/g)) {
+  if (!existsSync(path.join("public", address))) errors.push(`content/pages.yml: no file public${address}`);
 }
 
 if (errors.length) {

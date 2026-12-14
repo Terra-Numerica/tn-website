@@ -32,7 +32,7 @@ export function Button({
   );
   if (isExternal)
     return (
-      <a href={href} className={cls} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      <a href={href} className={cls} {...(href.startsWith("http") || href.endsWith(".pdf") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
         {inner}
       </a>
     );

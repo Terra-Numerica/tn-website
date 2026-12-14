@@ -19,8 +19,8 @@ publish_mode: editorial_workflow
 output:
   omit_empty_optional_fields: true
 
-media_folder: public/uploads
-public_folder: /uploads
+media_folder: public/documents
+public_folder: /documents
 
 collections:
   - name: content
@@ -174,3 +174,59 @@ collections:
                 media_folder: /public/newsletters
                 public_folder: /newsletters
                 hint: "PDF compressé (10 Mo au plus), nommé par date : 2026-11.pdf"
+
+      - name: pages
+        label: Pages de ressources et d’événements
+        file: content/pages.yml
+        fields:
+          - name: pages
+            label: Pages
+            widget: object
+            fields:
+              - &page
+                name: galejadeManual
+                label: Manuel Galéjade
+                widget: object
+                collapsed: true
+                fields:
+                  - { name: eyebrow, label: Surtitre, widget: string }
+                  - { name: title, label: Titre, widget: string }
+                  - { name: intro, label: Introduction, widget: text }
+                  - name: actions
+                    label: Boutons
+                    label_singular: bouton
+                    widget: list
+                    required: false
+                    fields:
+                      - { name: label, label: Texte du bouton, widget: string }
+                      - { name: href, label: Lien, widget: string, hint: "Page du site (/…), fichier (/documents/…) ou adresse web" }
+                  - name: video
+                    label: Vidéo YouTube
+                    widget: object
+                    required: false
+                    fields:
+                      - { name: id, label: Identifiant YouTube, widget: string }
+                      - { name: title, label: Titre de la vidéo, widget: string }
+                  - name: sections
+                    label: Sections
+                    label_singular: section
+                    widget: list
+                    summary: "{{fields.title}}"
+                    fields:
+                      - { name: title, label: Titre, widget: string, required: false }
+                      - name: paragraphs
+                        label: Paragraphes
+                        label_singular: paragraphe
+                        widget: list
+                        required: false
+                        hint: "Un lien s’écrit [texte](https://…)"
+                        field: { name: paragraph, label: Paragraphe, widget: text }
+                      - name: items
+                        label: Liste à puces
+                        label_singular: élément
+                        widget: list
+                        required: false
+                        field: { name: item, label: Élément, widget: text }
+              - { <<: *page, name: scienceTourBooklet, label: Livret du Science Tour }
+              - { <<: *page, name: makersTrophy, label: Trophée des Makers }
+              - { <<: *page, name: nsiWeekMarseille, label: Semaine NSI de Marseille }
