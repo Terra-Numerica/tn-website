@@ -584,4 +584,3 @@ function fileType(label: string): Icon {
 }
 
 export const FilePdf = fileType("PDF");
-export const FileHtml = fileType("HTML");

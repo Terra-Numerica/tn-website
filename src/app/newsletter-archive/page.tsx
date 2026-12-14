@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { FileHtml, FilePdf } from "@/components/icons";
+import { FilePdf } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { NewsletterSignup } from "@/components/NewsletterSignup";
 import { RowArrow, RowCard, Section } from "@/components/ui/Cards";
@@ -38,13 +38,10 @@ export default function NewsletterArchive() {
         <div className={styles.letters}>
           {letterArchive.map((l, i) => {
             const latest = i === 0;
-            const pdf = l.url.endsWith(".pdf");
-            const formatName = pdf ? "Document PDF" : "Page web (HTML)";
-            const FormatIcon = pdf ? FilePdf : FileHtml;
             return (
-              <RowCard key={l.url} href={l.url} highlight={latest} smallRadius>
-                <span className={cx(styles.letterIcon, latest && styles.latestIcon)} role="img" aria-label={formatName} title={formatName}>
-                  <FormatIcon className={styles.letterIconSvg} />
+              <RowCard key={l.file} href={l.file} highlight={latest} smallRadius>
+                <span className={cx(styles.letterIcon, latest && styles.latestIcon)} role="img" aria-label="Document PDF" title="Document PDF">
+                  <FilePdf className={styles.letterIconSvg} />
                 </span>
                 <span className={styles.letterText}>
                   <span className={cx(styles.letterTitle, latest && styles.latestTitle)}>{l.label}</span>

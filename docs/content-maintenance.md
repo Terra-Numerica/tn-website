@@ -78,3 +78,25 @@ Pour une image hébergée ailleurs, c'est la directive `img-src` ; pour une requ
 n'y faisant appel aujourd'hui).
 
 Une fois la modification publiée, vérifier que le contenu s'affiche dans la page en ligne.
+
+## La lettre Terra Numerica
+
+Les lettres sont des PDF du dépôt (`public/newsletters/`), listés de la plus récente à la plus
+ancienne dans `content/archives/letters.yml`. La première de la liste est signalée comme la
+dernière parue.
+
+Un PDF sorti d'un logiciel de mise en page peut peser des centaines de Mo (photos en pleine
+résolution). Il faut le **compresser avant de l'ajouter**, avec Ghostscript :
+
+```sh
+gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook -dNOPAUSE -dQUIET -dBATCH \
+  -sOutputFile="2026-11.pdf" "original.pdf"
+```
+
+La construction du site échoue si une lettre listée est absente, ou si un fichier de
+`public/newsletters/` ou de `public/documents/` dépasse 10 Mo, qu'il soit listé ou non
+(`tools/check-files.mjs`). Ne pas fusionner en forçant ce contrôle.
+
+Git garde la trace de chaque version d'un fichier : ne pas y enregistrer un original non
+compressé, même pour le remplacer ensuite. Si cela arrive dans une PR, la fusionner en
+*squash*, pour que l'original n'entre pas dans l'historique de `main`.
