@@ -22,6 +22,13 @@ output:
 media_folder: public/documents
 public_folder: /documents
 
+# Other folders of the asset library (besides the one above).
+asset_collections:
+  - name: newsletters
+    label: Lettres
+    media_folder: /public/newsletters
+    public_folder: /newsletters
+
 collections:
   - name: content
     label: Contenu du site

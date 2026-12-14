@@ -116,3 +116,23 @@ du site (`/…`), un fichier (`/documents/…`) ou une adresse web (`https://…
 - Article retiré par son éditeur : le garder, et renseigner `unavailable` avec le message affiché
   aux visiteurs. L’adresse reste dans le fichier mais n’est plus proposée.
 - Article sans `url` : la page indique que le lien n’est pas disponible.
+
+## Où ranger les fichiers
+
+| Dossier | Intitulé dans « Ressources » | Ce qu'il contient | Ce qu'il ne doit pas contenir |
+|---|---|---|---|
+| `public/newsletters/` | « Lettres » | Les lettres Terra Numerica, et elles seules : un PDF par parution, nommé par date (`2026-11.pdf`) | Les pièces jointes ou documents cités par une lettre |
+| `public/documents/` | « Ressources globales » | Les autres documents à télécharger (livret, manuel, pièce liée à une page), nommés `année-sujet.pdf`, sans espaces ni accents | Les lettres |
+| `public/brand/` | absent de l'éditeur | Les logos et éléments de la charte, gérés par l'équipe technique | |
+
+« Toutes les ressources » réunit les deux premiers dossiers.
+
+- **Ajouter une lettre** : depuis la rubrique « La lettre Terra Numerica », champ « Fichier PDF ». Le
+  fichier est alors proposé à la relecture avec le reste de la lettre.
+- **Ajouter un document** : la page « Ressources » de l'éditeur commite directement sur `main`, ce que
+  la protection de la branche refuse aux rédacteurs. Demander à l'équipe technique.
+- **Ne pas renommer ni supprimer un fichier publié** : des lettres, des courriels ou d'autres sites
+  peuvent y renvoyer.
+- **Poids** : 10 Mo au plus par fichier, sinon la construction du site échoue (commande de compression
+  ci-dessus, section « La lettre Terra Numerica »).
+- **Public** : tout fichier enregistré est visible de tous et reste dans l'historique du dépôt.
