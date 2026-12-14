@@ -14,6 +14,9 @@ export const metadata: Metadata = {
   description: "La revue de presse de Terra Numerica, de 2018 à aujourd’hui.",
 };
 
+// Shown for an article whose address is not known.
+const NO_LINK_NOTICE = "Lien vers l’article non disponible";
+
 export default function Press() {
   return (
     <>
@@ -33,6 +36,7 @@ export default function Press() {
               <ul className={styles.list}>
                 {y.items.map((it) => {
                   const href = it.unavailable ? undefined : it.url;
+                  const notice = it.unavailable ?? (it.url ? undefined : NO_LINK_NOTICE);
                   const body = (
                     <>
                       <Newspaper className={styles.itemIcon} aria-hidden />
@@ -43,7 +47,7 @@ export default function Press() {
                             {it.source}
                             {it.date && ` · ${it.date}`}
                           </span>
-                          {it.unavailable && <span className={styles.itemNotice}>{it.unavailable}</span>}
+                          {notice && <span className={styles.itemNotice}>{notice}</span>}
                         </span>
                       </span>
                       {href && <RowArrow />}
