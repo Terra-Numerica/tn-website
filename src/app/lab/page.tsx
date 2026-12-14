@@ -43,7 +43,7 @@ export default function Lab() {
         </div>
       </Section>
 
-      <Section tone="white">
+      <Section tone="white" id="working-groups">
         <div className={styles.split}>
           <div>
             <SectionHeading eyebrow={`${labGroups.length} groupes de travail`} title="Les groupes de travail actuels" />
@@ -63,7 +63,7 @@ export default function Lab() {
         </div>
       </Section>
 
-      <CtaBand title={<>Un sujet qui vous passionne ? <span className={effects.textGradient}>Créons l’atelier.</span></>}>
+      <CtaBand id="create-workshop" title={<>Un sujet qui vous passionne ? <span className={effects.textGradient}>Créons l’atelier.</span></>}>
         <Button href={`mailto:${site.email}?subject=Groupes%20de%20travail`}>Écrire à l’équipe</Button>
       </CtaBand>
     </>

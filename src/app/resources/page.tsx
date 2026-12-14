@@ -60,7 +60,7 @@ export default function Resources() {
 
       <RosetteSection />
 
-      <CtaBand title={<>Envie de <span className={effects.textGradient}>créer avec nous</span> ?</>} text="Rejoignez un groupe de travail ou proposez votre propre atelier.">
+      <CtaBand id="create-with-us" title={<>Envie de <span className={effects.textGradient}>créer avec nous</span> ?</>} text="Rejoignez un groupe de travail ou proposez votre propre atelier.">
         <Button href="/lab">Le Lab Créativité</Button>
         <Button href="/collective" variant="secondary">Rejoindre le collectif</Button>
       </CtaBand>

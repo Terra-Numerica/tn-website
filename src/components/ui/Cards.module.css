@@ -1,5 +1,6 @@
 /* FeatureCard */
 .featureCard {
+  scroll-margin-top: 6rem;
   position: relative;
   height: 100%;
   overflow: hidden;

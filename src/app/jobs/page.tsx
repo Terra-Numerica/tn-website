@@ -50,7 +50,7 @@ export default function Jobs() {
         </ul>
       </Section>
 
-      <CtaBand title={<>Envie de nous rejoindre ? <span className={effects.textGradient}>Écrivez-nous.</span></>}>
+      <CtaBand id="join" title={<>Envie de nous rejoindre ? <span className={effects.textGradient}>Écrivez-nous.</span></>}>
         <Button href={spontaneous}>Candidature spontanée</Button>
         <Button href="/collective" variant="secondary">Devenir membre bénévole</Button>
       </CtaBand>
