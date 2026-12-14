@@ -155,6 +155,40 @@ collections:
               - { name: source, label: Média, widget: string }
               - { name: date, label: Date, widget: string, hint: "Ex. : Juin 2026" }
 
+      - name: press
+        label: Articles sur Terra Numerica
+        file: content/archives/press.yml
+        fields:
+          - name: years
+            label: Années
+            label_singular: année
+            widget: list
+            add_to_top: true
+            summary: "{{fields.year}}"
+            fields:
+              - { name: year, label: Année, widget: string, hint: "Ex. : 2026" }
+              - name: items
+                label: Articles
+                label_singular: article
+                widget: list
+                add_to_top: true
+                summary: "{{fields.date}} · {{fields.title}}"
+                fields:
+                  - { name: title, label: Titre, widget: string }
+                  - { name: source, label: Média, widget: string }
+                  - { name: date, label: Date, widget: string, hint: "Ex. : décembre 2026" }
+                  - name: url
+                    label: Lien vers l’article
+                    widget: string
+                    required: false
+                    pattern: ['^https?://\S+$', "Adresse web commençant par https://"]
+                    hint: "Sans lien, la page indique « Lien vers l’article non disponible »"
+                  - name: unavailable
+                    label: Article retiré par son éditeur
+                    widget: string
+                    required: false
+                    hint: "Message affiché à la place du lien, ex. : Cet article n’est plus en ligne chez son éditeur"
+
       - name: letters
         label: La lettre Terra Numerica
         file: content/archives/letters.yml
@@ -226,6 +260,7 @@ collections:
                         label_singular: élément
                         widget: list
                         required: false
+                        hint: "Un lien s’écrit [texte](https://…)"
                         field: { name: item, label: Élément, widget: text }
               - { <<: *page, name: scienceTourBooklet, label: Livret du Science Tour }
               - { <<: *page, name: makersTrophy, label: Trophée des Makers }

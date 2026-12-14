@@ -1,5 +1,3 @@
-# Simple pages taken over from the former website. In paragraphs and list items,
-# a link is written [text](https://… or /page).
 pages:
   galejadeManual:
     eyebrow: Ressources ludiques
@@ -32,7 +30,6 @@ pages:
         paragraphs:
           - Ce document est évolutif et est une graine dans un travail collaboratif plus vaste. Nous espérons de nombreux retours des lecteurs et utilisateurs de ce manuel afin de l’améliorer ([cspt@terra-numerica.org](mailto:cspt@terra-numerica.org)), et qu’il se verra complété par de nombreuses fiches pédagogiques expliquant comment mettre en œuvre l’ensemble des jeux dans différents contextes, avec des retours d’expérience détaillant ce qui a et ce qui n’a pas fonctionné.
           - Le [portail des ressources Terra Numerica](https://portail.terra-numerica.org/) permet d’initier cette co-construction.
-
   scienceTourBooklet:
     eyebrow: Ressources ludiques
     title: Livret d’activités du Science Tour
@@ -47,7 +44,6 @@ pages:
       - paragraphs:
           - Dans le cadre du Science Tour Terra Numerica, un livret d’activités a été publié le 1er juillet 2025 par ses deux porteurs, [Les Petits Débrouillards PACA](https://lespetitsdebrouillardspaca.org/) et Terra Numerica, ainsi que par dix partenaires du projet.
           - Il est construit à partir de quarante ateliers proposés lors des événements réalisés au sein de dix territoires de trois départements.
-
   makersTrophy:
     eyebrow: Avec Telecom Valley · sponsor Orange
     title: Trophée des Makers du numérique
@@ -79,7 +75,6 @@ pages:
           - Citoyenneté numérique
           - 'Architecture des ordinateurs : construction d’une machine de Turing, macro-processeur…'
           - 'Géométrie : ateliers sur aire et périmètre, formes à largeur constante, conchoïde'
-
   nsiWeekMarseille:
     eyebrow: Événement · du 11 au 15 janvier 2027
     title: Semaine Numérique et Sciences Informatiques de Marseille – Région Sud

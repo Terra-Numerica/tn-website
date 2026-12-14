@@ -100,3 +100,19 @@ La construction du site échoue si une lettre listée est absente, ou si un fich
 Git garde la trace de chaque version d'un fichier : ne pas y enregistrer un original non
 compressé, même pour le remplacer ensuite. Si cela arrive dans une PR, la fusionner en
 *squash*, pour que l'original n'entre pas dans l'historique de `main`.
+
+## Ce que l’éditeur ne conserve pas
+
+L’éditeur réécrit le fichier entier à l’enregistrement : les commentaires et les lignes vides
+disparaissent. Les explications sont donc ici, ou dans l’aide des champs (`public/admin/config.yml`).
+
+## Pages de texte (`content/pages.yml`)
+
+Dans les paragraphes et les listes, un lien s’écrit `[texte](adresse)`, l’adresse étant une page
+du site (`/…`), un fichier (`/documents/…`) ou une adresse web (`https://…`).
+
+## Articles sur Terra Numerica (`content/archives/press.yml`)
+
+- Article retiré par son éditeur : le garder, et renseigner `unavailable` avec le message affiché
+  aux visiteurs. L’adresse reste dans le fichier mais n’est plus proposée.
+- Article sans `url` : la page indique que le lien n’est pas disponible.
