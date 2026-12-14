@@ -1,5 +1,6 @@
 # Article no longer online: keep the entry and add `unavailable: 'reason shown to
 # visitors'`; its address stays in the file but is no longer linked.
+# An article without `url` is shown as having no link available.
 years:
   - year: '2026'
     items:
