@@ -42,6 +42,7 @@ export default function Project() {
                 <strong className={styles.strong}>Université Côte d’Azur</strong>. Elle regroupe une cinquantaine de{" "}
                 <Link className={effects.accentLink} href="/partners">partenaires et financeurs</Link> comme l’Éducation nationale, ainsi qu’une{" "}
                 <Link className={effects.accentLink} href="/members">centaine de membres contributeurs</Link>.
+                {" "}{typo("La Fondation Terra Numerica, sous l’égide de la Fondation Université Côte d’Azur, a été créée le 29 novembre 2026.")}
               </p>
               <p>
                 Nous développons des <Link className={effects.accentLink} href="/resources">ressources ludiques</Link> qui favorisent la manipulation et
