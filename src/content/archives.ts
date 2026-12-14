@@ -23,7 +23,7 @@ export const videoArchive = load(
   byYear(object({ title: text, date: text, tags: list(text), youtubeId: optional(youtubeId), url: optional(url) })),
 ).years;
 
-/** PDF stored in public/newsletters/; tools/check-letters.mjs checks that it exists. */
+/** PDF stored in public/newsletters/; tools/check-files.mjs checks that it exists. */
 const letterFile = matching(/^\/newsletters\/[^/]+\.pdf$/, "a PDF of the site (/newsletters/….pdf)");
 
 export const letterArchive = load(
