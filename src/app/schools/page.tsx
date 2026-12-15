@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Briefcase, Compass, GraduationCap, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "@/components/icons";
 import { Agenda } from "@/components/Agenda";
 import { PageHero } from "@/components/PageHero";
@@ -71,7 +72,7 @@ export default function Schools() {
               Trois sessions d’une semaine par an (environ 15 élèves), à Terra Numerica Sophia et au centre Inria d’Université Côte d’Azur.
             </p>
             <p className={styles.hours}>Lun., mar., jeu., ven. : 9h–16h · Mer. : 9h–12h</p>
-            <Button href="/candidature-stages-troisieme" variant="outline" className={styles.internshipLink}>Sessions et candidature</Button>
+            <p className={styles.internshipLink}><Link className={effects.accentLink} href="/candidature-stages-troisieme">Sessions et candidature</Link></p>
           </FeatureCard>
           <FeatureCard Icon={Briefcase} kicker="Stage de 2nde · 1 semaine" title="Une semaine sur mesure avec des entreprises" delay={0.08}>
             <p>
@@ -87,7 +88,7 @@ export default function Schools() {
                 ]}
               />
             </div>
-            <Button href="/candidature-stages-seconde" variant="outline" className={styles.internshipLink}>Offres et candidature</Button>
+            <p className={styles.internshipLink}><Link className={effects.accentLink} href="/candidature-stages-seconde">Offres et candidature</Link></p>
           </FeatureCard>
         </div>
         <Reveal className={styles.video}>
