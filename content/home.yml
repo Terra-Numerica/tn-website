@@ -15,7 +15,7 @@ stats:
   - value: 50
     label: partenaires et financeurs engagés
   - value: 100
-    label: 'membres passionnés : chercheurs, profs, médiateurs, salariés et bénévoles'
+    label: 'membres passionnés : chercheurs, enseignants, étudiants, salariés et bénévoles'
 founders:
   - CNRS
   - Inria
