@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Briefcase, Compass, GraduationCap, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "@/components/icons";
+import { Agenda } from "@/components/Agenda";
 import { EventSessions } from "@/components/EventSessions";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
@@ -27,7 +28,7 @@ export default function Schools() {
         title={<>La sortie scolaire dont vos élèves <span className={effects.textGradient}>parleront toute l’année</span></>}
         intro="De la primaire au supérieur, mais aussi pour les centres de loisirs et le périscolaire. Chez nous à Sophia Antipolis, ou directement dans votre établissement."
       >
-        <Button href={`mailto:${site.email}?subject=Visite%20scolaire`}>Réserver une visite</Button>
+        <Button href="#visits">Réserver une visite</Button>
         <Button href="#internships" variant="secondary">Stages de 3e et 2nde</Button>
       </PageHero>
 
@@ -58,7 +59,12 @@ export default function Schools() {
         </Reveal>
       </Section>
 
-      <Section id="internships" tone="white">
+      <Section id="visits" tone="white">
+        <SectionHeading eyebrow="Prochains créneaux" title="Réservez une visite pour votre classe" intro="Chaque créneau indique les groupes encore disponibles. L’inscription se fait en ligne, jusqu’à la date limite." />
+        <Agenda variant="schools" />
+      </Section>
+
+      <Section id="internships">
         <SectionHeading eyebrow="Stages d’observation" title="Une semaine dans les coulisses de la recherche" />
         <div className={styles.internships}>
           <FeatureCard Icon={GraduationCap} kicker="Stage de 3e · 1 semaine" title="Plongez au cœur des sciences du numérique">
@@ -90,7 +96,7 @@ export default function Schools() {
         </Reveal>
       </Section>
 
-      <Section>
+      <Section tone="white">
         <SectionHeading wide eyebrow="Toute l’année" title={<>Nos grands <span className={effects.noBreak}>rendez-vous</span> scolaires</>} />
         <ol className={styles.events}>
           {flagshipEvents.map((e, i) => (

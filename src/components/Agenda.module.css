@@ -203,7 +203,8 @@
 }
 
 /* Same look as the primary Button (ui/Button.module.css). */
-.agenda :global(.tne-event__register) {
+.agenda :global(.tne-event__register),
+.agenda :global(.tne-slot__register) {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
@@ -218,7 +219,8 @@
   transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.agenda :global(.tne-event__register)::after {
+.agenda :global(.tne-event__register)::after,
+.agenda :global(.tne-slot__register)::after {
   --icon: var(--icon-external);
   content: "";
   width: 1rem;
@@ -228,7 +230,8 @@
   transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.agenda :global(.tne-event__register:focus-visible) {
+.agenda :global(.tne-event__register:focus-visible),
+.agenda :global(.tne-slot__register:focus-visible) {
   outline: 2px solid var(--tn-yellow);
   outline-offset: 2px;
 }
@@ -244,7 +247,56 @@
   color: var(--tn-muted);
 }
 
-.agenda :global(.tne-agenda__empty) {
+/* ── Slots of the school events (docs/schools-fragment.md) ── */
+
+.agenda :global(.tne-event__slots) {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.agenda :global(.tne-slot) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  border-radius: 1rem;
+  background-color: var(--tn-paper);
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: var(--tn-muted);
+}
+
+.agenda :global(.tne-slot__when) {
+  font-weight: 600;
+  color: var(--tn-navy);
+}
+
+.agenda :global(.tne-slot--open .tne-slot__places) {
+  font-weight: 600;
+  color: var(--tn-green);
+}
+
+/* Information and link on their own line; registration pushed to the end. */
+.agenda :global(.tne-slot__info),
+.agenda :global(.tne-slot__see-also) {
+  flex-basis: 100%;
+}
+
+.agenda :global(.tne-slot__registration) {
+  margin-left: auto;
+}
+
+.agenda :global(.tne-slot__see-also a) {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--tn-blue);
+  text-underline-offset: 3px;
+}
+
+.agenda :global(.tne-agenda__empty),
+.agenda :global(.tne-schools__empty) {
   border-radius: 1.5rem;
   background-color: #fff;
   padding: 1.5rem;
@@ -263,11 +315,13 @@
       0 20px 50px -30px rgba(26, 24, 45, 0.5);
   }
 
-  .agenda :global(.tne-event__register:hover) {
+  .agenda :global(.tne-event__register:hover),
+  .agenda :global(.tne-slot__register:hover) {
     background-color: #ffc933;
   }
 
-  .agenda :global(.tne-event__register:hover)::after {
+  .agenda :global(.tne-event__register:hover)::after,
+  .agenda :global(.tne-slot__register:hover)::after {
     transform: translateX(0.125rem);
   }
 }

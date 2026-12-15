@@ -14,6 +14,8 @@
 export const fragments = {
   /** Agenda of the events open to all (docs/agenda-fragment.md). */
   agenda: "/events/fragments/agenda",
+  /** Slots of the events reserved for school classes (docs/schools-fragment.md). */
+  schools: "/events/fragments/schools",
   /** Upcoming sessions of one event (docs/sessions-fragment.md). */
   sessions: (slug: string) => `/events/fragments/sessions/${encodeURIComponent(slug)}`,
 };
