@@ -34,9 +34,9 @@ const icons: Record<DomainId, Icon> = {
   ethics: Scale,
 };
 
-// Géométrie (unités du viewBox)
+// Geometry (viewBox units)
 const R = { center: 86, skill0: 90, skill1: 124, dom0: 128, dom1: 198, th0: 202, th1: 252 };
-const GAP = 0.6; // degrés entre segments
+const GAP = 0.6; // degrees between segments
 const total = domains.reduce((n, d) => n + d.themes.length, 0);
 const unit = 360 / total;
 
@@ -122,7 +122,7 @@ export function Rosette() {
     setSelected(id);
     setHoverTheme(null);
     const s = segs.find((x) => x.d.id === id);
-    // Le domaine choisi pivote vers le panneau : à droite (desktop) ou en bas (mobile).
+    // The chosen domain rotates towards the panel: on the right (desktop) or at the bottom (mobile).
     const target = s ? (desktop ? 90 : 180) - s.mid : 0;
     const delta = ((((target - rotation) % 360) + 540) % 360) - 180;
     setRotation(rotation + delta);
@@ -148,7 +148,7 @@ export function Rosette() {
     select(segs[(i + dir + segs.length) % segs.length].d.id);
   };
 
-  // Ce qu'affiche le cœur de la rosace
+  // What the centre of the rosette shows
   const hovered = segs.find((s) => s.d.id === hoverDomain);
   const themeHovered = sel?.d.themes.find((t) => t.id === hoverTheme);
   const focusDomain = hovered ?? sel;
@@ -169,14 +169,14 @@ export function Rosette() {
               })}
             </defs>
 
-            {/* anneaux tournants : domaines + thématiques */}
+            {/* rotating rings: domains + themes */}
             <g ref={ringRef}>
               {segs.map((s) => {
                 const isSel = s.d.id === selected;
                 const dim = selected && !isSel;
                 return (
                   <g key={s.d.id}>
-                    {/* thématiques */}
+                    {/* themes */}
                     {s.d.themes.map((t, j) => {
                       const a0 = s.a0 + j * unit;
                       const hot = hoverTheme === t.id;
@@ -225,7 +225,7 @@ export function Rosette() {
               })}
             </g>
 
-            {/* anneau compétences (fixe) */}
+            {/* skills ring (fixed) */}
             {skills.map((s, i) => (
               <g key={s.label}>
                 <path d={sector(R.skill0, R.skill1, i * 90, (i + 1) * 90, 0.8)} fill={s.color} />
@@ -247,7 +247,7 @@ export function Rosette() {
             </linearGradient>
           </svg>
 
-          {/* Texte du cœur (HTML pour la lisibilité) */}
+          {/* Centre text (HTML for readability) */}
           <div className={styles.core}>
             <AnimatePresence mode="wait">
               <motion.div
@@ -437,7 +437,7 @@ export function Rosette() {
   );
 }
 
-/** Étiquette d'un domaine, contre-tournée pour rester horizontale. */
+/** Label of a domain, counter-rotated to stay horizontal. */
 function DomainLabel({ seg }: { seg: Seg }) {
   const [x, y] = pt((R.dom0 + R.dom1) / 2, seg.mid);
   const I = icons[seg.d.id];

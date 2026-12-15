@@ -4,7 +4,7 @@ import styles from "./Logo.module.css";
 
 type Props = { variant?: "light" | "dark"; className?: string; href?: string | null };
 
-/** Logo officiel (vectorisé depuis la charte). `dark` = pour fond bleu marine. */
+/** Official logo (vectorised from the brand guidelines). `dark` = for a navy background. */
 export function Logo({ variant = "dark", className, href = "/" }: Props) {
   const img = (
     <Image

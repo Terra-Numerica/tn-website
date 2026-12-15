@@ -40,7 +40,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#content" className={styles.skipLink}>
           Aller au contenu
         </a>
-        {/* Le menu lit l'URL courante : sur les routes dynamiques, il arrive en streaming. */}
+        {/* The menu reads the current URL: on dynamic routes, it is streamed. */}
         <Suspense fallback={<div className={styles.headerFallback} aria-hidden />}>
           <Header />
         </Suspense>

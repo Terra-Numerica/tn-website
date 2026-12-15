@@ -6,7 +6,7 @@ import { motion, useScroll, useSpring, useTransform, type MotionValue } from "mo
 import styles from "./HeroGlobe.module.css";
 import { Bot, Brain, Lock, Sparkles, Puzzle, Atom } from "@/components/icons";
 
-/** dx/dy : direction (en px) vers laquelle l'étiquette s'éloigne quand on scrolle. */
+/** dx/dy: direction (in px) the label moves away to when scrolling. */
 // The left labels sit level with the gaps between the text blocks beside them.
 const chips = [
   { label: "Intelligence artificielle", Icon: Brain, pos: { left: "2%", top: "6%" }, color: "var(--tn-yellow)", d: 0.9, dx: -140, dy: -90 },
@@ -53,7 +53,7 @@ function Chip({
 export function HeroGlobe() {
   const ref = useRef<HTMLDivElement>(null);
 
-  // 0 quand le globe est à sa place, 1 quand il a quitté le haut de l'écran.
+  // 0 when the globe is in place, 1 once it has left the top of the screen.
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.35", "end start"] });
   const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, mass: 0.4 });
 
@@ -75,7 +75,7 @@ export function HeroGlobe() {
         aria-hidden
       />
 
-      {/* orbites : rotation continue + rotation et ouverture pilotées par le scroll */}
+      {/* orbits: continuous rotation + rotation and opening driven by scroll */}
       <motion.div
         className={styles.orbits}
         style={{ rotate: orbitsRotate, scale: orbitsScale, opacity: orbitsOpacity }}
@@ -115,7 +115,7 @@ export function HeroGlobe() {
         </svg>
       </motion.div>
 
-      {/* globe officiel : apparition, puis rotation / recul au scroll */}
+      {/* official globe: appears, then rotates / moves back on scroll */}
       <motion.div
         className={styles.core}
         style={{ rotate: globeRotate, scale: globeScale, y: globeY }}
@@ -143,7 +143,7 @@ export function HeroGlobe() {
         </motion.div>
       </motion.div>
 
-      {/* étiquettes thématiques : s'éparpillent au scroll */}
+      {/* theme labels: scatter on scroll */}
       {chips.map((chip) => (
         <Chip key={chip.label} chip={chip} progress={progress} />
       ))}
