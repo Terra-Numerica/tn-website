@@ -65,7 +65,11 @@ export default function Contact() {
             </p>
             <dl className={styles.imprint}>
               <dt>Éditeur</dt>
-              <dd>Fondation Terra Numerica</dd>
+              <dd>
+                Fondation Terra Numerica
+                <br />
+                {site.address.street}, {site.address.city}
+              </dd>
               <dt>Directeur de la publication</dt>
               <dd>Dorian MAZAURIC</dd>
               <dt>Hébergeur</dt>
