@@ -54,7 +54,11 @@ export default function Contact() {
         <div className={styles.legal}>
           <h2 className={styles.legalTitle}>Mentions légales</h2>
           <div className={styles.legalBody}>
-            <p>Terra Numerica est une fondation créée par le CNRS, Inria et Université Côte d’Azur. Contact : {site.email}.</p>
+            <p>
+              Terra Numerica est une fondation créée par le CNRS, Inria et Université Côte d’Azur.
+              <br />
+              Contact : {site.email}.
+            </p>
             <p><strong className={styles.strong}>Données personnelles.</strong> Ce site ne dépose pas de cookie de suivi. Les vidéos YouTube ne sont chargées qu’après un clic (mode « nocookie »). Le formulaire d’inscription à la liste de diffusion, chargé lui aussi après un clic, est fourni par Brevo, qui reçoit les informations que vous y saisissez. Les messages envoyés par e-mail ne sont utilisés que pour répondre à votre demande, conformément au RGPD.</p>
             <p><strong className={styles.strong}>Propriété intellectuelle.</strong> Les ressources Terra Numerica sont diffusées sous licence Creative Commons BY-NC-SA 4.0, sauf mention contraire. Le logo et la charte graphique restent la propriété de Terra Numerica.</p>
             <p>
@@ -65,7 +69,11 @@ export default function Contact() {
             </p>
             <dl className={styles.imprint}>
               <dt>Éditeur</dt>
-              <dd>Fondation Terra Numerica</dd>
+              <dd>
+                Fondation Terra Numerica, abritée par la Fondation Université Côte d’Azur
+                <br />
+                {site.address.street}, {site.address.city}
+              </dd>
               <dt>Directeur de la publication</dt>
               <dd>Dorian MAZAURIC</dd>
               <dt>Hébergeur</dt>
