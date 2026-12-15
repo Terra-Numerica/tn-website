@@ -66,7 +66,7 @@ export default function Contact() {
             <dl className={styles.imprint}>
               <dt>Éditeur</dt>
               <dd>
-                Fondation Terra Numerica
+                Fondation Terra Numerica, fondation abritée par la Fondation Université Côte d’Azur
                 <br />
                 {site.address.street}, {site.address.city}
               </dd>
