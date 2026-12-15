@@ -82,9 +82,11 @@ years:
       - title: 'Journées Européennes du Patrimoine 2025 : Numérique et Informatique'
         source: Université Côte d’Azur
         date: août 2025
+        unavailable: Cet article n’est plus en ligne chez son éditeur
       - title: Programme d’été de Terra Numerica Sophia
         source: Région Sud
         date: juillet 2025
+        unavailable: Cet article n’est plus en ligne chez son éditeur
       - title: Rapport d’activités 2024 du CNRS
         source: CNRS
         date: juillet 2025
@@ -118,6 +120,7 @@ years:
       - title: 'Le mot du mois : les Digraphes'
         source: Université Côte d’Azur
         date: janvier 2025
+        unavailable: Cet article n’est plus en ligne chez son éditeur
       - title: Au croisement de l’éducation et du numérique par Dorian Mazauric
         source: Reboot 1881
         date: janvier 2025
@@ -147,6 +150,7 @@ years:
       - title: 'Terra Numerica Sophia : deux ans déjà !'
         source: Université Côte d’Azur
         date: juin 2024
+        unavailable: Cet article n’est plus en ligne chez son éditeur
       - title: 'Robots, jeux vidéo et IA : Terra Numerica et ses ateliers samedi 4 mai 2024 (et c’est gratuit !)'
         source: France Bleu
         date: mai 2024
@@ -173,6 +177,7 @@ years:
       - title: Inauguration de la Semaine du numérique Valbonne Sophia Antipolis
         source: Université Côte d’Azur
         date: mai 2023
+        unavailable: Cet article n’est plus en ligne chez son éditeur
       - title: Semaine du numérique Valbonne Sophia Antipolis
         source: kidiklik.fr
         date: mai 2023
@@ -266,6 +271,7 @@ years:
       - title: Voyage en train au pays des réseaux, des algorithmes et de l’intelligence artificielle
         source: Infoville Antibes Juan-les-Pins
         date: décembre 2019
+        unavailable: Cet article n’est plus en ligne chez son éditeur
       - title: 'Village des Sciences et de l’Innovation : « … immense circuit de petit train en bois pour un Voyage au pays des Graphes, Algorithmes et Intelligence Artificielle … »'
         source: WebtimeMedias
         date: octobre 2019
@@ -279,3 +285,4 @@ years:
       - title: Activités robotiques avec PoBot
         source: Infoville Antibes Juan-les-Pins
         date: décembre 2018
+        unavailable: Cet article n’est plus en ligne chez son éditeur
