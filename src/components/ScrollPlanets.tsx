@@ -92,7 +92,7 @@ export function PlanetOrbit() {
           strokeDasharray="2 10"
           vectorEffect="non-scaling-stroke"
         />
-        {/* trace parcourue */}
+        {/* path travelled */}
         <motion.path
           d={ORBIT}
           fill="none"

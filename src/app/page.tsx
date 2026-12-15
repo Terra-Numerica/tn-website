@@ -91,7 +91,7 @@ export default function Home() {
           <HeroGlobe />
         </div>
 
-        {/* bandeau porteurs */}
+        {/* founders strip */}
         <div className={styles.backers}>
           <div className={cx(layout.container, styles.backersInner)}>
             <p className={styles.backersLabel}>Une fondation créée par</p>
@@ -361,7 +361,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── RESSOURCES ───────────── */}
+      {/* ───────────── RESOURCES ───────────── */}
       <section className={styles.section}>
         <div className={layout.container}>
           <div className={styles.sectionHeader}>

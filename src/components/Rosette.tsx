@@ -197,7 +197,7 @@ export function Rosette() {
                         </motion.path>
                       );
                     })}
-                    {/* domaine */}
+                    {/* domain */}
                     <g
                       role="button"
                       tabIndex={0}
@@ -237,7 +237,7 @@ export function Rosette() {
               </g>
             ))}
 
-            {/* cœur */}
+            {/* centre */}
             <circle r={R.center} fill="#fff" />
             <circle r={R.center - 6} fill="none" stroke="url(#tn-core)" strokeWidth="2" strokeDasharray="2 5" />
             <linearGradient id="tn-core" x1="0" y1="0" x2="1" y2="1">
@@ -298,7 +298,7 @@ export function Rosette() {
         </AnimatePresence>
       </div>
 
-      {/* ───── Panneau ───── */}
+      {/* ───── Panel ───── */}
       <div id="rosette-panel" className={styles.panel} aria-live="polite">
         <AnimatePresence mode="wait">
           {!sel ? (
