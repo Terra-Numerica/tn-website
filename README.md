@@ -20,7 +20,7 @@ Puis ouvrir http://localhost:3000.
 | --- | --- |
 | Données éditoriales : coordonnées, menu, chiffres clés, partenaires, FAQ, offres d'emploi, archives presse/vidéos/lettres… (voir « Données éditoriales » ci-dessous) | `content/*.yml` |
 | Textes des pages (titres, introductions, cartes) : pas encore extraits | `src/app/<page>/page.tsx` |
-| Agenda et sessions de stages : aucune donnée dans le site, ils viennent de tn-events (voir ci-dessous) | `docs/agenda-fragment.md`, `docs/schools-fragment.md`, `docs/sessions-fragment.md` |
+| Agenda et créneaux scolaires : aucune donnée dans le site, ils viennent de tn-events (voir ci-dessous) | `docs/agenda-fragment.md`, `docs/schools-fragment.md` |
 | Rosette thématique (domaines, thématiques, ODD), en attendant l'API du catalogue | `content/rosette.yml` |
 | Couleurs de la charte (variables `--tn-*`), reset CSS, typographie de base | `src/app/globals.css` |
 | Style d'un composant ou d'une page | le fichier `*.module.css` placé à côté (ex. `Header.module.css`, `page.module.css`) |
@@ -89,9 +89,9 @@ Le runtime Static de Clever Cloud vérifie que `CC_WEBROOT` existe **avant** de 
 Les fichiers `public/.htaccess` et `public/admin/.htaccess` reprennent les mêmes en-têtes pour un serveur Apache (type « Static with Apache »), en solution de repli : les tenir synchronisés avec `sws.toml` tant que le choix n'est pas définitif.
 Le site n'a ni base de données ni variable d'environnement en production : le formulaire de contact ouvre le client de messagerie du visiteur.
 
-### Agenda et sessions de stages (tn-events)
+### Agenda et créneaux scolaires (tn-events)
 
-L'agenda et les sessions de stages sont des fragments HTML fournis par tn-events (contrats : `docs/agenda-fragment.md`, `docs/schools-fragment.md` pour les créneaux scolaires de `/schools/`, `docs/sessions-fragment.md`), chargés par le navigateur et stylés dans `src/components/Agenda.module.css` et `src/components/EventSessions.module.css`. L'URL de tn-events se règle **sans recompiler le site** dans `config.json` à la racine du site déployé (copié depuis `public/config.json`) :
+L'agenda et les créneaux scolaires sont des fragments HTML fournis par tn-events (contrats : `docs/agenda-fragment.md`, `docs/schools-fragment.md` pour les créneaux scolaires de `/schools/` ), chargés par le navigateur et stylés dans `src/components/Agenda.module.css`. L'URL de tn-events se règle **sans recompiler le site** dans `config.json` à la racine du site déployé (copié depuis `public/config.json`) :
 
 ```json
 { "eventsBaseUrl": "https://app-176e3df1-f666-4625-bb50-7a1d8ee59411.cleverapps.io" }

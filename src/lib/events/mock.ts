@@ -152,38 +152,6 @@ export function renderAgenda(today: string, appUrl: string): string {
   );
 }
 
-type MockSession = { date: string; when: string; status?: Status };
-
-/** Sessions by event slug (docs/sessions-fragment.md). */
-const sessions: Record<string, MockSession[]> = {
-  "stage-3e": [
-    { date: "2026-12-14", when: "Du 14 au 18 déc. 2026", status: "full" },
-    { date: "2027-02-15", when: "Du 15 au 19 févr. 2027" },
-  ],
-  "stage-2nde": [],
-};
-
-export function renderSessions(list: MockSession[], today: string, appUrl: string): string {
-  const visible = list.filter((s) => s.date >= today);
-  if (!visible.length) {
-    return `<div class="tne-sessions"><p class="tne-sessions__empty">Aucune session n'est programmée actuellement.</p></div>`;
-  }
-  const items = visible.map((s) => {
-    const status = s.status ?? "open";
-    const registration =
-      status === "open"
-        ? `<a class="tne-session__register" href="${escape(appUrl)}" target="_blank" rel="noopener">S'inscrire</a>`
-        : `<span class="tne-session__status">${STATUS_LABEL[status]}</span>`;
-    return (
-      `<li class="tne-session tne-session--${status}" data-status="${status}">` +
-      `<p class="tne-session__when"><time datetime="${s.date}">${escape(s.when)}</time></p>` +
-      `<p class="tne-session__registration">${registration}</p>` +
-      `</li>`
-    );
-  });
-  return `<div class="tne-sessions"><ul class="tne-sessions__list">${items.join("")}</ul></div>`;
-}
-
 type MockSlot = {
   /** Day (YYYY-MM-DD). */
   date: string;
@@ -306,8 +274,6 @@ export function mockClient(appUrl: string): EventsClient {
       const today = mode === "empty" ? "9999-12-31" : localIsoDate(new Date());
       if (path === fragments.agenda) return renderAgenda(today, appUrl);
       if (path === fragments.schools) return renderSchools(today, appUrl);
-      const slug = Object.keys(sessions).find((key) => fragments.sessions(key) === path);
-      if (slug) return renderSessions(sessions[slug], today, appUrl);
       throw new Error(`tn-events mock: HTTP 404 for ${path}`);
     },
   };
