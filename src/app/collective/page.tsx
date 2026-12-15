@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 };
 
 const pages = [
-  { Icon: Users, href: "/members", title: "Les membres passionnés", text: "Une centaine de chercheurs, enseignants, étudiants et médiateurs, salariés ou bénévoles." },
+  { Icon: Users, href: "/members", title: "Les membres passionnés", text: "Une centaine de chercheurs, enseignants, étudiants, ingénieurs et autres profils, salariés ou bénévoles." },
   { Icon: FlaskConical, href: "/lab", title: "Lab Créativité Terra Numerica", text: "Les groupes de travail où naissent nos ressources." },
   { Icon: UserRound, href: "/coordination", title: "L’équipe de coordination", text: "Celles et ceux qui animent la fondation au quotidien." },
   { Icon: Handshake, href: "/partners", title: "Partenaires et financeurs", text: "Une cinquantaine de structures engagées à nos côtés." },
