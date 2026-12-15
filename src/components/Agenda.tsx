@@ -5,21 +5,38 @@ import { fragments } from "@/lib/events/client";
 import { useFragment } from "@/lib/events/useFragment";
 import styles from "./Agenda.module.css";
 
+const texts = {
+  agenda: {
+    path: fragments.agenda,
+    loading: "Chargement de l’agenda…",
+    error: "L’agenda ne peut pas être affiché pour le moment.",
+    link: "Consulter les événements et s’inscrire",
+  },
+  schools: {
+    path: fragments.schools,
+    loading: "Chargement des créneaux…",
+    error: "Les créneaux ne peuvent pas être affichés pour le moment.",
+    link: "Consulter les créneaux et s’inscrire",
+  },
+};
+
 /**
- * Full agenda: the tn-events fragment is inserted as is (trusted, already escaped
- * markup) and styled through its `tne-*` classes in Agenda.module.css.
+ * Agenda of the events open to all (default) or reserved for school classes:
+ * the tn-events fragment is inserted as is (trusted, already escaped markup)
+ * and styled through its `tne-*` classes in Agenda.module.css.
  */
-export function Agenda() {
-  const agenda = useFragment(fragments.agenda);
+export function Agenda({ variant = "agenda" }: { variant?: keyof typeof texts }) {
+  const t = texts[variant];
+  const agenda = useFragment(t.path);
 
   return (
     <div className={styles.agenda} aria-busy={agenda.status === "loading"} aria-live="polite">
-      {agenda.status === "loading" && <p className={styles.message}>Chargement de l’agenda…</p>}
+      {agenda.status === "loading" && <p className={styles.message}>{t.loading}</p>}
       {agenda.status === "error" && (
         <p className={styles.message}>
-          L’agenda ne peut pas être affiché pour le moment.{" "}
+          {t.error}{" "}
           <a href={agenda.appUrl} target="_blank" rel="noopener" className={styles.messageLink}>
-            Consulter les événements et s’inscrire
+            {t.link}
           </a>
         </p>
       )}
@@ -34,7 +51,7 @@ export function Agenda() {
       <noscript>
         <p className={styles.message}>
           <a href={agenda.appUrl} className={styles.messageLink}>
-            Consulter les événements et s’inscrire
+            {t.link}
           </a>
         </p>
       </noscript>

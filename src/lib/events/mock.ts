@@ -184,6 +184,116 @@ export function renderSessions(list: MockSession[], today: string, appUrl: strin
   return `<div class="tne-sessions"><ul class="tne-sessions__list">${items.join("")}</ul></div>`;
 }
 
+type MockSlot = {
+  /** Day (YYYY-MM-DD). */
+  date: string;
+  when: string;
+  /** Groups left; 0 = full. */
+  groups: number;
+  /** Registration deadline (YYYY-MM-DD). */
+  deadline: string;
+  deadlineLabel: string;
+  info?: string;
+};
+
+type MockSchoolEvent = { title: string; where: string; when: string; description?: string; slots: MockSlot[] };
+
+type MockSchoolMonth = { title: string; events: MockSchoolEvent[] };
+
+const schoolMonths: MockSchoolMonth[] = [
+  {
+    title: "Janvier 2027",
+    events: [
+      {
+        title: "Visite de Terra Numerica",
+        where: SOPHIA,
+        when: "12 et 14 janv.",
+        description: "Visite interactive, dès le CM1. Une classe est accueillie en deux groupes.",
+        slots: [
+          { date: "2027-01-12", when: "Mar. 12 janv. · 9h–12h", groups: 2, deadline: "2027-01-08", deadlineLabel: "8 janvier" },
+          { date: "2027-01-14", when: "Jeu. 14 janv. · 9h–12h", groups: 0, deadline: "2027-01-08", deadlineLabel: "8 janvier" },
+        ],
+      },
+    ],
+  },
+  {
+    title: "Mars 2027",
+    events: [
+      {
+        title: "Atelier de robotique",
+        where: "Terra Numerica Sophia",
+        when: "9 mars",
+        slots: [
+          { date: "2027-03-09", when: "Mar. 9 mars · 14h–16h", groups: 1, deadline: "2027-03-05", deadlineLabel: "5 mars", info: "Pour les classes de collège." },
+        ],
+      },
+    ],
+  },
+];
+
+function renderSlot(s: MockSlot, today: string, appUrl: string): string {
+  const status: Status = s.groups === 0 ? "full" : s.deadline < today ? "closed" : "open";
+  const places =
+    status === "open"
+      ? `${s.groups} groupe${s.groups > 1 ? "s" : ""} restant${s.groups > 1 ? "s" : ""}`
+      : status === "full"
+        ? "Complet"
+        : "Inscriptions closes";
+  return (
+    `<li class="tne-slot tne-slot--${status}" data-status="${status}">` +
+    `<p class="tne-slot__when"><time datetime="${s.date}">${escape(s.when)}</time></p>` +
+    `<p class="tne-slot__places">${places}</p>` +
+    (status === "open"
+      ? `<p class="tne-slot__deadline">Inscriptions jusqu'au <time datetime="${s.deadline}">${escape(s.deadlineLabel)}</time></p>`
+      : "") +
+    (s.info ? `<p class="tne-slot__info">${escape(s.info)}</p>` : "") +
+    (status === "open"
+      ? `<p class="tne-slot__registration"><a class="tne-slot__register" href="${escape(appUrl)}" target="_blank" rel="noopener">S'inscrire</a></p>`
+      : "") +
+    `</li>`
+  );
+}
+
+export function renderSchools(today: string, appUrl: string): string {
+  const visible = schoolMonths
+    .map((m) => ({
+      ...m,
+      events: m.events
+        .map((e) => ({ ...e, slots: e.slots.filter((s) => s.date >= today) }))
+        .filter((e) => e.slots.length),
+    }))
+    .filter((m) => m.events.length);
+  if (!visible.length) {
+    return `<div class="tne-schools"><p class="tne-schools__empty">Aucun créneau n'est programmé actuellement.</p></div>`;
+  }
+  const render = (e: MockSchoolEvent & { slots: MockSlot[] }) => {
+    const slots = e.slots.map((s) => renderSlot(s, today, appUrl));
+    const status = slots.some((s) => s.includes("--open")) ? "open" : slots.some((s) => s.includes("--closed")) ? "closed" : "full";
+    return (
+      `<li class="tne-event tne-event--${status}" data-status="${status}">` +
+      `<h3 class="tne-event__title">${escape(e.title)}</h3>` +
+      `<p class="tne-event__when"><time datetime="${e.slots[0].date}">${escape(e.when)}</time></p>` +
+      `<p class="tne-event__where">${escape(e.where)}</p>` +
+      (e.description
+        ? `<details class="tne-event__details"><summary>En savoir plus</summary><p class="tne-event__description">${escape(e.description)}</p></details>`
+        : "") +
+      `<ul class="tne-event__slots">${slots.join("")}</ul>` +
+      `</li>`
+    );
+  };
+  return (
+    `<div class="tne-schools">` +
+    visible
+      .map(
+        (m) =>
+          `<section class="tne-month"><h2 class="tne-month__title">${escape(m.title)}</h2>` +
+          `<ul class="tne-month__events">${m.events.map(render).join("")}</ul></section>`,
+      )
+      .join("") +
+    `</div>`
+  );
+}
+
 const localIsoDate = (d: Date) =>
   `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
@@ -195,6 +305,7 @@ export function mockClient(appUrl: string): EventsClient {
       if (mode === "error") throw new Error("tn-events mock: simulated failure");
       const today = mode === "empty" ? "9999-12-31" : localIsoDate(new Date());
       if (path === fragments.agenda) return renderAgenda(today, appUrl);
+      if (path === fragments.schools) return renderSchools(today, appUrl);
       const slug = Object.keys(sessions).find((key) => fragments.sessions(key) === path);
       if (slug) return renderSessions(sessions[slug], today, appUrl);
       throw new Error(`tn-events mock: HTTP 404 for ${path}`);
