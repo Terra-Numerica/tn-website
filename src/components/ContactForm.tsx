@@ -8,7 +8,7 @@ import styles from "./ContactForm.module.css";
 
 const subjects = ["Visite scolaire", "Samedi en famille", "Événement d’entreprise", "Formation", "Partenariat / mécénat", "Presse", "Autre"];
 
-/** Formulaire sans serveur : prépare un e-mail dans le logiciel de messagerie du visiteur. */
+/** Serverless form: prepares an e-mail in the visitor's mail client. */
 export function ContactForm() {
   const [subject, setSubject] = useState(subjects[0]);
 

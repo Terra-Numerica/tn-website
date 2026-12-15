@@ -9,8 +9,8 @@ import { motion, useScroll, useSpring, useTransform } from "motion/react";
 const SPRING = { stiffness: 110, damping: 28, mass: 0.4 };
 
 /**
- * Planète qui se lève dans le coin de la section quand on la traverse.
- * À placer dans une section `relative overflow-hidden`.
+ * Planet rising in the corner of the section as it scrolls past.
+ * To be placed in a `relative overflow-hidden` section.
  */
 export function PlanetRise({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -44,20 +44,20 @@ export function PlanetRise({ className }: { className?: string }) {
 }
 
 /**
- * Tracé d'orbite (coordonnées du viewBox 1200 × 600, étiré sur la section).
- * Il longe le haut de la section puis plonge dans la zone vide à droite du titre,
- * pour ne jamais passer sur le texte.
+ * Orbit path (viewBox 1200 × 600 coordinates, stretched over the section).
+ * It runs along the top of the section then dives into the empty area right of the title,
+ * so as never to cross the text.
  */
 const ORBIT = "M -60 60 C 250 20, 650 20, 880 90 S 1120 200, 1260 170";
 
 /**
- * Orbite qui se dessine au fil du scroll, parcourue par une petite planète.
- * À placer dans une section sombre `relative isolate overflow-hidden`.
+ * Orbit drawn as the page scrolls, followed by a small planet.
+ * To be placed in a dark `relative isolate overflow-hidden` section.
  */
 export function PlanetOrbit() {
   const ref = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
-  // Le trajet se fait pendant que le haut de la section traverse l'écran (de 90 % à 15 %).
+  // The trip happens while the top of the section crosses the screen (from 90% to 15%).
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.9", "start 0.15"] });
   const p = useSpring(scrollYProgress, SPRING);
 
@@ -82,7 +82,7 @@ export function PlanetOrbit() {
             <stop offset="1" stopColor="#24A1EB" />
           </linearGradient>
         </defs>
-        {/* orbite complète, discrète */}
+        {/* full orbit, discreet */}
         <path
           ref={pathRef}
           d={ORBIT}
@@ -92,7 +92,7 @@ export function PlanetOrbit() {
           strokeDasharray="2 10"
           vectorEffect="non-scaling-stroke"
         />
-        {/* trace parcourue */}
+        {/* path travelled */}
         <motion.path
           d={ORBIT}
           fill="none"

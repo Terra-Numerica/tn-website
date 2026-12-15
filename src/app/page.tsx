@@ -91,7 +91,7 @@ export default function Home() {
           <HeroGlobe />
         </div>
 
-        {/* bandeau porteurs */}
+        {/* founders strip */}
         <div className={styles.backers}>
           <div className={cx(layout.container, styles.backersInner)}>
             <p className={styles.backersLabel}>Une fondation créée par</p>
@@ -107,7 +107,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── LE PROBLÈME / LA MÉTHODE ───────────── */}
+      {/* ───────────── THE PROBLEM / THE METHOD ───────────── */}
       <section className={cx(styles.section, styles.method)}>
         <div className={cx(styles.fill, styles.methodGrid, effects.gridLines)} aria-hidden />
         <PlanetRise />
@@ -162,7 +162,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── POUR QUI ───────────── */}
+      {/* ───────────── WHO FOR ───────────── */}
       <section className={styles.audiences} id="audiences">
         <div className={layout.container}>
           <SectionHeading
@@ -174,10 +174,10 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── ROSACE ───────────── */}
+      {/* ───────────── ROSETTE ───────────── */}
       <RosetteSection withCommitments={false} />
 
-      {/* ───────────── CHIFFRES ───────────── */}
+      {/* ───────────── KEY FIGURES ───────────── */}
       <section className={styles.impact}>
         <div className={cx(styles.fill, styles.impactGrain, effects.grain)} aria-hidden />
         <div className={styles.impactGlow} aria-hidden />
@@ -237,7 +237,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── LE LIEU ───────────── */}
+      {/* ───────────── THE PLACE ───────────── */}
       <section className={styles.section}>
         <div className={cx(layout.container, styles.placeGrid)}>
           <div>
@@ -305,7 +305,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── MÉCÈNES ───────────── */}
+      {/* ───────────── PATRONS ───────────── */}
       <section className={styles.patrons}>
         <NetworkCanvas density={0.5} className={styles.patronsCanvas} />
         <div className={cx(layout.container, styles.patronsGrid)}>
@@ -361,7 +361,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── RESSOURCES ───────────── */}
+      {/* ───────────── RESOURCES ───────────── */}
       <section className={styles.section}>
         <div className={layout.container}>
           <div className={styles.sectionHeader}>
@@ -386,7 +386,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── PRESSE ───────────── */}
+      {/* ───────────── PRESS ───────────── */}
       <section className={styles.upcoming}>
         <div className={layout.container}>
           <SectionHeading eyebrow="On parle de nous" title="Reconnu par la communauté scientifique et les médias" center />
@@ -433,7 +433,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ───────────── CTA FINAL ───────────── */}
+      {/* ───────────── FINAL CTA ───────────── */}
       <CtaBand
         title={
           <>

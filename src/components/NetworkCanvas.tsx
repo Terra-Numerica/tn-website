@@ -19,7 +19,7 @@ function colorAt(t: number) {
   return [0, 1, 2].map((k) => Math.round(a[k] + (b[k] - a[k]) * f));
 }
 
-/** Constellation animée de nœuds reliés : écho au globe-réseau du logo. */
+/** Animated constellation of linked nodes: an echo of the network globe of the logo. */
 export function NetworkCanvas({ className, density = 1 }: { className?: string; density?: number }) {
   const ref = useRef<HTMLCanvasElement>(null);
 

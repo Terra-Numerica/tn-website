@@ -8,7 +8,7 @@ import { cx } from "@/lib/cx";
 import layout from "@/styles/layout.module.css";
 import styles from "./Footer.module.css";
 
-// Colonnes dérivées du menu principal, pour garder une seule source de vérité.
+// Columns derived from the main menu, to keep a single source of truth.
 const cols = nav
   .filter((item) => "items" in item)
   .map((item) => ({ title: item.label, links: item.items.map(({ label, href }) => ({ label, href })) }));

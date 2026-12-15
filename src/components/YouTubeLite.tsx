@@ -14,8 +14,8 @@ function PlayBadge() {
 }
 
 /**
- * Lecteur YouTube léger : rien n’est chargé chez YouTube avant le clic.
- * `id` pour une vidéo, `playlist` pour une liste de lecture.
+ * Lightweight YouTube player: nothing is loaded from YouTube before the click.
+ * `id` for a video, `playlist` for a playlist.
  */
 export function YouTubeLite({ id, playlist, title }: { id?: string; playlist?: string; title: string }) {
   const [play, setPlay] = useState(false);
@@ -60,8 +60,8 @@ export function YouTubeLite({ id, playlist, title }: { id?: string; playlist?: s
 }
 
 /**
- * Intégration externe (France TV, TV Monaco, carte Google, formulaire Brevo…) chargée uniquement au clic,
- * pour ne déposer aucun cookie tiers sans action du visiteur.
+ * External embed (France TV, TV Monaco, Google map, Brevo form…) loaded only on click,
+ * so as to set no third-party cookie without an action of the visitor.
  */
 export function EmbedLite({
   src,
