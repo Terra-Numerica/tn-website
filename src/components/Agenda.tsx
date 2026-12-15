@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import { fragments } from "@/lib/events/client";
 import { useFragment } from "@/lib/events/useFragment";
+import { cx } from "@/lib/cx";
 import styles from "./Agenda.module.css";
 
 const texts = {
@@ -17,6 +18,8 @@ const texts = {
     loading: "Chargement des créneaux…",
     error: "Les créneaux ne peuvent pas être affichés pour le moment.",
     link: "Consulter les créneaux et s’inscrire",
+    // Replaces the fragment's own message, which does not say that private events are left out.
+    empty: "Aucun événement scolaire public n’est programmé actuellement.",
   },
 };
 
@@ -28,9 +31,12 @@ const texts = {
 export function Agenda({ variant = "agenda" }: { variant?: keyof typeof texts }) {
   const t = texts[variant];
   const agenda = useFragment(t.path);
+  const emptyText = "empty" in t ? t.empty : undefined;
+  // The contract marks the "nothing scheduled" case with its own class.
+  const isEmpty = agenda.status === "ready" && !!emptyText && agenda.html.includes("tne-schools__empty");
 
   return (
-    <div className={styles.agenda} aria-busy={agenda.status === "loading"} aria-live="polite">
+    <div className={cx(styles.agenda, (isEmpty || agenda.status === "error") && styles.compact)} aria-busy={agenda.status === "loading"} aria-live="polite">
       {agenda.status === "loading" && <p className={styles.message}>{t.loading}</p>}
       {agenda.status === "error" && (
         <p className={styles.message}>
@@ -40,7 +46,8 @@ export function Agenda({ variant = "agenda" }: { variant?: keyof typeof texts })
           </a>
         </p>
       )}
-      {agenda.status === "ready" && (
+      {isEmpty && <p className={styles.message}>{emptyText}</p>}
+      {agenda.status === "ready" && !isEmpty && (
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

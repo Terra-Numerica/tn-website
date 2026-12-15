@@ -14,6 +14,11 @@
   min-height: 12rem;
 }
 
+/* No reserved height when the content is only a short message. */
+.compact {
+  min-height: 0;
+}
+
 .message {
   border-radius: 1.5rem;
   background-color: #fff;

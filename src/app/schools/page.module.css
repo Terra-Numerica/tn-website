@@ -56,6 +56,10 @@
   color: var(--tn-muted);
 }
 
+.internshipLink {
+  margin-top: 1.5rem;
+}
+
 .benefits {
   margin-top: 1.5rem;
 }

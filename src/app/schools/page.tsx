@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Briefcase, Compass, GraduationCap, Microscope, Rocket, Shuffle, Sparkles, Trophy } from "@/components/icons";
 import { Agenda } from "@/components/Agenda";
-import { EventSessions } from "@/components/EventSessions";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";
@@ -72,7 +71,7 @@ export default function Schools() {
               Trois sessions d’une semaine par an (environ 15 élèves), à Terra Numerica Sophia et au centre Inria d’Université Côte d’Azur.
             </p>
             <p className={styles.hours}>Lun., mar., jeu., ven. : 9h–16h · Mer. : 9h–12h</p>
-            <EventSessions slug="stage-3e" emptyText="Prochaines sessions : bientôt en ligne." />
+            <Button href="/candidature-stages-troisieme" variant="outline" className={styles.internshipLink}>Sessions et candidature</Button>
           </FeatureCard>
           <FeatureCard Icon={Briefcase} kicker="Stage de 2nde · 1 semaine" title="Une semaine sur mesure avec des entreprises" delay={0.08}>
             <p>
@@ -88,7 +87,7 @@ export default function Schools() {
                 ]}
               />
             </div>
-            <EventSessions slug="stage-2nde" emptyText="Offre et candidatures : bientôt en ligne." />
+            <Button href="/candidature-stages-seconde" variant="outline" className={styles.internshipLink}>Offres et candidature</Button>
           </FeatureCard>
         </div>
         <Reveal className={styles.video}>
