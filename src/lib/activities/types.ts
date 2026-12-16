@@ -24,12 +24,12 @@ export type ActivityInfo = {
   speaker?: string;
   url?: string;
   no_screen?: boolean;
-  /** HTML. */
+  /** Markdown, without headings. */
   comments?: string | null;
 };
 
 export type ActivityDetail = ActivitySummary & {
-  /** HTML, sanitized by the portal. */
+  /** Markdown: paragraphs, headings `#` to `###`, lists, emphasis, code, quotations. */
   long_description: string;
   provider: { name: string } | null;
   related_subjects: string[] | null;
