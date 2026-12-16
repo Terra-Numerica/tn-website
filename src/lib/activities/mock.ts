@@ -28,7 +28,7 @@ const activities: ActivityDetail[] = names.map((name, i) => ({
   type: i % 3 === 2 ? { name: "demonstrator", label: "Démonstrateur" } : { name: "workshop", label: "Atelier" },
   levels: [{ label: "Cycle 3" }, { label: "Collège" }],
   long_description:
-    "<p>Texte <strong>fictif</strong> servant à la mise au point de la fiche.</p><h2>Objectifs</h2><ul><li>Observer</li><li>Formuler une hypothèse</li><li>La mettre à l’épreuve</li></ul>",
+    "Texte **fictif** servant à la mise au point de la fiche.\n\n# Objectifs\n\n- Observer\n- Formuler une hypothèse\n- La mettre à l’épreuve\n\n## Déroulement\n\n1. Présenter le défi\n2. Laisser les participants chercher\n3. Mettre en commun",
   provider: { name: "Terra Numerica Sophia" },
   related_subjects: ["Mathématiques", "Technologie"],
   variant_of: null,
@@ -39,7 +39,7 @@ const activities: ActivityDetail[] = names.map((name, i) => ({
     minimal_free_space: 20,
     dependencies: ["Tables", "Écran"],
     no_screen: i % 2 === 0,
-    comments: "<p>Prévoir deux animateurs au-delà de douze participants.</p>",
+    comments: "**Matériel mis à disposition**\n\n- Une table par groupe\n\nPrévoir deux animateurs au-delà de douze participants.",
   },
   illustrations: [
     { legend: "Le matériel", url: "/brand/logo.svg" },

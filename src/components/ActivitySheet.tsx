@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import { useActivities } from "@/lib/activities/useActivities";
 import type { ActivityInfo } from "@/lib/activities/types";
 import { ActivityStatus } from "./ActivityStatus";
+import { Markdown } from "./Markdown";
 import { PageHero } from "./PageHero";
 import { Button } from "./ui/Button";
 import { Section } from "@/components/ui/Cards";
@@ -65,7 +66,7 @@ export function ActivitySheet() {
                   </Link>
                 </p>
               )}
-              <div className={styles.rich} dangerouslySetInnerHTML={{ __html: state.data.long_description }} />
+              <Markdown className={styles.rich}>{state.data.long_description}</Markdown>
 
               <dl className={styles.facts}>
                 {state.data.levels.length > 0 && (
@@ -104,7 +105,7 @@ export function ActivitySheet() {
               {info?.comments && (
                 <>
                   <h2 className={styles.heading}>Commentaires</h2>
-                  <div className={styles.rich} dangerouslySetInnerHTML={{ __html: info.comments }} />
+                  <Markdown className={styles.rich}>{info.comments}</Markdown>
                 </>
               )}
 

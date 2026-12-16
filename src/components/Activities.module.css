@@ -72,7 +72,7 @@
   text-align: center;
 }
 
-/* HTML written in the portal. */
+/* Markdown written in the portal (see Markdown.tsx): no HTML, link or image. */
 .rich {
   overflow-wrap: anywhere;
 }
@@ -80,7 +80,8 @@
 .rich p,
 .rich ul,
 .rich ol,
-.rich table {
+.rich blockquote,
+.rich pre {
   margin-block: 0.75rem;
 }
 
@@ -94,7 +95,6 @@
   padding-left: 1.5rem;
 }
 
-.rich h1,
 .rich h2,
 .rich h3,
 .rich h4 {
@@ -104,12 +104,35 @@
   color: var(--tn-navy);
 }
 
-.rich a {
-  text-decoration: underline;
+.rich blockquote {
+  border-left: 3px solid var(--tn-yellow);
+  padding-left: 1rem;
+  color: var(--tn-muted);
 }
 
-.rich img {
-  max-width: 100%;
+.rich code {
+  border-radius: 0.25rem;
+  background-color: rgb(26 24 45 / 6%);
+  padding: 0.125rem 0.25rem;
+  font-size: 0.875em;
+}
+
+.rich pre {
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background-color: rgb(26 24 45 / 6%);
+  padding: 0.75rem 1rem;
+}
+
+.rich pre code {
+  background: none;
+  padding: 0;
+}
+
+.rich hr {
+  margin-block: 1.5rem;
+  border: 0;
+  border-top: 1px solid rgb(26 24 45 / 15%);
 }
 
 .heading {
