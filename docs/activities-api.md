@@ -11,12 +11,13 @@ In `public/config.json`:
 ```json
 {
   "activitiesApiUrl": "https://<portal>/api",
-  "activitiesAppId": "<identifier of the application profile>"
+  "prpActAppId": "<identifier of the application profile>"
 }
 ```
 
-The identifier (a UUID) is the one of the portal application profile named
-`tn-website` (portal administration, "Profils d'application"). It only selects
+`prpActAppId` reads as *portal (PRP) activities, application identifier*: it is
+the identifier (a UUID) of the portal application profile named `tn-website`
+(portal administration, "Profils d'application"). It only selects
 the collections the site may read (`tns`; another collection answers 403): it is
 not a secret. Without both values, the rosette keeps its e-mail button.
 
@@ -58,7 +59,7 @@ or with the portal (its CORS must allow the origin of the site, here `localhost`
 
 ```sh
 NEXT_PUBLIC_ACTIVITIES_API_URL=https://<portal>/api
-NEXT_PUBLIC_ACTIVITIES_APP_ID=<identifier>
+NEXT_PUBLIC_PRP_ACT_APP_ID=<identifier>
 ```
 
 Restart `npm run dev` after changing it. `&mock=error` or `&mock=empty` in the

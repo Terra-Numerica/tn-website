@@ -2,11 +2,11 @@
  * Access to the activities API of the portal (docs/activities-api.md).
  *
  * The client is chosen at runtime from `/config.json`:
- * - `activitiesApiUrl` and `activitiesAppId` set → HTTP client;
+ * - `activitiesApiUrl` and `prpActAppId` set → HTTP client;
  * - otherwise → the catalog is not offered, and the rosette keeps its e-mail button.
  *
  * For local development only, `NEXT_PUBLIC_ACTIVITIES_API_URL` (a URL, or
- * `mock`) and `NEXT_PUBLIC_ACTIVITIES_APP_ID` (in the untracked `.env.local`)
+ * `mock`) and `NEXT_PUBLIC_PRP_ACT_APP_ID` (in the untracked `.env.local`)
  * override it. Next inlines them at build time, so they must never be defined
  * on the hosting platform.
  */
@@ -50,18 +50,24 @@ function httpClient(baseUrl: string, appId: string): ActivitiesClient {
   };
 }
 
-type SiteConfig = { activitiesApiUrl?: string; activitiesAppId?: string };
+/**
+ * `prpActAppId`: identifier (a UUID) of the portal application profile of this
+ * site (`AppProfile` of prp-activities, "Profils d'application" in its
+ * administration). Sent in the `X-App-Id` header, it only selects the
+ * collections the site may read. It is not a secret nor a credential.
+ */
+type SiteConfig = { activitiesApiUrl?: string; prpActAppId?: string };
 
 async function setup(): Promise<ActivitiesClient | null> {
   let url = process.env.NEXT_PUBLIC_ACTIVITIES_API_URL?.trim();
-  let appId = process.env.NEXT_PUBLIC_ACTIVITIES_APP_ID?.trim();
+  let appId = process.env.NEXT_PUBLIC_PRP_ACT_APP_ID?.trim();
   if (url === "mock") return (await import("./mock")).mockClient;
   if (!url) {
     const res = await fetch("/config.json", { cache: "no-cache" });
     if (!res.ok) throw new Error(`config.json: HTTP ${res.status}`);
     const config = (await res.json()) as SiteConfig;
     url = config.activitiesApiUrl?.trim();
-    appId = config.activitiesAppId?.trim();
+    appId = config.prpActAppId?.trim();
   }
   return url && appId ? httpClient(url.replace(/\/+$/, ""), appId) : null;
 }
