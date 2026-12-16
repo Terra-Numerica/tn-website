@@ -12,10 +12,10 @@ import { Section } from "@/components/ui/Cards";
 import effects from "@/styles/effects.module.css";
 import styles from "./Activities.module.css";
 
-/** `PT1H30M` → `1 h 30 min`. */
+/** `PT1H30M` or `P0DT01H30M00S` → `1 h 30 min`. */
 function duration(iso: string): string {
   const [, days, hours, minutes] = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?)?/.exec(iso) ?? [];
-  return [days && `${Number(days)} j`, Number(hours) ? `${Number(hours)} h` : "", Number(minutes) ? `${Number(minutes)} min` : ""]
+  return [Number(days) ? `${Number(days)} j` : "", Number(hours) ? `${Number(hours)} h` : "", Number(minutes) ? `${Number(minutes)} min` : ""]
     .filter(Boolean)
     .join(" ");
 }
