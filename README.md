@@ -100,6 +100,10 @@ L'agenda et les créneaux scolaires sont des fragments HTML fournis par tn-event
 - Valeur commitée : l'adresse Clever Cloud de tn-events, qui reste valide après l'activation du domaine `events.terra-numerica.org`. Les deux sont autorisées dans la CSP : passer de l'une à l'autre ne demande que de modifier `config.json`. `eventsBaseUrl` vide : une maquette locale (`src/lib/events/mock.ts`) produit le même balisage. Ajouter `?mock-events=error` ou `?mock-events=empty` à l'URL d'une page pour voir les états d'erreur et d'agenda vide.
 - **Développement local** : ne pas modifier `config.json`, mais créer un fichier `.env.local` (non versionné) contenant `NEXT_PUBLIC_EVENTS_BASE_URL=http://localhost:8000` (tn-events local) ou `NEXT_PUBLIC_EVENTS_BASE_URL=mock` (maquette). Cette variable est prioritaire sur `config.json` et intégrée au code lors du build : ne jamais la définir sur Clever Cloud, et ne pas déployer un `out/` construit localement avec elle.
 - L'origine de tn-events doit figurer dans `connect-src` (CSP de `sws.toml`, et de `public/.htaccess` pour le repli Apache), et l'origine du site doit être autorisée (CORS) côté tn-events.
+### Catalogue d'activités (portail)
+
+Les pages `/resources/activities/` et `/resources/activities/sheet/` lisent l'API du portail dans le navigateur (détail : `docs/activities-api.md`). Dans `public/config.json` : `activitiesApiUrl` (adresse de l'API) et `prpActAppId` (identifiant du profil d'application du portail : il ne sert qu'à choisir les collections lisibles, ce n'est pas un secret). Les origines du portail (API) et du stockage de ses médias (illustrations) figurent dans la CSP de `sws.toml` et de `public/.htaccess` ; l'adresse définitive `portail.terra-numerica.org` y est déjà. Sans ces deux valeurs, la rosace garde son bouton par courriel. En développement : `NEXT_PUBLIC_ACTIVITIES_API_URL` (adresse, ou `mock`) et `NEXT_PUBLIC_PRP_ACT_APP_ID` dans `.env.local`.
+
 Le build télécharge la police Poppins (Google Fonts) : il nécessite un accès réseau.
 
 ## À compléter
