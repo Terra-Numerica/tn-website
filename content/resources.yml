@@ -1,7 +1,7 @@
 resources:
   - title: Portail des ressources
     text: Des dizaines d’ateliers documentés, prêts à animer en classe ou en médiathèque.
-    href: https://portail.terra-numerica.org/
+    href: https://app-e2470817-f5fc-44d0-a17a-cd732b89f944.cleverapps.io/
     tag: En ligne
   - title: Manuel Galéjade
     text: 'Volume I de la collection Terra Numerica : s’initier aux maths et à l’informatique en jouant avec les graphes. Sans (presque) aucun calcul.'
