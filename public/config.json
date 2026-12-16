@@ -1,3 +1,5 @@
 {
-  "eventsBaseUrl": "https://app-176e3df1-f666-4625-bb50-7a1d8ee59411.cleverapps.io"
+  "eventsBaseUrl": "https://app-176e3df1-f666-4625-bb50-7a1d8ee59411.cleverapps.io",
+  "activitiesApiUrl": "https://app-e2470817-f5fc-44d0-a17a-cd732b89f944.cleverapps.io/api",
+  "prpActAppId": "e8b5bced-9280-47cc-bb03-faf0b98ed0cc"
 }

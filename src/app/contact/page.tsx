@@ -61,12 +61,6 @@ export default function Contact() {
             </p>
             <p><strong className={styles.strong}>Données personnelles.</strong> Ce site ne dépose pas de cookie de suivi. Les vidéos YouTube ne sont chargées qu’après un clic (mode « nocookie »). Le formulaire d’inscription à la liste de diffusion, chargé lui aussi après un clic, est fourni par Brevo, qui reçoit les informations que vous y saisissez. Les messages envoyés par e-mail ne sont utilisés que pour répondre à votre demande, conformément au RGPD.</p>
             <p><strong className={styles.strong}>Propriété intellectuelle.</strong> Les ressources Terra Numerica sont diffusées sous licence Creative Commons BY-NC-SA 4.0, sauf mention contraire. Le logo et la charte graphique restent la propriété de Terra Numerica.</p>
-            <p>
-              Voir aussi, sur le portail Terra Numerica :{" "}
-              <a className={effects.accentLink} href="https://portail.terra-numerica.org/legal" target="_blank" rel="noopener noreferrer">conformité RGPD</a>{" "}
-              et{" "}
-              <a className={effects.accentLink} href="https://portail.terra-numerica.org/cookies" target="_blank" rel="noopener noreferrer">utilisation des cookies</a>.
-            </p>
             <dl className={styles.imprint}>
               <dt>Éditeur</dt>
               <dd>

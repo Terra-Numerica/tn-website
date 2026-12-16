@@ -26,7 +26,6 @@ export default function Resources() {
         intro="Créées au sein du Lab Créativité, nos ressources ludiques permettent de découvrir, explorer et expérimenter le numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
       >
         <Button href={site.portalUrl}>Ouvrir le portail</Button>
-        <Button href={site.gamesUrl} variant="secondary">Jouer en ligne</Button>
       </PageHero>
 
       <Section>
