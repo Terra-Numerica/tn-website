@@ -50,7 +50,6 @@ export const { site } = load(
       address: object({ place: text, street: text, city: text, region: text, mapsUrl: url }),
       /** Signup form made with Brevo, embedded on the newsletter page. */
       newsletterFormUrl: embed,
-      portalUrl: url,
       socials: list(object({ name: text, url })),
       founders: list(object({ name: text, logo: text, width: number, height: number, url })),
       award: text,

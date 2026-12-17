@@ -8,13 +8,13 @@ import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { FeatureCard, LinkCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
-import { pageVideos, resources, site } from "@/content/site";
+import { pageVideos, resources } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Ressources ludiques",
-  description: "Portail des ressources, jeux en ligne, manuel Galéjade, livret du Science Tour, rosace des ateliers : des ressources libres pour découvrir le numérique.",
+  description: "Manuel Galéjade, livret du Science Tour, rosace des ateliers : des ressources libres pour découvrir le numérique.",
 };
 
 export default function Resources() {
@@ -24,9 +24,7 @@ export default function Resources() {
         eyebrow="Ressources ludiques"
         title={<><span className={effects.textGradient}>Nous partageons</span> tout ce que nous créons.</>}
         intro="Créées au sein du Lab Créativité, nos ressources ludiques permettent de découvrir, explorer et expérimenter le numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
-      >
-        <Button href={site.portalUrl}>Ouvrir le portail</Button>
-      </PageHero>
+      />
 
       <Section>
         <div className={styles.cards}>
