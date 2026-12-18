@@ -135,11 +135,23 @@ export const { modules: schoolModules, flagshipEvents } = load(
   }),
 );
 
-export const { resources } = load(
+const resourceCard = object({ title: text, text, href: link, tag: text });
+
+export const { resources, onlineGames } = load(
   "resources.yml",
   resourcesData,
-  object({ resources: list(object({ title: text, text, href: link, tag: text })) }),
+  object({ resources: list(resourceCard), onlineGames: resourceCard }),
 );
+
+/** Départements where a partner space may be located (add a code here to use a new one). */
+const departmentNames = {
+  "04": "Alpes-de-Haute-Provence",
+  "05": "Hautes-Alpes",
+  "06": "Alpes-Maritimes",
+  "13": "Bouches-du-Rhône",
+  "83": "Var",
+  "84": "Vaucluse",
+};
 
 export const { sciencetourTowns, partnerSpaces } = load(
   "venues.yml",
@@ -147,10 +159,26 @@ export const { sciencetourTowns, partnerSpaces } = load(
   object({
     sciencetourTowns: list(text),
     partnerSpaces: list(
-      object({ name: text, address: optional(text), activities: optional(text), keywords: optional(text) }),
+      object({
+        name: text,
+        department: oneOf(...(Object.keys(departmentNames) as (keyof typeof departmentNames)[])),
+        address: optional(text),
+        activities: optional(text),
+        keywords: optional(text),
+      }),
     ),
   }),
 );
+
+/**
+ * Figures about the partner spaces, computed from the list so that the pages
+ * can never disagree with it: total, and spaces per département (most first).
+ */
+export const partnerSpaceCount = partnerSpaces.length;
+export const partnerSpaceDepartments = Object.entries(departmentNames)
+  .map(([code, name]) => ({ code, name, count: partnerSpaces.filter((s) => s.department === code).length }))
+  .filter((d) => d.count > 0)
+  .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
 
 export const { faqs } = load("faq.yml", faqData, object({ faqs: list(object({ q: text, a: text })) }));
 

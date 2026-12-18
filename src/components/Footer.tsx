@@ -25,7 +25,7 @@ export function Footer() {
         <div>
           <Logo variant="dark" className={styles.logo} />
           <p className={styles.about}>
-            Une fondation créée par le CNRS, Inria et Université Côte d’Azur,
+            Une fondation qui émane du CNRS, d’Inria et d’Université Côte d’Azur,
             avec l’Éducation nationale et une cinquantaine de partenaires.
           </p>
           <p className={styles.agenda}>

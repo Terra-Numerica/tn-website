@@ -8,7 +8,7 @@ import { CheckList, Section } from "@/components/ui/Cards";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pageMaps, pageVideos, partnerSpaces, sciencetourTowns, site } from "@/content/site";
+import { pageMaps, pageVideos, partnerSpaceCount, partnerSpaceDepartments, partnerSpaces, sciencetourTowns, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
@@ -16,15 +16,8 @@ import { typo } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Espaces de Culture Numérique",
-  description: "Terra Numerica Sophia, le réseau des Espaces Partenaires Terra Numerica et le Science Tour dans toute la Région Sud.",
+  description: "Terra Numerica Sophia, le réseau des Espaces Partenaires Terra Numerica et le Science Tour Terra Numerica dans toute la Région Sud.",
 };
-
-const depts = [
-  { n: 19, l: "Alpes-Maritimes (06)" },
-  { n: 5, l: "Var (83)" },
-  { n: 1, l: "Vaucluse (84)" },
-  { n: 1, l: "Alpes-de-Haute-Provence (04)" },
-];
 
 export default function Venues() {
   return (
@@ -32,7 +25,7 @@ export default function Venues() {
       <PageHero
         eyebrow="Espaces de Culture Numérique"
         title={<>La science va <span className={effects.textGradient}>à la rencontre de tous</span></>}
-        intro="Nos dispositifs sont déployés au sein du lieu-totem Terra Numerica Sophia, du réseau d’Espaces Partenaires Terra Numerica et de toute la Région Sud."
+        intro="Nos dispositifs sont déployés au sein du lieu-totem Terra Numerica Sophia, du réseau des Espaces Partenaires Terra Numerica et de toute la Région Sud."
       >
         <Button href={site.address.mapsUrl}>Venir à Terra Numerica Sophia</Button>
       </PageHero>
@@ -64,13 +57,13 @@ export default function Venues() {
       </Section>
 
       <Section tone="white" id="partner-spaces">
-        <SectionHeading eyebrow="Réseau" title="Le réseau d’Espaces Partenaires Terra Numerica" intro="Un Espace Partenaire est un lieu, avec son territoire d’action, géré par une structure comme un établissement scolaire, une association ou une médiathèque, et chargé d’y mener des activités régulières de médiation scientifique. Terra Numerica en compte 26." />
+        <SectionHeading eyebrow="Réseau" title="Le réseau des Espaces Partenaires Terra Numerica" intro={`Un Espace Partenaire est un lieu, avec son territoire d’action, géré par une structure comme un établissement scolaire, une association ou une médiathèque, et chargé d’y mener des activités régulières de médiation scientifique. Terra Numerica en compte ${partnerSpaceCount}.`} />
         <div className={styles.stats}>
-          {depts.map((d, i) => (
-            <Reveal key={d.l} delay={i * 0.06}>
+          {partnerSpaceDepartments.map((d, i) => (
+            <Reveal key={d.code} delay={i * 0.06}>
               <div className={styles.stat}>
-                <Counter value={d.n} className={styles.statValue} />
-                <p className={styles.statLabel}>{d.l}</p>
+                <Counter value={d.count} className={styles.statValue} />
+                <p className={styles.statLabel}>{d.name} ({d.code})</p>
               </div>
             </Reveal>
           ))}
@@ -94,7 +87,7 @@ export default function Venues() {
           Votre établissement veut devenir Espace Partenaire ? <a className={effects.accentLink} href={`mailto:${site.email}?subject=Espace%20Partenaire`}>Écrivez-nous</a>, on vous accompagne.
         </p>
         <div className={styles.media}>
-          <Reveal><YouTubeLite id={pageVideos.network} title="Le réseau d’Espaces Partenaires Terra Numerica" /></Reveal>
+          <Reveal><YouTubeLite id={pageVideos.network} title="Le réseau des Espaces Partenaires Terra Numerica" /></Reveal>
           <Reveal delay={0.08}><EmbedLite kind="map" src={pageMaps.partnerSpaces} title="Carte des Espaces Partenaires Terra Numerica" source="Google Maps" /></Reveal>
         </div>
       </Section>
@@ -102,7 +95,7 @@ export default function Venues() {
       <Section id="science-tour">
         <div className={styles.tourSplit}>
           <div>
-            <SectionHeading eyebrow="Dispositif mobile" title="Le Science Tour Terra Numerica" intro="Avec Les Petits Débrouillards, nous créons des consortiums éducatifs locaux, souvent en milieu rural, pour que chaque territoire devienne autonome dans la culture numérique. Lauréat de l’appel « Numérique inclusif, numérique éducatif » de la Banque des Territoires." />
+            <SectionHeading eyebrow="Dispositif mobile" title="Le Science Tour Terra Numerica" intro={<>Avec Les Petits Débrouillards, nous créons des consortiums éducatifs locaux, souvent en milieu rural, pour que chaque territoire devienne autonome dans la culture numérique.<br />Lauréat de l’appel « Numérique inclusif, numérique éducatif » de la Banque des Territoires.</>} />
             <Reveal delay={0.1} className={styles.video}>
               <CheckList items={["100+ partenaires mobilisés sur 10 territoires", "25 événements, parfois plusieurs centaines de personnes", "Formation de profs stagiaires, missions locales, Unis-Cité, E2C", "Un livret de 40 activités publié en 2025"]} />
             </Reveal>
@@ -122,7 +115,7 @@ export default function Venues() {
         </div>
       </Section>
 
-      <CtaBand id="host-science-tour" title={<>Et si le Science Tour passait <span className={effects.textGradient}>chez vous</span> ?</>} text="Collectivités, associations, établissements : construisons ensemble un projet pour votre territoire.">
+      <CtaBand id="host-science-tour" title={<>Et si le Science Tour Terra Numerica passait <span className={effects.textGradient}>chez vous</span> ?</>} text="Collectivités, associations, établissements : construisons ensemble un projet pour votre territoire.">
         <Button href={`mailto:${site.email}?subject=Science%20Tour`}>Proposer mon territoire</Button>
       </CtaBand>
     </>

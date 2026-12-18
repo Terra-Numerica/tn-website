@@ -38,7 +38,7 @@ export function ContactForm() {
       </div>
       <label className={cx(styles.label, styles.labelBlock)}>Message<textarea required name="message" rows={5} className={styles.field} placeholder="Dites-nous tout : dates, nombre de personnes, envies…" /></label>
       <button type="submit" className={styles.submit}>
-        Préparer mon e-mail <Send className={styles.submitIcon} aria-hidden />
+        Préparer mon message <Send className={styles.submitIcon} aria-hidden />
       </button>
       <p className={styles.note}>Votre messagerie s’ouvre avec le message pré-rempli.</p>
     </form>

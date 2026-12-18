@@ -38,8 +38,8 @@ export default function Project() {
             <SectionHeading eyebrow="La fondation" title="Une fondation fédératrice" />
             <Reveal delay={0.1} className={styles.story}>
               <p>
-                Terra Numerica est une fondation qui émane du <strong className={styles.strong}>CNRS</strong>, d’<strong className={styles.strong}>Inria</strong> et d’
-                <strong className={styles.strong}>Université Côte d’Azur</strong>. Elle regroupe une cinquantaine de{" "}
+                Terra Numerica émane du <strong className={styles.strong}>CNRS</strong>, d’<strong className={styles.strong}>Inria</strong> et d’
+                <strong className={styles.strong}>Université Côte d’Azur</strong>, et regroupe une cinquantaine de{" "}
                 <Link className={effects.accentLink} href="/partners">partenaires et financeurs</Link> comme l’Éducation nationale, ainsi qu’une{" "}
                 <Link className={effects.accentLink} href="/members">centaine de membres contributeurs</Link>.
                 {" "}{typo("La Fondation Terra Numerica, sous l’égide de la Fondation Université Côte d’Azur, a été créée le 29 novembre 2026.")}

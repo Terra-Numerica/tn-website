@@ -182,7 +182,7 @@ collections:
                   - name: href
                     label: Lien
                     widget: string
-                    pattern: ['^(/\S*|https?://\S+|mailto:\S+)$', "Page du site (/…), adresse web (https://…) ou e-mail (mailto:…)"]
+                    pattern: ['^(/\S*|https?://\S+|mailto:\S+)$', "Page du site (/…), adresse web (https://…) ou adresse électronique (mailto:…)"]
           - name: pressHighlights
             label: Revue de presse (accueil)
             label_singular: article

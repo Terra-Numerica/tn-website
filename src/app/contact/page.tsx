@@ -8,6 +8,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { pageMaps, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
+import { typo } from "@/lib/typography";
 
 export const metadata: Metadata = {
   title: "Contact et mentions légales",
@@ -22,7 +23,7 @@ export default function Contact() {
         <div className={styles.layout}>
           <Reveal className={styles.cards}>
             {[
-              { Icon: Mail, t: "E-mail", d: site.email, href: `mailto:${site.email}` },
+              { Icon: Mail, t: "Adresse électronique", d: site.email, href: `mailto:${site.email}` },
               { Icon: MapPin, t: site.address.place, d: `${site.address.street}, ${site.address.city}`, href: site.address.mapsUrl },
             ].map(({ Icon, t, d, href }) => (
               <RowCard key={t} href={href}>
@@ -55,7 +56,7 @@ export default function Contact() {
           <h2 className={styles.legalTitle}>Mentions légales</h2>
           <div className={styles.legalBody}>
             <p>
-              Terra Numerica est une fondation créée par le CNRS, Inria et Université Côte d’Azur.
+              {typo("Terra Numerica émane du CNRS, d’Inria et d’Université Côte d’Azur, et regroupe une cinquantaine de partenaires et financeurs comme l’Éducation nationale, ainsi qu’une centaine de membres contributeurs. La Fondation Terra Numerica, sous l’égide de la Fondation Université Côte d’Azur, a été créée le 29 novembre 2026.")}
               <br />
               Contact : {site.email}.
             </p>
@@ -64,7 +65,7 @@ export default function Contact() {
             <dl className={styles.imprint}>
               <dt>Éditeur</dt>
               <dd>
-                Fondation Terra Numerica, abritée par la Fondation Université Côte d’Azur
+                Fondation Terra Numerica, sous l’égide de la Fondation Université Côte d’Azur
                 <br />
                 {site.address.street}, {site.address.city}
               </dd>
