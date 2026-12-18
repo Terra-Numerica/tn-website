@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     template: "%s · Terra Numerica",
   },
   description:
-    "Ateliers, visites scolaires, team building et ressources gratuites pour comprendre l’IA, les robots et les algorithmes en s’amusant. Une fondation créée par le CNRS, Inria et Université Côte d’Azur.",
+    "Ateliers, visites scolaires, team building et ressources gratuites pour comprendre l’IA, les robots et les algorithmes en s’amusant. Une fondation qui émane du CNRS, d’Inria et d’Université Côte d’Azur.",
   icons: { icon: "/brand/isotype.svg" },
   openGraph: {
     type: "website",
