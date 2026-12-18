@@ -30,7 +30,7 @@ import { Marquee } from "@/components/ui/Marquee";
 import { CardIcon, LinkCard, RowCard } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { founders, partners, pressHighlights, resources, site, stats, themes } from "@/content/site";
+import { founders, partnerSpaceCount, partners, pressHighlights, resources, site, stats, themes } from "@/content/site";
 import { NEWSLETTER_SIGNUP_HREF } from "@/lib/newsletter";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
@@ -274,7 +274,7 @@ export default function Home() {
                   Préparer ma visite
                 </Button>
                 <Button href="/venues" variant="outline">
-                  Nos 26 Espaces Partenaires
+                  Nos {partnerSpaceCount} Espaces Partenaires
                 </Button>
               </div>
             </Reveal>

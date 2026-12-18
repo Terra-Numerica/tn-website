@@ -8,7 +8,7 @@ import { CheckList, Section } from "@/components/ui/Cards";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pageMaps, pageVideos, partnerSpaces, sciencetourTowns, site } from "@/content/site";
+import { pageMaps, pageVideos, partnerSpaceCount, partnerSpaceDepartments, partnerSpaces, sciencetourTowns, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
@@ -18,13 +18,6 @@ export const metadata: Metadata = {
   title: "Espaces de Culture Numérique",
   description: "Terra Numerica Sophia, le réseau des Espaces Partenaires Terra Numerica et le Science Tour dans toute la Région Sud.",
 };
-
-const depts = [
-  { n: 19, l: "Alpes-Maritimes (06)" },
-  { n: 5, l: "Var (83)" },
-  { n: 1, l: "Vaucluse (84)" },
-  { n: 1, l: "Alpes-de-Haute-Provence (04)" },
-];
 
 export default function Venues() {
   return (
@@ -64,13 +57,13 @@ export default function Venues() {
       </Section>
 
       <Section tone="white" id="partner-spaces">
-        <SectionHeading eyebrow="Réseau" title="Le réseau d’Espaces Partenaires Terra Numerica" intro="Un Espace Partenaire est un lieu, avec son territoire d’action, géré par une structure comme un établissement scolaire, une association ou une médiathèque, et chargé d’y mener des activités régulières de médiation scientifique. Terra Numerica en compte 26." />
+        <SectionHeading eyebrow="Réseau" title="Le réseau des Espaces Partenaires Terra Numerica" intro={`Un Espace Partenaire est un lieu, avec son territoire d’action, géré par une structure comme un établissement scolaire, une association ou une médiathèque, et chargé d’y mener des activités régulières de médiation scientifique. Terra Numerica en compte ${partnerSpaceCount}.`} />
         <div className={styles.stats}>
-          {depts.map((d, i) => (
-            <Reveal key={d.l} delay={i * 0.06}>
+          {partnerSpaceDepartments.map((d, i) => (
+            <Reveal key={d.code} delay={i * 0.06}>
               <div className={styles.stat}>
-                <Counter value={d.n} className={styles.statValue} />
-                <p className={styles.statLabel}>{d.l}</p>
+                <Counter value={d.count} className={styles.statValue} />
+                <p className={styles.statLabel}>{d.name} ({d.code})</p>
               </div>
             </Reveal>
           ))}
