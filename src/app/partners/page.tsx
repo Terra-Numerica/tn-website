@@ -8,7 +8,7 @@ import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Counter } from "@/components/ui/Counter";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pagePlaylists, partnerGroups, site } from "@/content/site";
+import { pagePlaylists, partnerSpaceCount, partnerSpaceDepartments, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
@@ -38,7 +38,7 @@ export default function Partners() {
           {[
             { v: 172000, s: "+", l: "personnes sensibilisées ou formées" },
             { v: 288, s: "", l: "lieux d’action différents" },
-            { v: 26, s: "", l: "Espaces Partenaires dans 4 départements" },
+            { v: partnerSpaceCount, s: "", l: `Espaces Partenaires dans ${partnerSpaceDepartments.length} départements` },
             { v: 100, s: "+", l: "partenaires mobilisés par le Science Tour" },
           ].map((x, i) => (
             <Reveal key={x.l} delay={i * 0.06} className={styles.stat}>
@@ -82,22 +82,6 @@ export default function Partners() {
             <YouTubeLite playlist={pagePlaylists.funders} title="Les financeurs de Terra Numerica" />
           </Reveal>
         </div>
-        <Reveal>
-          <dl className={styles.groups}>
-            {partnerGroups.map((g) => (
-              <div key={g.title} className={styles.group}>
-                <dt className={styles.groupTitle}>{g.title}</dt>
-                <dd>
-                  <ul className={styles.names}>
-                    {g.names.map((n) => (
-                      <li key={n} className={styles.name}>{n}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
       </Section>
 
       <CtaBand id="become-partner" title={<>Construisons <span className={effects.textGradient}>ensemble</span> la suite</>} text={typo("Un premier échange de 30 minutes suffit pour imaginer le partenariat qui vous ressemble.")}>
