@@ -22,7 +22,7 @@ export default function Contact() {
         <div className={styles.layout}>
           <Reveal className={styles.cards}>
             {[
-              { Icon: Mail, t: "E-mail", d: site.email, href: `mailto:${site.email}` },
+              { Icon: Mail, t: "Adresse électronique", d: site.email, href: `mailto:${site.email}` },
               { Icon: MapPin, t: site.address.place, d: `${site.address.street}, ${site.address.city}`, href: site.address.mapsUrl },
             ].map(({ Icon, t, d, href }) => (
               <RowCard key={t} href={href}>
