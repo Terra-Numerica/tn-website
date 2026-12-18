@@ -6,4 +6,10 @@ resources:
   - title: Livret du Science Tour
     text: 60 pages, 40 fiches d’activités conçues avec Les Petits Débrouillards et dix partenaires.
     href: /resources/science-tour-booklet
-    tag: PDF · 2025
+    tag: PDF · version 2025
+# Shown on the resources page only (not in the list above, which the home page also uses).
+onlineGames:
+  title: Jeux en ligne
+  text: Des applications en ligne à vocation ludique pour découvrir le numérique en jouant.
+  href: https://app-ce0d80e1-5b53-4889-9c2a-cb6ebd0b8dc4.cleverapps.io/
+  tag: Applications en ligne

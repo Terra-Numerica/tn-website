@@ -135,10 +135,12 @@ export const { modules: schoolModules, flagshipEvents } = load(
   }),
 );
 
-export const { resources } = load(
+const resourceCard = object({ title: text, text, href: link, tag: text });
+
+export const { resources, onlineGames } = load(
   "resources.yml",
   resourcesData,
-  object({ resources: list(object({ title: text, text, href: link, tag: text })) }),
+  object({ resources: list(resourceCard), onlineGames: resourceCard }),
 );
 
 export const { sciencetourTowns, partnerSpaces } = load(

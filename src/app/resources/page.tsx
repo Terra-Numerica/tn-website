@@ -8,7 +8,7 @@ import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { FeatureCard, LinkCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
-import { pageVideos, resources } from "@/content/site";
+import { onlineGames, pageVideos, resources } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
@@ -29,10 +29,13 @@ export default function Resources() {
       <Section>
         <div className={styles.cards}>
           {resources.map((r, i) => (
-            <LinkCard key={r.title} href={r.href} kicker={r.tag} title={r.title} titleAs="h2" action="Accéder" delay={(i % 2) * 0.08}>
+            <LinkCard key={r.title} href={r.href} kicker={r.tag} title={r.title} titleAs="h2" action="Accéder" delay={i * 0.08}>
               {r.text}
             </LinkCard>
           ))}
+          <LinkCard href={onlineGames.href} kicker={onlineGames.tag} title={onlineGames.title} titleAs="h2" action="Accéder" delay={resources.length * 0.08}>
+            {onlineGames.text}
+          </LinkCard>
         </div>
         <Reveal className={styles.video}>
           <YouTubeLite id={pageVideos.resources} title="Les ressources ludiques Terra Numerica" />
