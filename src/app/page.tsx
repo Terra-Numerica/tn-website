@@ -101,7 +101,7 @@ export default function Home() {
                   {f}
                 </li>
               ))}
-              <li className={styles.backersExtra}>+ l’Éducation nationale et ~50 partenaires</li>
+              <li className={styles.backersExtra}>avec le concours de l’Éducation nationale et ~50 partenaires</li>
             </ul>
           </div>
         </div>
