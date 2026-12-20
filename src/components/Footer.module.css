@@ -30,17 +30,6 @@
   color: rgb(255 255 255 / 65%);
 }
 
-.agenda {
-  margin-top: 1.25rem;
-  font-size: 0.875rem;
-  line-height: calc(1.25 / 0.875);
-}
-
-.agendaLink {
-  font-weight: 600;
-  color: var(--tn-yellow);
-}
-
 .contact {
   display: grid;
   gap: 0.5rem;
@@ -155,10 +144,6 @@
 }
 
 @media (hover: hover) {
-  .agendaLink:hover {
-    text-decoration: underline;
-  }
-
   .contactLink:hover,
   .link:hover {
     color: #fff;
