@@ -11,14 +11,17 @@ export function PageHero({
   title,
   intro,
   children,
+  compact,
 }: {
   eyebrow: string;
   title: ReactNode;
   intro?: ReactNode;
   children?: ReactNode;
+  /** Lower banner, for working pages (results, sheets) where the content matters more than the headline. */
+  compact?: boolean;
 }) {
   return (
-    <section className={styles.hero}>
+    <section className={cx(styles.hero, compact && styles.compact)}>
       <NetworkCanvas density={0.6} className={styles.canvas} />
       <div className={styles.glowBlue} aria-hidden />
       <div className={styles.glowYellow} aria-hidden />

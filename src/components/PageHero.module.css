@@ -89,3 +89,68 @@
     font-size: 3.75rem;
   }
 }
+
+/* Compact variant: same banner, a lot less height. */
+.hero.compact {
+  padding-top: 6.5rem;
+  padding-bottom: 2rem;
+}
+
+.compact .title {
+  margin-top: 0.75rem;
+  font-size: clamp(1.75rem, 8vw, 2rem);
+}
+
+.compact .intro {
+  margin-top: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.compact .actions {
+  margin-top: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .hero.compact {
+    padding-top: 7rem;
+    padding-bottom: 2.5rem;
+  }
+
+  .compact .title {
+    font-size: 2.25rem;
+  }
+
+  .compact .intro {
+    font-size: 1.125rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  /* The actions go to the right of the text, level with the bottom of the intro. */
+  .compact .text {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    max-width: none;
+  }
+
+  .compact .text > :not(.actions) {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .compact .actions {
+    grid-column: 2;
+    /* Spans the rows of the eyebrow, the title and the intro. */
+    grid-row: 1 / span 3;
+    align-self: end;
+    margin-top: 0;
+  }
+}
+
+@media (min-width: 64rem) {
+  .compact .title {
+    font-size: 2.5rem;
+  }
+}
