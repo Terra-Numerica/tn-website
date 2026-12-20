@@ -175,7 +175,7 @@ export default function Home() {
       </section>
 
       {/* ───────────── ROSETTE ───────────── */}
-      <RosetteSection withCommitments={false} />
+      <RosetteSection />
 
       {/* ───────────── KEY FIGURES ───────────── */}
       <section className={styles.impact}>

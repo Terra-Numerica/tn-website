@@ -3,6 +3,7 @@ import { FlaskConical, Hammer, Scale } from "@/components/icons";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
+import { Commitments } from "@/components/Commitments";
 import { RosetteSection } from "@/components/RosetteSection";
 import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
@@ -25,6 +26,8 @@ export default function Resources() {
         title={<><span className={effects.textGradient}>Nous partageons</span> tout ce que nous créons.</>}
         intro="Créées au sein du Lab Créativité, nos ressources ludiques permettent de découvrir, explorer et expérimenter le numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
       />
+
+      <RosetteSection />
 
       <Section>
         <div className={styles.cards}>
@@ -58,7 +61,7 @@ export default function Resources() {
         </div>
       </Section>
 
-      <RosetteSection />
+      <Commitments />
 
       <CtaBand id="create-with-us" title={<>Envie de <span className={effects.textGradient}>créer avec nous</span> ?</>} text="Rejoignez un groupe de travail ou proposez votre propre atelier.">
         <Button href="/lab">Le Lab Créativité</Button>
