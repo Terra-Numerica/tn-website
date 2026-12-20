@@ -38,6 +38,9 @@ menu:
       - label: Toutes nos offres
         href: /offers
         desc: Pour tous les publics et tous les niveaux
+      - label: Catalogue des activités
+        href: /resources/search
+        desc: Rechercher par mot-clé, type ou niveau
       - label: Scolaires & jeunes
         href: /schools
         desc: Modules Déclic, Exploratoire, Expédition, stages
