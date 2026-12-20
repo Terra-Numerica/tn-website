@@ -35,7 +35,7 @@ const activities: ActivityDetail[] = names.map((name, i) => ({
     "Texte **fictif** servant à la mise au point de la fiche.\n\n# Objectifs\n\n- Observer\n- Formuler une hypothèse\n- La mettre à l’épreuve\n\n## Déroulement\n\n1. Présenter le défi\n2. Laisser les participants chercher\n3. Mettre en commun",
   provider: { name: "Terra Numerica Sophia" },
   related_subjects: ["Mathématiques", "Technologie"],
-  variant_of: null,
+  variant_of: i === 5 ? { uuid: "00000000-0000-0000-0000-000000000001", name: names[0] } : null,
   addit_info: {
     duration: "PT1H30M",
     deployment_duration: "PT15M",

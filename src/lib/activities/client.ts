@@ -46,6 +46,7 @@ function httpClient(baseUrl: string, appId: string): ActivitiesClient {
   }
 
   let filters: Promise<Filters> | null = null;
+  const get = (id: string) => getJson<ActivityDetail>(`/act/${encodeURIComponent(id)}`, {});
 
   return {
     search: (keywords, page) =>
@@ -73,7 +74,20 @@ function httpClient(baseUrl: string, appId: string): ActivitiesClient {
       for (const type of criteria.types) query.push(["type", type]);
       // The levels are combined with "or": an activity for any class suits whatever class is asked.
       if (criteria.levels.length > 0) for (const level of [...criteria.levels, ANY_LEVEL]) query.push(["level", level]);
-      return getJson<ActivityPage>("/act/", query);
+      return getJson<ActivityPage>("/act/", query).then(async (page) => {
+        // The list does not say which activity a variant derives from, the sheet does.
+        await Promise.all(
+          page.activities
+            .filter((a) => a.is_variant && !a.variant_of)
+            .map((a) =>
+              get(a.id).then(
+                (detail) => void (a.variant_of = detail.variant_of),
+                () => {}, // the card then says "Variante" only
+              ),
+            ),
+        );
+        return page;
+      });
     },
     filters: () =>
       (filters ??= Promise.all([getJson<FilterChoice[]>("/enum/types", {}), getJson<FilterChoice[]>("/enum/levels", {})]).then(
@@ -83,7 +97,7 @@ function httpClient(baseUrl: string, appId: string): ActivitiesClient {
           throw err;
         },
       )),
-    get: (id) => getJson<ActivityDetail>(`/act/${encodeURIComponent(id)}`, {}),
+    get,
     mediaUrl: (path) => new URL(path, baseUrl).href,
   };
 }
