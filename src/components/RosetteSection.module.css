@@ -16,3 +16,9 @@
 .rosette {
   margin-top: 3.5rem;
 }
+
+.search {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.5rem;
+}

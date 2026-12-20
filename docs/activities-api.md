@@ -32,12 +32,28 @@ The identifier is sent in the `X-App-Id` header (without it, or if unknown: 401)
 | Page | Request |
 |---|---|
 | List | `GET /act/?search=…&exclude_aliases=false&exclude_variants=true&limit=10&offset=…` |
+| Search page | `GET /act/?status=operational[&status=to_be_validated][&search=…][&type=…]*[&level=…]*&exclude_aliases=false&exclude_variants=true&limit=10&offset=…` |
+| Filter values | `GET /enum/types`, `GET /enum/levels` (`{code, query_arg, label}`; `query_arg` is the value to send) |
 | Sheet | `GET /act/{id}` |
 
 Without `status`, only the operational activities are listed. The aliases (activities borrowed from another collection, seen as belonging to the one read) are listed too: the request says `exclude_aliases=false` (the default of the API) on purpose, so that nobody turns it on again. `search` combines
 the `keywords` of the theme (`content/rosette.yml`) in the PostgreSQL `websearch`
 syntax: `cryptographie or chiffrement or "code secret"`. Words are compared by
 their French stem.
+
+### Search page (`/resources/search/`)
+
+The criteria are in the address of the page (`?q=…&type=…&level=…&prep=1&page=…`, see
+`src/lib/activities/criteria.ts`), and only a validated form changes it. `type` and `level`
+are lists combined with "or"; no value means no restriction, so nothing is sent when all the
+values are ticked (the activities which have no level would disappear otherwise).
+`level=any` (activity for any class) is sent with every level restriction, so that such an
+activity suits whatever class is asked. `prep=1` adds the status `to_be_validated`
+("Inclure les activités en préparation"); the other statuses belong to the application of
+the contributors. A sheet reached from the search keeps the address to go back to in `from`
+(only a path under `/resources/` is accepted).
+
+The free text goes to `search` as typed, except that the French word "ou" (outside quotation marks) becomes `or`, the operator of the portal (`toWebsearch`): "ou" is a stop word of its search and would be dropped, so "robot ou électronique" would ask for both words. **The search of the portal is sensitive to accents** (checked on 2026-12-20: "électronique" finds 1 activity, "electronique" none); to be reported to the portal team.
 
 ## Texts
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { internalPath, SEARCH_PATH } from "@/lib/activities/criteria";
 import { useActivities } from "@/lib/activities/useActivities";
 import type { ActivityInfo } from "@/lib/activities/types";
 import { ActivityStatus } from "./ActivityStatus";
@@ -32,12 +33,14 @@ function facts(info: ActivityInfo): [string, string][] {
   return rows.filter((row): row is [string, string] => Boolean(row[1]));
 }
 
-/** Sheet of the activity given in the address (`?id=…`; `theme` leads back to its list). */
+/** Sheet of the activity given in the address (`?id=…`; `from` leads back to the page it was reached from, `theme` to the list of a theme). */
 export function ActivitySheet() {
   const params = useSearchParams();
   const id = params.get("id") ?? "";
   const theme = params.get("theme");
-  const back = theme ? `/resources/activities/?theme=${encodeURIComponent(theme)}` : "/resources/";
+  const from = internalPath(params.get("from"));
+  const back = from ?? (theme ? `/resources/activities/?theme=${encodeURIComponent(theme)}` : "/resources/");
+  const backLabel = from?.startsWith(SEARCH_PATH) ? "Retour aux résultats" : from || theme ? "Retour à la liste" : "Retour à la rosace";
 
   const state = useActivities(id, (client) => client.get(id));
   const activity = state.status === "ready" ? state.data : null;
@@ -47,7 +50,7 @@ export function ActivitySheet() {
     <>
       <PageHero compact eyebrow={activity?.type.label ?? "Activité"} title={activity?.name ?? "Fiche d’activité"} intro={activity?.short_description}>
         <Button href={back} variant="secondary" icon={false}>
-          {theme ? "Retour à la liste" : "Retour à la rosace"}
+          {backLabel}
         </Button>
       </PageHero>
 

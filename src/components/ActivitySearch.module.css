@@ -1,0 +1,246 @@
+.form {
+  margin-bottom: 1.25rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* The field and its two buttons wrap on narrow screens: the field takes a whole line. */
+.field {
+  display: flex;
+  min-width: min(100%, 16rem);
+  flex: 1 1 20rem;
+  align-items: center;
+  gap: 0.625rem;
+  border-radius: 9999px;
+  background-color: #fff;
+  padding: 0.625rem 1.125rem;
+  color: var(--tn-muted);
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 18%);
+  transition: box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.field:focus-within {
+  box-shadow: 0 0 0 2px var(--tn-navy);
+}
+
+.icon {
+  width: 1.125rem;
+  height: 1.125rem;
+  flex-shrink: 0;
+}
+
+.input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  /* 16px at least, so that phones do not zoom in when the field is focused. */
+  font-size: 1rem;
+  color: var(--tn-ink);
+}
+
+.input::placeholder {
+  color: var(--tn-muted);
+}
+
+.submit,
+.toggle {
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 150ms;
+}
+
+.submit {
+  background-color: var(--tn-navy);
+  color: #fff;
+}
+
+.toggle {
+  background-color: #fff;
+  color: var(--tn-navy);
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 18%);
+}
+
+.submit:focus-visible,
+.toggle:focus-visible,
+.pill:focus-visible,
+.cycleName:focus-visible,
+.chip:focus-visible,
+.reset:focus-visible {
+  outline: 2px solid var(--tn-navy);
+  outline-offset: 2px;
+}
+
+.hint {
+  margin-top: 0.5rem;
+  padding-inline: 0.5rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--tn-muted);
+}
+
+.hint code {
+  border-radius: 0.25rem;
+  background-color: rgb(26 24 45 / 6%);
+  padding: 0.0625rem 0.25rem;
+}
+
+.panel {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1rem;
+  border-radius: 1.25rem;
+  background-color: #fff;
+  padding: 1.25rem;
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 10%);
+}
+
+.group {
+  display: grid;
+  gap: 0.625rem;
+  border: 0;
+  padding: 0;
+}
+
+.group legend {
+  margin-bottom: 0.625rem;
+  padding: 0;
+  font-weight: 700;
+  color: var(--tn-navy);
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.pill {
+  border-radius: 9999px;
+  background-color: #fff;
+  padding: 0.3125rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--tn-navy);
+  cursor: pointer;
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 25%);
+  transition: background-color 150ms;
+}
+
+.pressed {
+  background-color: var(--tn-navy);
+  color: #fff;
+  box-shadow: 0 0 0 1px var(--tn-navy);
+}
+
+.cycles {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.375rem;
+}
+
+.cycle {
+  display: grid;
+  gap: 0.375rem;
+}
+
+/* The name of a cycle ticks all its classes: it looks like a label, not like a pill. */
+.cycleName {
+  justify-self: start;
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--tn-muted);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.cycleName:hover,
+.cycleName[aria-pressed="true"] {
+  color: var(--tn-navy);
+  text-decoration-color: currentcolor;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  color: var(--tn-navy);
+  cursor: pointer;
+}
+
+.check input {
+  width: 1.125rem;
+  height: 1.125rem;
+  accent-color: var(--tn-navy);
+}
+
+.apply {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.chip {
+  display: inline-block;
+  border-radius: 9999px;
+  background-color: rgb(26 24 45 / 8%);
+  padding: 0.25rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tn-navy);
+}
+
+.reset {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--tn-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 40rem) {
+  .cycle {
+    grid-template-columns: 6.5rem 1fr;
+    align-items: start;
+  }
+
+  .cycleName {
+    padding-top: 0.4375rem;
+  }
+}
+
+@media (hover: hover) {
+  .submit:hover {
+    background-color: var(--tn-navy-3);
+  }
+
+  .toggle:hover,
+  .pill:not(.pressed):hover {
+    background-color: rgb(26 24 45 / 6%);
+  }
+
+  .chip:hover {
+    background-color: rgb(26 24 45 / 14%);
+  }
+}

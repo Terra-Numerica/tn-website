@@ -17,7 +17,7 @@ const site = process.argv[2] ?? "out";
 const output = process.argv[3] ?? path.join(site, "search-index.json");
 
 /** Pages that are not worth searching: errors, the editor, pages filled in the browser. */
-const SKIPPED = [/^\/404\/$/, /^\/_not-found\/$/, /^\/admin\//, /^\/_next\//, /^\/resources\/activities\//];
+const SKIPPED = [/^\/404\/$/, /^\/_not-found\/$/, /^\/admin\//, /^\/_next\//, /^\/resources\/activities\//, /^\/resources\/search\//];
 /** Pages with less text than this (in characters) are left out. */
 const MIN_TEXT = 120;
 

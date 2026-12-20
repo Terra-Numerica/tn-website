@@ -1,3 +1,4 @@
+import { CatalogSearchLink } from "./CatalogSearchLink";
 import { Rosette } from "./Rosette";
 import { Reveal } from "./ui/Reveal";
 import { SectionHeading } from "./ui/SectionHeading";
@@ -20,6 +21,7 @@ export function RosetteSection({ id = "ateliers" }: { id?: string }) {
         <Reveal className={styles.rosette}>
           <Rosette />
         </Reveal>
+        <CatalogSearchLink className={styles.search} />
       </div>
     </section>
   );

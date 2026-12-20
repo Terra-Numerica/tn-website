@@ -10,13 +10,22 @@
  * override it. Next inlines them at build time, so they must never be defined
  * on the hosting platform.
  */
+import { ANY_LEVEL, toWebsearch, type Criteria } from "./criteria";
 import type { ActivityDetail, ActivityPage } from "./types";
 
 export const PAGE_SIZE = 10;
 
+/** A value of a filter, as listed by the portal. */
+export type FilterChoice = { query_arg: string; label: string };
+export type Filters = { types: FilterChoice[]; levels: FilterChoice[] };
+
 export interface ActivitiesClient {
   /** Activities matching any of the keywords; `page` starts at 1. */
   search(keywords: readonly string[], page: number): Promise<ActivityPage>;
+  /** Activities matching the criteria of the search page; `page` starts at 1. */
+  find(criteria: Criteria, page: number): Promise<ActivityPage>;
+  /** Types of activity and school levels that can be asked for, in the order to show them. */
+  filters(): Promise<Filters>;
   /** Full description of one activity (its long texts are Markdown). */
   get(id: string): Promise<ActivityDetail>;
   /** Address of an illustration or document returned by the API. */
@@ -27,7 +36,7 @@ export interface ActivitiesClient {
 const anyOf = (keywords: readonly string[]) => keywords.map((k) => (k.includes(" ") ? `"${k}"` : k)).join(" or ");
 
 function httpClient(baseUrl: string, appId: string): ActivitiesClient {
-  async function getJson<T>(path: string, query: Record<string, string>): Promise<T> {
+  async function getJson<T>(path: string, query: Record<string, string> | [string, string][]): Promise<T> {
     const res = await fetch(`${baseUrl}${path}?${new URLSearchParams(query)}`, {
       headers: { "X-App-Id": appId },
       credentials: "omit",
@@ -35,6 +44,8 @@ function httpClient(baseUrl: string, appId: string): ActivitiesClient {
     if (!res.ok) throw new Error(`activities API ${path}: HTTP ${res.status}`);
     return (await res.json()) as T;
   }
+
+  let filters: Promise<Filters> | null = null;
 
   return {
     search: (keywords, page) =>
@@ -46,6 +57,31 @@ function httpClient(baseUrl: string, appId: string): ActivitiesClient {
         limit: String(PAGE_SIZE),
         offset: String((page - 1) * PAGE_SIZE),
       }),
+    find: (criteria, page) => {
+      const query: [string, string][] = [
+        ["status", "operational"],
+        // Aliases are activities borrowed from another collection: they belong to this one.
+        ["exclude_aliases", "false"],
+        ["exclude_variants", "true"],
+        ["limit", String(PAGE_SIZE)],
+        ["offset", String((page - 1) * PAGE_SIZE)],
+      ];
+      if (criteria.preparing) query.push(["status", "to_be_validated"]);
+      const text = toWebsearch(criteria.text.trim());
+      if (text) query.push(["search", text]);
+      for (const type of criteria.types) query.push(["type", type]);
+      // The levels are combined with "or": an activity for any class suits whatever class is asked.
+      if (criteria.levels.length > 0) for (const level of [...criteria.levels, ANY_LEVEL]) query.push(["level", level]);
+      return getJson<ActivityPage>("/act/", query);
+    },
+    filters: () =>
+      (filters ??= Promise.all([getJson<FilterChoice[]>("/enum/types", {}), getJson<FilterChoice[]>("/enum/levels", {})]).then(
+        ([types, levels]) => ({ types, levels }),
+        (err) => {
+          filters = null;
+          throw err;
+        },
+      )),
     get: (id) => getJson<ActivityDetail>(`/act/${encodeURIComponent(id)}`, {}),
     mediaUrl: (path) => new URL(path, baseUrl).href,
   };
