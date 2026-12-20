@@ -39,7 +39,7 @@ export default function Partners() {
             { v: 172000, s: "+", l: "personnes sensibilisées ou formées" },
             { v: 288, s: "", l: "lieux d’action différents" },
             { v: partnerSpaceCount, s: "", l: `Espaces Partenaires dans ${partnerSpaceDepartments.length} départements` },
-            { v: 100, s: "+", l: "partenaires mobilisés par le Science Tour" },
+            { v: 100, s: "+", l: "partenaires mobilisés par le Science Tour Terra Numerica" },
           ].map((x, i) => (
             <Reveal key={x.l} delay={i * 0.06} className={styles.stat}>
               <Counter value={x.v} suffix={x.s} className={cx(styles.statValue, effects.textGradient)} />
@@ -62,7 +62,7 @@ export default function Partners() {
       <Section id="support-types">
         <SectionHeading eyebrow="Comment agir" title="Choisissez votre façon de contribuer" />
         <div className={styles.options}>
-          <FeatureCard Icon={Coins} title="Mécénat financier" kicker="Fondations, entreprises">Financez un dispositif (Science Tour, stages, nouvelles ressources) ou soutenez le fonctionnement global du lieu.</FeatureCard>
+          <FeatureCard Icon={Coins} title="Mécénat financier" kicker="Fondations, entreprises">Financez un dispositif (Science Tour Terra Numerica, stages, nouvelles ressources) ou soutenez le fonctionnement global du lieu.</FeatureCard>
           <FeatureCard Icon={Hammer} title="Sponsoring d’un programme" kicker="Exemple : Orange & le Trophée des Makers" delay={0.08}>Associez votre marque à un dispositif emblématique et à ses lauréats.</FeatureCard>
           <FeatureCard Icon={HeartHandshake} title="Partenariat structurant" kicker="Laboratoires, collectivités, associations">Co-créez des ateliers autour de vos recherches et de vos innovations, et dialoguez avec le grand public.</FeatureCard>
           <FeatureCard Icon={Gift} title="Mécénat de compétences & matériel" kicker="Toutes structures" delay={0.08}>Prêtez vos experts, accueillez des stagiaires, donnez du matériel pour nos ateliers.</FeatureCard>

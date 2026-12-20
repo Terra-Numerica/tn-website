@@ -332,7 +332,7 @@ export default function Home() {
           <div className={styles.benefits}>
             {[
               { Icon: Rocket, t: "Faire naître des vocations", d: "Stages, forums métiers, rencontres avec vos équipes : vous inspirez la relève, filles et garçons." },
-              { Icon: School, t: "Toucher tous les territoires", d: "Le Science Tour a mobilisé 100+ partenaires dans 3 départements, souvent en zone rurale." },
+              { Icon: School, t: "Toucher tous les territoires", d: "Le Science Tour Terra Numerica a mobilisé 100+ partenaires dans 3 départements, souvent en zone rurale." },
               { Icon: Lightbulb, t: "Valoriser vos innovations", d: "On transforme vos sujets de R&D en ateliers grand public. Comme avec Orange et le Trophée des Makers." },
               { Icon: HeartHandshake, t: "Engager vos collaborateurs", d: "Mécénat de compétences, team building, bénévolat : un projet qui a du sens." },
             ].map(({ Icon, t, d }, i) => (

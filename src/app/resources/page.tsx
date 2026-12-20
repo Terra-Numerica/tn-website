@@ -14,7 +14,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Ressources ludiques",
-  description: "Manuel Galéjade, livret du Science Tour, rosace des ateliers : des ressources libres pour découvrir le numérique.",
+  description: "Manuel Galéjade, livret du Science Tour Terra Numerica, rosace des ateliers : des ressources libres pour découvrir le numérique.",
 };
 
 export default function Resources() {

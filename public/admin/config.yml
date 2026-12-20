@@ -314,11 +314,11 @@ collections:
                         fields:
                           - { name: id, label: Identifiant YouTube, widget: string }
                           - { name: title, label: Titre de la vidéo, widget: string }
-              - { <<: *page, name: scienceTourBooklet, label: Livret du Science Tour }
+              - { <<: *page, name: scienceTourBooklet, label: Livret du Science Tour Terra Numerica }
               - { <<: *page, name: makersTrophy, label: Trophée des Makers }
               - { <<: *page, name: nsiWeekMarseille, label: Semaine NSI de Marseille }
               - { <<: *page, name: elementaryProgramme, label: Programme élémentaire }
               - { <<: *page, name: elementaryProgrammeVsa, label: Programme élémentaire Valbonne Sophia Antipolis }
-              - { <<: *page, name: scienceTour, label: Science Tour }
+              - { <<: *page, name: scienceTour, label: Science Tour Terra Numerica }
               - { <<: *page, name: year10Internships, label: Stages de seconde }
               - { <<: *page, name: year9Internships, label: Stages de troisième }
