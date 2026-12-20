@@ -131,7 +131,9 @@ export function SiteSearch({
           autoCapitalize="off"
           spellCheck={false}
           enterKeyHint="search"
-          placeholder={shortcut ? "Rechercher ( / )" : "Rechercher"}
+          // "Chercher" is contained in the accessible name above, as it should be, and takes two letters less.
+          placeholder="Chercher dans le site"
+          title={shortcut ? "Raccourci : touche /" : undefined}
           value={query}
           className={styles.input}
           onFocus={reopen}
