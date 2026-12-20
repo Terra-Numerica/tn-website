@@ -1,0 +1,121 @@
+.root {
+  position: relative;
+}
+
+.field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background-color: rgb(255 255 255 / 8%);
+  padding: 0.5rem 1rem;
+  color: rgb(255 255 255 / 70%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 15%);
+  transition:
+    background-color 150ms cubic-bezier(0.4, 0, 0.2, 1),
+    box-shadow 150ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The focus ring is drawn on the whole field, not on the bare input. */
+.field:focus-within {
+  background-color: rgb(255 255 255 / 12%);
+  box-shadow: 0 0 0 2px var(--tn-yellow);
+}
+
+.icon {
+  width: 1rem;
+  height: 1rem;
+  flex-shrink: 0;
+}
+
+.input {
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: #fff;
+}
+
+.input::placeholder {
+  color: rgb(255 255 255 / 55%);
+}
+
+/* Results: same surface as the menu drop-downs. */
+.panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.75rem);
+  z-index: 10;
+  width: 26rem;
+  max-width: calc(100vw - 2rem);
+  max-height: calc(100dvh - 7rem);
+  overflow-y: auto;
+  border-radius: 1rem;
+  background-color: rgb(35 32 56 / 95%);
+  padding: 0.5rem;
+  box-shadow:
+    0 0 0 1px rgb(255 255 255 / 10%),
+    0 25px 50px -12px rgb(0 0 0 / 25%);
+  backdrop-filter: blur(24px);
+}
+
+.message {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  color: rgb(255 255 255 / 70%);
+}
+
+.result {
+  display: block;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+}
+
+.resultActive {
+  background-color: rgb(255 255 255 / 8%);
+}
+
+.resultTitle {
+  display: block;
+  font-size: 0.875rem;
+  line-height: calc(1.25 / 0.875);
+  font-weight: 600;
+  color: #fff;
+}
+
+.resultExcerpt {
+  display: block;
+  margin-top: 0.125rem;
+  font-size: 0.75rem;
+  line-height: 1.4;
+  color: rgb(255 255 255 / 60%);
+}
+
+.resultExcerpt mark {
+  background: none;
+  font-weight: 600;
+  color: var(--tn-yellow);
+}
+
+/* In the mobile menu: results follow the field instead of floating over the page. */
+.inline .field {
+  padding-block: 0.75rem;
+}
+
+/* 16px at least, or iOS zooms the page when the field gets the focus. */
+.inline .input {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.inline .panel {
+  position: static;
+  width: auto;
+  max-width: none;
+  max-height: none;
+  margin-top: 0.75rem;
+}

@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Menu, X } from "@/components/icons";
 import { Logo } from "./Logo";
+import { SiteSearch } from "./SiteSearch";
 import { nav } from "@/content/site";
 import { cx } from "@/lib/cx";
 import layout from "@/styles/layout.module.css";
@@ -16,6 +17,8 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const [menu, setMenu] = useState<string | null>(null);
+  // Kept here, not in the field, so that it survives the mobile menu closing.
+  const [searchQuery, setSearchQuery] = useState("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -102,13 +105,8 @@ export function Header() {
           </ul>
         </nav>
 
-        <div className={styles.cta}>
-          <Link
-            href="/contact"
-            className={styles.ctaLink}
-          >
-            Nous contacter
-          </Link>
+        <div className={styles.search}>
+          <SiteSearch query={searchQuery} onQueryChange={setSearchQuery} shortcut />
         </div>
 
         <button
@@ -132,6 +130,7 @@ export function Header() {
             className={styles.mobilePanel}
           >
             <nav aria-label="Navigation mobile" className={cx(layout.container, styles.mobileNav)}>
+              <SiteSearch query={searchQuery} onQueryChange={setSearchQuery} inline />
               {nav.map((item) =>
                 "items" in item ? (
                   <div key={item.label} className={styles.group}>
@@ -156,11 +155,6 @@ export function Header() {
                   </Link>
                 ),
               )}
-              <div className={styles.mobileActions}>
-                <Link href="/contact" className={styles.mobileCta}>
-                  Nous contacter
-                </Link>
-              </div>
             </nav>
           </motion.div>
         )}

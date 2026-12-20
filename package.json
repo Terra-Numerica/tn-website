@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node tools/check-files.mjs && next build && node -e \"require('fs').writeFileSync('out/.gitkeep', '')\"",
+    "build": "node tools/check-files.mjs && next build && node tools/build-search-index.mjs && node -e \"require('fs').writeFileSync('out/.gitkeep', '')\"",
     "start": "next start",
     "lint": "eslint"
   },
