@@ -12,7 +12,7 @@ export function ActivityCards({ activities, href }: { activities: ActivitySummar
           <Link className={styles.item} href={href(a)}>
             <span className={styles.badges}>
               <span className={styles.badge}>{a.type.label}</span>
-              {a.is_variant && <span className={styles.badge}>Variante</span>}
+              {a.is_variant && <span className={styles.variantBadge}>{a.variant_of ? `Variante de ${a.variant_of.name}` : "Variante"}</span>}
               {a.status.code !== OPERATIONAL && <span className={styles.badge}>En préparation</span>}
             </span>
             <h2 className={styles.name}>{a.name}</h2>

@@ -11,6 +11,8 @@ export type ActivitySummary = {
   name: string;
   status: { code: number; label: string };
   is_variant: boolean;
+  /** Only in the sheet of the portal for now; the site completes the list when it is missing. */
+  variant_of?: Reference | null;
   short_description: string;
   type: { name: string; label: string };
   levels: Choice[];

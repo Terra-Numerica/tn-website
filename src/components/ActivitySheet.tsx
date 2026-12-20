@@ -40,6 +40,8 @@ export function ActivitySheet() {
   const theme = params.get("theme");
   const from = internalPath(params.get("from"));
   const back = from ?? (theme ? `/resources/activities/?theme=${encodeURIComponent(theme)}` : "/resources/");
+  // What leads back from this sheet must also lead back from the sheet of its source activity.
+  const origin = [from && `from=${encodeURIComponent(from)}`, theme && `theme=${encodeURIComponent(theme)}`].filter(Boolean).join("&");
   const backLabel = from?.startsWith(SEARCH_PATH) ? "Retour aux résultats" : from || theme ? "Retour à la liste" : "Retour à la rosace";
 
   const state = useActivities(id, (client) => client.get(id));
@@ -64,7 +66,7 @@ export function ActivitySheet() {
               {state.data.variant_of && (
                 <p>
                   Variante de{" "}
-                  <Link className={effects.accentLink} href={`/resources/activities/sheet/?id=${state.data.variant_of.uuid}`}>
+                  <Link className={effects.accentLink} href={`/resources/activities/sheet/?id=${state.data.variant_of.uuid}${origin && `&${origin}`}`}>
                     {state.data.variant_of.name}
                   </Link>
                 </p>
