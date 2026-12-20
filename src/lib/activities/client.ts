@@ -40,7 +40,8 @@ function httpClient(baseUrl: string, appId: string): ActivitiesClient {
     search: (keywords, page) =>
       getJson<ActivityPage>("/act/", {
         search: anyOf(keywords),
-        exclude_aliases: "true",
+        // Aliases are activities borrowed from another collection: they belong to this one.
+        exclude_aliases: "false",
         exclude_variants: "true",
         limit: String(PAGE_SIZE),
         offset: String((page - 1) * PAGE_SIZE),

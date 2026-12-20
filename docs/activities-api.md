@@ -31,10 +31,10 @@ The identifier is sent in the `X-App-Id` header (without it, or if unknown: 401)
 
 | Page | Request |
 |---|---|
-| List | `GET /act/?search=…&exclude_aliases=true&exclude_variants=true&limit=10&offset=…` |
+| List | `GET /act/?search=…&exclude_aliases=false&exclude_variants=true&limit=10&offset=…` |
 | Sheet | `GET /act/{id}` |
 
-Without `status`, only the operational activities are listed. `search` combines
+Without `status`, only the operational activities are listed. The aliases (activities borrowed from another collection, seen as belonging to the one read) are listed too: the request says `exclude_aliases=false` (the default of the API) on purpose, so that nobody turns it on again. `search` combines
 the `keywords` of the theme (`content/rosette.yml`) in the PostgreSQL `websearch`
 syntax: `cryptographie or chiffrement or "code secret"`. Words are compared by
 their French stem.
