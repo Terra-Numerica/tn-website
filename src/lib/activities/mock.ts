@@ -4,6 +4,7 @@
  * returned. Test the other states with `&mock=error` or `&mock=empty` in the URL.
  */
 import { PAGE_SIZE, type ActivitiesClient } from "./client";
+import { OPERATIONAL } from "./types";
 import type { ActivityDetail } from "./types";
 
 const names = [
@@ -24,6 +25,8 @@ const names = [
 const activities: ActivityDetail[] = names.map((name, i) => ({
   id: `00000000-0000-0000-0000-${String(i + 1).padStart(12, "0")}`,
   name,
+  // The fourth one is still being prepared.
+  status: i === 3 ? { code: 3, label: "à valider" } : { code: OPERATIONAL, label: "opérationnel" },
   short_description: "Activité fictive : une description courte, telle que la saisit la personne qui propose l’atelier.",
   type: i % 3 === 2 ? { name: "demonstrator", label: "Démonstrateur" } : { name: "workshop", label: "Atelier" },
   levels: [{ label: "Cycle 3" }, { label: "Collège" }],
@@ -59,6 +62,32 @@ export const mockClient: ActivitiesClient = {
   async search(_keywords, page) {
     const all = state() === "empty" ? [] : activities;
     return { activities: all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total_count: all.length };
+  },
+  async find(criteria, page) {
+    const text = criteria.text.toLowerCase();
+    const all =
+      state() === "empty"
+        ? []
+        : activities.filter(
+            (a) =>
+              (a.status.code === OPERATIONAL || criteria.preparing) &&
+              (!text || a.name.toLowerCase().includes(text)) &&
+              (criteria.types.length === 0 || criteria.types.includes(a.type.name)),
+          );
+    return { activities: all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total_count: all.length };
+  },
+  async filters() {
+    return {
+      types: [
+        { query_arg: "workshop", label: "Atelier" },
+        { query_arg: "demonstrator", label: "Démonstrateur" },
+        { query_arg: "conference", label: "Conférence" },
+      ],
+      levels: ["mat", "cp", "ce1", "ce2", "cm1", "cm2", "6e", "5e", "4e", "3e", "2de", "1re", "tle", "sup", "any"].map((query_arg) => ({
+        query_arg,
+        label: query_arg === "any" ? "tout niveau" : query_arg.toUpperCase(),
+      })),
+    };
   },
   async get(id) {
     state();

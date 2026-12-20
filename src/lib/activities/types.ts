@@ -3,9 +3,13 @@
 type Choice = { label: string };
 type Reference = { uuid: string; name: string };
 
+/** `status.code` of the activities that can be proposed to the public. */
+export const OPERATIONAL = 4;
+
 export type ActivitySummary = {
   id: string;
   name: string;
+  status: { code: number; label: string };
   short_description: string;
   type: { name: string; label: string };
   levels: Choice[];

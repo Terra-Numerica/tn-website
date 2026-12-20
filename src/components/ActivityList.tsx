@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { domains } from "@/content/rosette";
 import { site } from "@/content/site";
-import { PAGE_SIZE } from "@/lib/activities/client";
 import { useActivities } from "@/lib/activities/useActivities";
+import { ActivityCards, Pager } from "./ActivityCards";
 import { ActivityStatus } from "./ActivityStatus";
 import { PageHero } from "./PageHero";
 import { Button } from "./ui/Button";
@@ -45,29 +44,11 @@ export function ActivityList() {
               <p className={styles.count}>
                 {state.data.total_count} {state.data.total_count > 1 ? "activités" : "activité"}
               </p>
-              <ul className={styles.list}>
-                {state.data.activities
-                  .toSorted((a, b) => a.name.localeCompare(b.name, "fr"))
-                  .map((a) => (
-                    <li key={a.id}>
-                      <Link className={styles.item} href={`/resources/activities/sheet/?id=${a.id}&theme=${themeId}`}>
-                        <span className={styles.badge}>{a.type.label}</span>
-                        <h2 className={styles.name}>{a.name}</h2>
-                        <p className={styles.summary}>{a.short_description}</p>
-                        {a.levels.length > 0 && <p className={styles.levels}>{a.levels.map((l) => l.label).join(" · ")}</p>}
-                      </Link>
-                    </li>
-                  ))}
-              </ul>
-              {state.data.total_count > PAGE_SIZE && (
-                <nav className={styles.pager} aria-label="Pages">
-                  {page > 1 && <Link href={pageHref(page - 1)}>← Précédent</Link>}
-                  <span>
-                    Page {page} / {Math.ceil(state.data.total_count / PAGE_SIZE)}
-                  </span>
-                  {page * PAGE_SIZE < state.data.total_count && <Link href={pageHref(page + 1)}>Suivant →</Link>}
-                </nav>
-              )}
+              <ActivityCards
+                activities={state.data.activities.toSorted((a, b) => a.name.localeCompare(b.name, "fr"))}
+                href={(a) => `/resources/activities/sheet/?id=${a.id}&theme=${themeId}`}
+              />
+              <Pager page={page} total={state.data.total_count} href={pageHref} />
             </>
           )}
 
