@@ -94,7 +94,7 @@ export default function Home() {
         {/* founders strip */}
         <div className={styles.backers}>
           <div className={cx(layout.container, styles.backersInner)}>
-            <p className={styles.backersLabel}>Une fondation qui émane de</p>
+            <p className={styles.backersLabel}>Une fondation qui émane du</p>
             <ul className={styles.backersList}>
               {founders.map((f) => (
                 <li key={f} className={styles.backer}>
