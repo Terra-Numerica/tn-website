@@ -32,7 +32,7 @@ pages:
           - Le [portail des ressources Terra Numerica](https://app-e2470817-f5fc-44d0-a17a-cd732b89f944.cleverapps.io/) permet d’initier cette co-construction.
   scienceTourBooklet:
     eyebrow: Ressources ludiques
-    title: Livret d’activités du Science Tour
+    title: Livret d’activités du Science Tour Terra Numerica
     intro: 60 pages et 40 fiches d’activités, à destination des médiateurs, des enseignants et des citoyens.
     actions:
       - label: Télécharger le livret (PDF)
@@ -155,7 +155,7 @@ pages:
           - Réalisation d’un [livret d’activités Science Tour Terra Numerica](/documents/2025-science-tour-booklet.pdf) (juin 2025) à destination des médiateurs, enseignants et citoyens à partir des ateliers proposés par les 2 porteurs ainsi que par 10 partenaires locaux ou non.
         videos:
           - id: Cx0ehYmd6gg
-            title: Le livret d’activités du Science Tour
+            title: Le livret d’activités du Science Tour Terra Numerica
       - title: Perspectives et suites (juillet 2025)
         items:
           - 'Poursuivre la coopération éducative sur les territoires : création commune de contenus, événements communs.'
@@ -165,11 +165,11 @@ pages:
       - title: Les partenaires
         images:
           - src: /images/science-tour-partners-06.png
-            alt: Logos des partenaires du Science Tour dans les Alpes-Maritimes
+            alt: Logos des partenaires du Science Tour Terra Numerica dans les Alpes-Maritimes
           - src: /images/science-tour-partners-83.png
-            alt: Logos des partenaires du Science Tour dans le Var
+            alt: Logos des partenaires du Science Tour Terra Numerica dans le Var
           - src: /images/science-tour-partners-04.png
-            alt: Logos des partenaires du Science Tour dans les Alpes-de-Haute-Provence
+            alt: Logos des partenaires du Science Tour Terra Numerica dans les Alpes-de-Haute-Provence
   year10Internships:
     eyebrow: Stages de seconde
     title: Stages de seconde

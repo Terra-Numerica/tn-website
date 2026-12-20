@@ -14,7 +14,7 @@ import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Nos offres",
-  description: "Offres pédagogiques pour tous les publics : scolaires et jeunes, professionnels, grand public. Et des dispositifs comme le Science Tour.",
+  description: "Offres pédagogiques pour tous les publics : scolaires et jeunes, professionnels, grand public. Et des dispositifs comme le Science Tour Terra Numerica.",
 };
 
 const offers = [

@@ -27,6 +27,7 @@ export function Footer() {
           <p className={styles.about}>
             Une fondation qui émane du CNRS, d’Inria et d’Université Côte d’Azur,
             avec l’Éducation nationale et une cinquantaine de partenaires.
+            La fondation Terra Numerica, sous l’égide de la Fondation Université Côte d’Azur, a été créée le 29 novembre 2026.
           </p>
           <p className={styles.agenda}>
             <Link href="/calendar" className={styles.agendaLink}>Agenda →</Link>
