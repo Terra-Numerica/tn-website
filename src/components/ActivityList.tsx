@@ -28,7 +28,7 @@ export function ActivityList() {
 
   return (
     <>
-      <PageHero eyebrow={domain?.label ?? "Activités"} title={theme?.label ?? "Thématique inconnue"} intro={theme?.pitch}>
+      <PageHero compact eyebrow={domain?.label ?? "Activités"} title={theme?.label ?? "Thématique inconnue"} intro={theme?.pitch}>
         <Button href={domain ? `/resources/#domain-${domain.id}` : "/resources/"} variant="secondary" icon={false}>
           Retour à la rosace
         </Button>

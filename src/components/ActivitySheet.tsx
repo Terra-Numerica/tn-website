@@ -45,7 +45,7 @@ export function ActivitySheet() {
 
   return (
     <>
-      <PageHero eyebrow={activity?.type.label ?? "Activité"} title={activity?.name ?? "Fiche d’activité"} intro={activity?.short_description}>
+      <PageHero compact eyebrow={activity?.type.label ?? "Activité"} title={activity?.name ?? "Fiche d’activité"} intro={activity?.short_description}>
         <Button href={back} variant="secondary" icon={false}>
           {theme ? "Retour à la liste" : "Retour à la rosace"}
         </Button>
