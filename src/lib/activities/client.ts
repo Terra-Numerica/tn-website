@@ -62,7 +62,8 @@ function httpClient(baseUrl: string, appId: string): ActivitiesClient {
         ["status", "operational"],
         // Aliases are activities borrowed from another collection: they belong to this one.
         ["exclude_aliases", "false"],
-        ["exclude_variants", "true"],
+        // A variant is an activity of its own for a visitor who types its name.
+        ["exclude_variants", "false"],
         ["limit", String(PAGE_SIZE)],
         ["offset", String((page - 1) * PAGE_SIZE)],
       ];

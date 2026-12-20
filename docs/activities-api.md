@@ -32,11 +32,11 @@ The identifier is sent in the `X-App-Id` header (without it, or if unknown: 401)
 | Page | Request |
 |---|---|
 | List | `GET /act/?search=…&exclude_aliases=false&exclude_variants=true&limit=10&offset=…` |
-| Search page | `GET /act/?status=operational[&status=to_be_validated][&search=…][&type=…]*[&level=…]*&exclude_aliases=false&exclude_variants=true&limit=10&offset=…` |
+| Search page | `GET /act/?status=operational[&status=to_be_validated][&search=…][&type=…]*[&level=…]*&exclude_aliases=false&exclude_variants=false&limit=10&offset=…` |
 | Filter values | `GET /enum/types`, `GET /enum/levels` (`{code, query_arg, label}`; `query_arg` is the value to send) |
 | Sheet | `GET /act/{id}` |
 
-Without `status`, only the operational activities are listed. The aliases (activities borrowed from another collection, seen as belonging to the one read) are listed too: the request says `exclude_aliases=false` (the default of the API) on purpose, so that nobody turns it on again. `search` combines
+Without `status`, only the operational activities are listed. The aliases (activities borrowed from another collection, seen as belonging to the one read) are listed too: the request says `exclude_aliases=false` (the default of the API) on purpose, so that nobody turns it on again. The lists of the rosette leave the variants out (`exclude_variants=true`); the search page keeps them (`false`, with a "Variante" badge on the card), since a visitor must be able to find a variant by its name ("taxibot" gives "TaxiBot" and "TaxiBot en ligne"). `search` combines
 the `keywords` of the theme (`content/rosette.yml`) in the PostgreSQL `websearch`
 syntax: `cryptographie or chiffrement or "code secret"`. Words are compared by
 their French stem.

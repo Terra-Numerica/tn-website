@@ -10,6 +10,7 @@ export type ActivitySummary = {
   id: string;
   name: string;
   status: { code: number; label: string };
+  is_variant: boolean;
   short_description: string;
   type: { name: string; label: string };
   levels: Choice[];

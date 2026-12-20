@@ -26,6 +26,7 @@ const activities: ActivityDetail[] = names.map((name, i) => ({
   id: `00000000-0000-0000-0000-${String(i + 1).padStart(12, "0")}`,
   name,
   // The fourth one is still being prepared.
+  is_variant: i === 5,
   status: i === 3 ? { code: 3, label: "à valider" } : { code: OPERATIONAL, label: "opérationnel" },
   short_description: "Activité fictive : une description courte, telle que la saisit la personne qui propose l’atelier.",
   type: i % 3 === 2 ? { name: "demonstrator", label: "Démonstrateur" } : { name: "workshop", label: "Atelier" },
