@@ -126,23 +126,10 @@
   color: rgb(255 255 255 / 55%);
 }
 
-.cta {
+.search {
   display: none;
+  width: 13.5rem;
   flex-shrink: 0;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.ctaLink {
-  white-space: nowrap;
-  border-radius: 9999px;
-  background-color: var(--tn-yellow);
-  padding: 0.5rem 1.25rem;
-  font-size: 0.875rem;
-  line-height: calc(1.25 / 0.875);
-  font-weight: 600;
-  color: var(--tn-navy);
-  transition: background-color 150ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* Mobile navigation */
@@ -210,21 +197,6 @@
   color: #fff;
 }
 
-.mobileActions {
-  display: grid;
-  gap: 0.75rem;
-  margin-top: 2rem;
-}
-
-.mobileCta {
-  border-radius: 9999px;
-  background-color: var(--tn-yellow);
-  padding-block: 0.875rem;
-  text-align: center;
-  font-weight: 600;
-  color: var(--tn-navy);
-}
-
 @media (hover: hover) {
   .trigger:hover,
   .topLink:hover {
@@ -237,10 +209,6 @@
 
   .subLink:hover {
     background-color: rgb(255 255 255 / 5%);
-  }
-
-  .ctaLink:hover {
-    background-color: #ffc933;
   }
 }
 
@@ -255,8 +223,8 @@
     display: block;
   }
 
-  .cta {
-    display: flex;
+  .search {
+    display: block;
   }
 
   .burger,

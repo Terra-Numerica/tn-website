@@ -89,6 +89,14 @@ Le runtime Static de Clever Cloud vérifie que `CC_WEBROOT` existe **avant** de 
 Les fichiers `public/.htaccess` et `public/admin/.htaccess` reprennent les mêmes en-têtes pour un serveur Apache (type « Static with Apache »), en solution de repli : les tenir synchronisés avec `sws.toml` tant que le choix n'est pas définitif.
 Le site n'a ni base de données ni variable d'environnement en production : le formulaire de contact ouvre le client de messagerie du visiteur.
 
+### Recherche dans le site
+
+Le champ du bandeau (`src/components/SiteSearch.tsx`, logique dans `src/lib/search.ts`) cherche dans le texte des pages. L'index est un fichier `search-index.json` écrit à la fin de `npm run build` par `tools/build-search-index.mjs` : il reprend le contenu de `<main>` de chaque page de `out/` (titre, intertitres, texte), sans serveur ni dépendance. Rien à faire quand un contenu change : l'index suit le build.
+
+- **Pages exclues** : liste `SKIPPED` en tête du script (erreurs, éditeur, catalogue d'activités rempli dans le navigateur) ; une page de moins de 120 caractères est ignorée.
+- **Ce qui n'est pas indexé** : ce qui est chargé dans le navigateur (agenda, catalogue du portail) et les fichiers PDF.
+- **Développement** : `npm run dev` ne produit pas l'index. Pour essayer la recherche, lancer `npm run build` puis `node tools/build-search-index.mjs out public/search-index.json` (fichier ignoré par git) ; à refaire après un changement de contenu.
+
 ### Agenda et créneaux scolaires (tn-events)
 
 L'agenda et les créneaux scolaires sont des fragments HTML fournis par tn-events (contrats : `docs/agenda-fragment.md`, `docs/schools-fragment.md` pour les créneaux scolaires de `/schools/` ), chargés par le navigateur et stylés dans `src/components/Agenda.module.css`. L'URL de tn-events se règle **sans recompiler le site** dans `config.json` à la racine du site déployé (copié depuis `public/config.json`) :
