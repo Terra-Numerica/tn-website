@@ -32,6 +32,19 @@ export const letterArchive = load(
   object({ letters: list(object({ label: text, file: letterFile })) }),
 ).letters;
 
+/**
+ * The letters grouped by year, in the order of the file (latest first). The year is
+ * the end of the label ("Novembre 2026"), which is what editors write, so the file
+ * stays a plain list; `month` is what is left of the label.
+ */
+export const letterYears = letterArchive.reduce<{ year: string; letters: { month: string; file: string }[] }[]>((years, letter) => {
+  const [, month, year] = /^(.*\S)\s+(\d{4})$/.exec(letter.label) ?? [];
+  if (!year) throw new Error(`archives/letters.yml: the label "${letter.label}" must end with a year (such as "Novembre 2026")`);
+  if (years.at(-1)?.year !== year) years.push({ year, letters: [] });
+  years.at(-1)!.letters.push({ month, file: letter.file });
+  return years;
+}, []);
+
 export type PressItem = (typeof pressArchive)[number]["items"][number];
 export type VideoItem = (typeof videoArchive)[number]["items"][number];
 export type Letter = (typeof letterArchive)[number];
