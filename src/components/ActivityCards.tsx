@@ -26,15 +26,15 @@ export function ActivityCards({ activities, href }: { activities: ActivitySummar
 }
 
 /** Links to the previous and next pages of a list of `total` activities; `href` gives the address of page `n`. */
-export function Pager({ page, total, href }: { page: number; total: number; href: (n: number) => string }) {
-  if (total <= PAGE_SIZE) return null;
+export function Pager({ page, total, href, pageSize = PAGE_SIZE }: { page: number; total: number; href: (n: number) => string; pageSize?: number }) {
+  if (total <= pageSize) return null;
   return (
     <nav className={styles.pager} aria-label="Pages">
       {page > 1 && <Link href={href(page - 1)}>← Précédent</Link>}
       <span>
-        Page {page} / {Math.ceil(total / PAGE_SIZE)}
+        Page {page} / {Math.ceil(total / pageSize)}
       </span>
-      {page * PAGE_SIZE < total && <Link href={href(page + 1)}>Suivant →</Link>}
+      {page * pageSize < total && <Link href={href(page + 1)}>Suivant →</Link>}
     </nav>
   );
 }

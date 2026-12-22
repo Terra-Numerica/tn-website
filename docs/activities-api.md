@@ -43,14 +43,14 @@ their French stem.
 
 ### Search page (`/resources/search/`)
 
-The criteria are in the address of the page (`?q=…&type=…&level=…&prep=1&page=…`, see
+The criteria are in the address of the page (`?q=…&type=…&level=…&prep=1&size=…&page=…`, see
 `src/lib/activities/criteria.ts`), and only a validated form changes it. `type` and `level`
 are lists combined with "or"; no value means no restriction, so nothing is sent when all the
 values are ticked (the activities which have no level would disappear otherwise).
 `level=any` (activity for any class) is sent with every level restriction, so that such an
 activity suits whatever class is asked. `prep=1` adds the status `to_be_validated`
 ("Inclure les activités en préparation"); the other statuses belong to the application of
-the contributors. A sheet reached from the search keeps the address to go back to in `from`
+the contributors. `size` (10, 20 or 50 results per page; 10 is the default and is not written) is chosen with a selector above the results, which applies at once and goes back to page 1; it is sent as `limit`. A sheet reached from the search keeps the address to go back to in `from`
 (only a path under `/resources/` is accepted).
 
 The free text goes to `search` as typed, except that the French word "ou" (outside quotation marks) becomes `or`, the operator of the portal (`toWebsearch`): "ou" is a stop word of its search and would be dropped, so "robot ou électronique" would ask for both words. **The search of the portal is sensitive to accents** (checked on 2026-12-20: "électronique" finds 1 activity, "electronique" none); to be reported to the portal team.

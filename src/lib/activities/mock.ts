@@ -75,7 +75,7 @@ export const mockClient: ActivitiesClient = {
               (!text || a.name.toLowerCase().includes(text)) &&
               (criteria.types.length === 0 || criteria.types.includes(a.type.name)),
           );
-    return { activities: all.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total_count: all.length };
+    return { activities: all.slice((page - 1) * criteria.pageSize, page * criteria.pageSize), total_count: all.length };
   },
   async filters() {
     return {
