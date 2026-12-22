@@ -1,6 +1,6 @@
 /**
  * What the activity search page asks for, and how it is written in the address of
- * the page (`?q=…&type=…&level=…&prep=1&page=2`): the address is the only source of
+ * the page (`?q=…&type=…&level=…&prep=1&size=20&page=2`): the address is the only source of
  * truth, so that a link, the Back button and the return from a sheet all lead to the
  * same results. The bare address of the page is a search not yet made (no result); a
  * search without any criterion says so with an empty `q` and lists every activity.
@@ -14,9 +14,14 @@ export type Criteria = {
   levels: string[];
   /** Also list the activities that are being prepared (status "to be validated"). */
   preparing: boolean;
+  /** Number of results per page, one of `PAGE_SIZES`. */
+  pageSize: number;
 };
 
-export const NO_CRITERIA: Criteria = { text: "", types: [], levels: [], preparing: false };
+/** Page sizes offered to the visitor; the first one is the default and is not written in the address. */
+export const PAGE_SIZES = [10, 20, 50] as const;
+
+export const NO_CRITERIA: Criteria = { text: "", types: [], levels: [], preparing: false, pageSize: PAGE_SIZES[0] };
 
 export const SEARCH_PATH = "/resources/search/";
 
@@ -30,6 +35,8 @@ export function readCriteria(params: URLSearchParams): { criteria: Criteria; pag
       types: params.getAll("type"),
       levels: params.getAll("level"),
       preparing: params.get("prep") === "1",
+      // The address is typed by hand sometimes: anything not offered falls back to the default.
+      pageSize: PAGE_SIZES.find((size) => size === Number(params.get("size"))) ?? PAGE_SIZES[0],
     },
     page: Math.max(1, Math.trunc(Number(params.get("page"))) || 1),
   };
@@ -41,6 +48,7 @@ export function searchHref(criteria: Criteria, page = 1): string {
   criteria.types.forEach((type) => query.append("type", type));
   criteria.levels.forEach((level) => query.append("level", level));
   if (criteria.preparing) query.set("prep", "1");
+  if (criteria.pageSize !== PAGE_SIZES[0]) query.set("size", String(criteria.pageSize));
   if (page > 1) query.set("page", String(page));
   return `${SEARCH_PATH}?${query.toString() || "q="}`;
 }

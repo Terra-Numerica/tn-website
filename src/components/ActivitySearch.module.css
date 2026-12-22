@@ -193,6 +193,39 @@
   justify-content: flex-end;
 }
 
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 1.5rem;
+}
+
+.size {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  font-size: 0.9375rem;
+  color: var(--tn-muted);
+}
+
+.size select {
+  border-radius: 9999px;
+  padding: 0.375rem 0.75rem;
+  /* 16px at least, so that phones do not zoom in when the field is focused. */
+  font-size: 1rem;
+  color: var(--tn-navy);
+  background-color: #fff;
+  box-shadow: 0 0 0 1px rgb(26 24 45 / 18%);
+  cursor: pointer;
+}
+
+.size select:focus-visible {
+  outline: 2px solid var(--tn-navy);
+  outline-offset: 2px;
+}
+
 .chips {
   display: flex;
   flex-wrap: wrap;

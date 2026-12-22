@@ -65,8 +65,8 @@ function httpClient(baseUrl: string, appId: string): ActivitiesClient {
         ["exclude_aliases", "false"],
         // A variant is an activity of its own for a visitor who types its name.
         ["exclude_variants", "false"],
-        ["limit", String(PAGE_SIZE)],
-        ["offset", String((page - 1) * PAGE_SIZE)],
+        ["limit", String(criteria.pageSize)],
+        ["offset", String((page - 1) * criteria.pageSize)],
       ];
       if (criteria.preparing) query.push(["status", "to_be_validated"]);
       const text = toWebsearch(criteria.text.trim());

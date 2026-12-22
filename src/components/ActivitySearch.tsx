@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 import type { FilterChoice, Filters } from "@/lib/activities/client";
-import { ANY_LEVEL, CYCLES, SEARCH_PATH, readCriteria, searchHref, type Criteria } from "@/lib/activities/criteria";
+import { ANY_LEVEL, CYCLES, PAGE_SIZES, SEARCH_PATH, readCriteria, searchHref, type Criteria } from "@/lib/activities/criteria";
 import { useActivities } from "@/lib/activities/useActivities";
 import { ActivityCards, Pager } from "./ActivityCards";
 import { ActivityStatus } from "./ActivityStatus";
@@ -51,6 +51,7 @@ export function ActivitySearch() {
   const address = params.toString();
   const helpId = useId();
   const panelId = useId();
+  const sizeId = useId();
 
   const [draft, setDraft] = useState<Criteria>(criteria);
   const [panel, setPanel] = useState(false);
@@ -227,9 +228,24 @@ export function ActivitySearch() {
             </ul>
           )}
 
-          <p className={shared.count} role="status">
-            {count}
-          </p>
+          <div className={styles.summary}>
+            <p className={shared.count} role="status">
+              {count}
+            </p>
+            {total > PAGE_SIZES[0] && (
+              <div className={styles.size}>
+                <label htmlFor={sizeId}>Résultats par page</label>
+                {/* A display option, not a criterion: it applies at once, to the search shown (not to the draft). */}
+                <select id={sizeId} value={criteria.pageSize} onChange={(event) => router.push(searchHref({ ...criteria, pageSize: Number(event.target.value) }))}>
+                  {PAGE_SIZES.map((size) => (
+                    <option key={size} value={size}>
+                      {size}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
+          </div>
           {!started ? (
             results.status === "unavailable" || results.status === "error" ? (
               <ActivityStatus status={results.status} />
@@ -243,7 +259,7 @@ export function ActivitySearch() {
           ) : (
             <>
               <ActivityCards activities={results.data.activities} href={(a) => `/resources/activities/sheet/?id=${a.id}&from=${encodeURIComponent(searchHref(criteria, page))}`} />
-              <Pager page={page} total={total} href={(n) => searchHref(criteria, n)} />
+              <Pager page={page} total={total} pageSize={criteria.pageSize} href={(n) => searchHref(criteria, n)} />
             </>
           )}
         </div>
