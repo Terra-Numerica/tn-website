@@ -18,7 +18,7 @@
   height: 4.5rem;
   align-items: center;
   justify-content: space-between;
-  gap: 1.5rem;
+  gap: 1rem;
   padding-block: 0.75rem;
 }
 
@@ -35,7 +35,6 @@
 .navList {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
 }
 
 .menuItem {
@@ -46,7 +45,7 @@
 .topLink {
   white-space: nowrap;
   border-radius: 9999px;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem 0.5rem;
   font-size: 1rem;
   line-height: 1.5;
   font-weight: 500;
