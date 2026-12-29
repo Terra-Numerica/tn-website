@@ -12,12 +12,9 @@ menu:
         desc: 172 000 personnes, 288 lieux d’action
   - label: Le collectif
     items:
-      - label: Le collectif
+      - label: Le collectif et ses membres
         href: /collective
-        desc: Rejoindre l’aventure
-      - label: Les membres passionnés
-        href: /members
-        desc: Une centaine de membres
+        desc: Une centaine de passionnés, rejoignez-les
       - label: Lab Créativité Terra Numerica
         href: /lab
         desc: Les groupes de travail thématiques

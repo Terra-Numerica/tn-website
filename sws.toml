@@ -27,6 +27,17 @@ Cross-Origin-Opener-Policy = "same-origin"
 # change shows at once instead of after the default one-day cache.
 Cache-Control = "no-cache"
 
+# Former members page, merged into /collective/: old newsletters link to it.
+[[advanced.redirects]]
+source = "/members"
+destination = "/collective/"
+kind = 301
+
+[[advanced.redirects]]
+source = "/members/"
+destination = "/collective/"
+kind = 301
+
 # Build assets have content-hashed names: cached for good.
 [[advanced.headers]]
 source = "/_next/static/**"
