@@ -29,7 +29,7 @@ export default function Coordination() {
         </Reveal>
       </Section>
 
-      <CtaBand title={<>Une question pour <span className={effects.textGradient}>l’équipe</span> ?</>}>
+      <CtaBand title={<>Une question pour <span className={effects.textGradient}>l’équipe</span>&nbsp;?</>}>
         <Button href={`mailto:${site.email}`}>{site.email}</Button>
       </CtaBand>
     </>

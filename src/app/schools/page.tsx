@@ -115,7 +115,7 @@ export default function Schools() {
         </ol>
       </Section>
 
-      <CtaBand title={<>On prépare la visite <span className={effects.textGradient}>ensemble</span> ?</>} text="Dites-nous le niveau, l’effectif et vos envies. On vous propose un parcours sur mesure.">
+      <CtaBand title={<>On prépare la visite <span className={effects.textGradient}>ensemble</span>&nbsp;?</>} text="Dites-nous le niveau, l’effectif et vos envies. On vous propose un parcours sur mesure.">
         <Button href={`mailto:${site.email}?subject=Visite%20scolaire`}>Contacter l’équipe</Button>
         <Button href="/resources" variant="secondary"><Sparkles className={styles.smallIcon} aria-hidden />Ressources pour la classe</Button>
       </CtaBand>

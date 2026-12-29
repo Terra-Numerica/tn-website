@@ -115,7 +115,7 @@ export default function Venues() {
         </div>
       </Section>
 
-      <CtaBand id="host-science-tour" title={<>Et si le Science Tour Terra Numerica passait <span className={effects.textGradient}>chez vous</span> ?</>} text="Collectivités, associations, établissements : construisons ensemble un projet pour votre territoire.">
+      <CtaBand id="host-science-tour" title={<>Et si le Science Tour Terra Numerica passait <span className={effects.textGradient}>chez vous</span>&nbsp;?</>} text="Collectivités, associations, établissements : construisons ensemble un projet pour votre territoire.">
         <Button href={`mailto:${site.email}?subject=Science%20Tour`}>Proposer mon territoire</Button>
       </CtaBand>
     </>

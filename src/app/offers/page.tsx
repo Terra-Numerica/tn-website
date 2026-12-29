@@ -80,7 +80,7 @@ export default function Offers() {
         </div>
       </Section>
 
-      <CtaBand title={<>Un projet ? <span className={effects.textGradient}>Parlons-en.</span></>} text="Une question ? Une demande ? L’équipe vous répond.">
+      <CtaBand title={<>Un projet&nbsp;? <span className={effects.textGradient}>Parlons-en.</span></>} text="Une question ? Une demande ? L’équipe vous répond.">
         <Button href={`mailto:${site.email}`}>{site.email}</Button>
       </CtaBand>
     </>

@@ -54,7 +54,7 @@ export default function KeyFigures() {
         </div>
       </Section>
 
-      <CtaBand title={<>Et si le prochain lieu, <span className={effects.textGradient}>c’était chez vous</span> ?</>}>
+      <CtaBand title={<>Et si le prochain lieu, <span className={effects.textGradient}>c’était chez vous</span>&nbsp;?</>}>
         <Button href="/offers">Découvrir nos offres</Button>
         <Button href="/venues" variant="secondary">Nos Espaces de Culture Numérique</Button>
       </CtaBand>

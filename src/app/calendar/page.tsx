@@ -6,7 +6,7 @@ import { Agenda } from "@/components/Agenda";
 import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Cards";
-import { pageVideos, site } from "@/content/site";
+import { pagePlaylists, site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
@@ -29,16 +29,12 @@ export default function Calendar() {
         <Agenda />
         <div className={styles.videos}>
           <p className={styles.videosLabel}>En vidéo</p>
-          <div className={styles.videoGrid}>
-            {pageVideos.calendar.map((id, i) => (
-              <Reveal key={id} delay={i * 0.08}>
-                <YouTubeLite id={id} title={`Les rendez-vous Terra Numerica en vidéo (${i + 1}/2)`} />
-              </Reveal>
-            ))}
-          </div>
+          <Reveal className={styles.video}>
+            <YouTubeLite playlist={pagePlaylists.calendar} title="Les rendez-vous Terra Numerica (liste de lecture)" />
+          </Reveal>
         </div>
       </Section>
-      <CtaBand title={<>Un événement à <span className={effects.textGradient}>co-organiser</span> ?</>} text="Collectivités, médiathèques, établissements : Terra Numerica se déplace dans toute la Région Sud.">
+      <CtaBand title={<>Un événement à <span className={effects.textGradient}>co-organiser</span>&nbsp;?</>} text="Collectivités, médiathèques, établissements : Terra Numerica se déplace dans toute la Région Sud.">
         <Button href={`mailto:${site.email}`}>Nous proposer une date</Button>
       </CtaBand>
     </>

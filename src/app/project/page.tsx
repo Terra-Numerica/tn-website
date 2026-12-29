@@ -51,7 +51,7 @@ export default function Project() {
               </p>
               <p>
                 Des centaines d’événements chaque année, et plus de{" "}
-                <Link className={effects.accentLink} href="/key-figures">{typo("172 000 personnes")}</Link> sensibilisées ou formées.
+                <Link className={effects.accentLink} href="/key-figures">{typo("172 000 personnes")}</Link> sensibilisées ou formées depuis 2018.
               </p>
             </Reveal>
           </div>

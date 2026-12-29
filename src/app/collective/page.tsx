@@ -30,7 +30,7 @@ export default function Collective() {
     <>
       <PageHero
         eyebrow="Le collectif"
-        title={<>Une centaine de passionnés, <span className={effects.textGradient}>et pourquoi pas vous ?</span></>}
+        title={<>Une centaine de passionnés, <span className={effects.textGradient}>et pourquoi pas vous&nbsp;?</span></>}
         intro="Terra Numerica est portée par une centaine de membres et une cinquantaine de partenaires et financeurs."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Rejoindre le collectif</Button>
@@ -81,7 +81,7 @@ export default function Collective() {
         </ul>
       </Section>
 
-      <CtaBand id="propose-workshop" title={<>Une idée d’atelier ? <span className={effects.textGradient}>Parlons-en.</span></>}>
+      <CtaBand id="propose-workshop" title={<>Une idée d’atelier&nbsp;? <span className={effects.textGradient}>Parlons-en.</span></>}>
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Écrire à l’équipe</Button>
       </CtaBand>
     </>

@@ -63,7 +63,7 @@ export default function Lab() {
         </div>
       </Section>
 
-      <CtaBand id="create-workshop" title={<>Un sujet qui vous passionne ? <span className={effects.textGradient}>Créons l’atelier.</span></>}>
+      <CtaBand id="create-workshop" title={<>Un sujet qui vous passionne&nbsp;? <span className={effects.textGradient}>Créons l’atelier.</span></>}>
         <Button href={`mailto:${site.email}?subject=Groupes%20de%20travail`}>Écrire à l’équipe</Button>
       </CtaBand>
     </>
