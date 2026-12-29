@@ -7,7 +7,10 @@
  */
 import { fragments, type EventsClient } from "./client";
 
-type Status = "open" | "closed" | "full";
+type Status = "open" | "upcoming" | "closed" | "full" | "info";
+
+/** An event takes the first of these statuses found among its slots. */
+const EVENT_STATUSES: Status[] = ["open", "upcoming", "closed", "full", "info"];
 
 type MockEvent = {
   /** First day in the month (YYYY-MM-DD). */
@@ -64,7 +67,7 @@ const months: MockMonth[] = [
   {
     title: "Février 2027",
     events: [
-      { date: "2027-02-06", when: "Sam. 6 févr. · 14h–18h", title: "Spéciale Citoyenneté & Numérique", where: SOPHIA },
+      { date: "2027-02-06", when: "Sam. 6 févr. · 14h–18h", title: "Spéciale Citoyenneté & Numérique", where: SOPHIA, status: "upcoming" },
       { date: "2027-02-15", when: "Du 15 au 19 févr.", title: "Stage de 3e", where: SOPHIA },
     ],
   },
@@ -79,7 +82,7 @@ const months: MockMonth[] = [
     events: [
       { date: "2027-04-03", when: "Sam. 3 avr. · 14h–18h", title: "Spéciale Art & Numérique", where: SOPHIA },
       { date: "2027-04-12", when: "Du 12 au 17 avr.", title: "Semaine du numérique Valbonne Sophia Antipolis", where: SOPHIA, seeAlso: "https://terra-numerica.org/" },
-      { date: "2027-04-29", when: "29 et 30 avr.", title: "Événement scientifique à Corte", where: "Corte" },
+      { date: "2027-04-29", when: "29 et 30 avr.", title: "Événement scientifique à Corte", where: "Corte", status: "info" },
     ],
   },
   {
@@ -106,7 +109,11 @@ const months: MockMonth[] = [
 const escape = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-const STATUS_LABEL: Record<Exclude<Status, "open">, string> = { full: "Complet", closed: "Inscriptions closes" };
+const STATUS_LABEL: Record<Exclude<Status, "open" | "info">, string> = {
+  upcoming: "Inscriptions ouvertes ultérieurement",
+  full: "Complet",
+  closed: "Inscriptions closes",
+};
 
 function renderEvent(e: MockEvent, appUrl: string): string {
   const status = e.status ?? "open";
@@ -117,17 +124,22 @@ function renderEvent(e: MockEvent, appUrl: string): string {
         (e.seeAlso ? `<p class="tne-event__see-also"><a href="${escape(e.seeAlso)}" target="_blank" rel="noopener">Plus d'information</a></p>` : "") +
         `</details>`
       : "";
+  // Events listed for information have no registration line at all.
   const registration =
-    status === "open"
-      ? `<a class="tne-event__register" href="${escape(appUrl)}" target="_blank" rel="noopener">S'inscrire</a>`
-      : `<span class="tne-event__status">${STATUS_LABEL[status]}</span>`;
+    status === "info"
+      ? ""
+      : `<p class="tne-event__registration">` +
+        (status === "open"
+          ? `<a class="tne-event__register" href="${escape(appUrl)}" target="_blank" rel="noopener">S'inscrire</a>`
+          : `<span class="tne-event__status">${STATUS_LABEL[status]}</span>`) +
+        `</p>`;
   return (
     `<li class="tne-event tne-event--${status}" data-status="${status}">` +
     `<h3 class="tne-event__title">${escape(e.title)}</h3>` +
     `<p class="tne-event__when"><time datetime="${e.date}">${escape(e.when)}</time></p>` +
     `<p class="tne-event__where">${escape(e.where)}</p>` +
     details +
-    `<p class="tne-event__registration">${registration}</p>` +
+    registration +
     `</li>`
   );
 }
@@ -162,6 +174,8 @@ type MockSlot = {
   deadline: string;
   deadlineLabel: string;
   info?: string;
+  /** Set when registration is not open yet, or when there is none. */
+  registration?: "upcoming" | "info";
 };
 
 type MockSchoolEvent = { title: string; where: string; when: string; description?: string; slots: MockSlot[] };
@@ -193,6 +207,8 @@ const schoolMonths: MockSchoolMonth[] = [
         when: "9 mars",
         slots: [
           { date: "2027-03-09", when: "Mar. 9 mars · 14h–16h", groups: 1, deadline: "2027-03-05", deadlineLabel: "5 mars", info: "Pour les classes de collège." },
+          { date: "2027-03-11", when: "Jeu. 11 mars · 14h–16h", groups: 1, deadline: "2027-03-05", deadlineLabel: "5 mars", registration: "upcoming" },
+          { date: "2027-03-13", when: "Sam. 13 mars · 14h–16h", groups: 1, deadline: "2027-03-05", deadlineLabel: "5 mars", registration: "info" },
         ],
       },
     ],
@@ -200,17 +216,17 @@ const schoolMonths: MockSchoolMonth[] = [
 ];
 
 function renderSlot(s: MockSlot, today: string, appUrl: string): string {
-  const status: Status = s.groups === 0 ? "full" : s.deadline < today ? "closed" : "open";
+  const status: Status = s.registration ?? (s.groups === 0 ? "full" : s.deadline < today ? "closed" : "open");
   const places =
     status === "open"
       ? `${s.groups} groupe${s.groups > 1 ? "s" : ""} restant${s.groups > 1 ? "s" : ""}`
-      : status === "full"
-        ? "Complet"
-        : "Inscriptions closes";
+      : status === "info"
+        ? ""
+        : STATUS_LABEL[status];
   return (
     `<li class="tne-slot tne-slot--${status}" data-status="${status}">` +
     `<p class="tne-slot__when"><time datetime="${s.date}">${escape(s.when)}</time></p>` +
-    `<p class="tne-slot__places">${places}</p>` +
+    (places ? `<p class="tne-slot__places">${places}</p>` : "") +
     (status === "open"
       ? `<p class="tne-slot__deadline">Inscriptions jusqu'au <time datetime="${s.deadline}">${escape(s.deadlineLabel)}</time></p>`
       : "") +
@@ -236,7 +252,7 @@ export function renderSchools(today: string, appUrl: string): string {
   }
   const render = (e: MockSchoolEvent & { slots: MockSlot[] }) => {
     const slots = e.slots.map((s) => renderSlot(s, today, appUrl));
-    const status = slots.some((s) => s.includes("--open")) ? "open" : slots.some((s) => s.includes("--closed")) ? "closed" : "full";
+    const status = EVENT_STATUSES.find((st) => slots.some((s) => s.includes(`data-status="${st}"`)));
     return (
       `<li class="tne-event tne-event--${status}" data-status="${status}">` +
       `<h3 class="tne-event__title">${escape(e.title)}</h3>` +

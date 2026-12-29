@@ -50,7 +50,7 @@ div.tne-schools
 │           └── ul.tne-event__slots
 │               └── li.tne-slot.tne-slot--{status}     (1..n) [data-status]
 │                   ├── p.tne-slot__when > time[datetime]
-│                   ├── p.tne-slot__places
+│                   ├── p.tne-slot__places                      (absent si info)
 │                   ├── p.tne-slot__deadline > time[datetime]   (optionnel)
 │                   ├── p.tne-slot__info                        (optionnel)
 │                   ├── p.tne-slot__see-also > a                (optionnel)
@@ -60,20 +60,24 @@ div.tne-schools
 
 ### 3.2 Statuts
 
-`{status}` et `data-status` valent `open`, `full` ou `closed`.
+`{status}` et `data-status` valent `open`, `upcoming`, `full`, `closed` ou `info`.
 
-- **Créneau** : `full` quand tous ses groupes sont pris, `closed` quand la date limite
-  d'inscription est passée, `open` sinon.
-- **Événement** : `open` si au moins un de ses créneaux du mois est ouvert, sinon `closed` si l'un
-  d'eux est clos, sinon `full`.
+- **Créneau**, dans cet ordre : `info` s'il n'a pas de date d'ouverture des inscriptions (créneau
+  listé à titre d'information), `upcoming` tant que cette date n'est pas atteinte, `full` quand
+  tous ses groupes sont pris, `closed` quand la date limite d'inscription est passée, `open`
+  sinon.
+- **Événement** : le premier statut présent parmi ses créneaux du mois, dans l'ordre `open`,
+  `upcoming`, `closed`, `full`, `info`.
 
 ### 3.3 Textes de `tne-slot__places`
 
 | Statut | Texte |
 |---|---|
 | `open` | `3 groupes restants`, `1 groupe restant` |
+| `upcoming` | `Inscriptions ouvertes ultérieurement` |
 | `full` | `Complet` |
 | `closed` | `Inscriptions closes` |
+| `info` | pas d'élément `tne-slot__places` |
 
 `tne-slot__deadline` (« Inscriptions jusqu'au 26 décembre ») n'est présent que pour un créneau
 ouvert. Le lien `tne-slot__register` n'est présent que pour un créneau ouvert ; il s'ouvre dans un

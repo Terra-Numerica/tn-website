@@ -60,8 +60,10 @@ export default function Schools() {
       </Section>
 
       <Section id="visits" tone="white">
-        <SectionHeading eyebrow="Prochains créneaux" title="Réservez une visite pour votre classe" intro="Chaque créneau indique les groupes encore disponibles. L’inscription se fait en ligne, jusqu’à la date limite." />
-        <Agenda variant="schools" />
+        <SectionHeading eyebrow="Prochains créneaux" title="Réservez une visite pour votre classe" intro="Chaque créneau ouvert aux inscriptions indique les groupes encore disponibles. L’inscription se fait en ligne, jusqu’à la date limite." />
+        <div className={styles.slots}>
+          <Agenda variant="schools" />
+        </div>
       </Section>
 
       <Section id="internships">

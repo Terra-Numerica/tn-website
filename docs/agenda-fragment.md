@@ -21,7 +21,7 @@ seule source des données de l'agenda : le site ne contient plus aucun événeme
 | | |
 |---|---|
 | URL (production) | `https://events.terra-numerica.org/events/fragments/agenda` |
-| URL (avant le routage du domaine) | `https://<app>.cleverapps.io/events/fragments/agenda` (à demander à l'équipe outils) |
+| URL (avant le routage du domaine) | `https://app-176e3df1-f666-4625-bb50-7a1d8ee59411.cleverapps.io/events/fragments/agenda` |
 | Méthode | `GET` (également `HEAD` ; `OPTIONS` pour la vérification CORS) |
 | Paramètres | aucun |
 | Authentification | aucune ; pas de cookie, pas d'identifiants (`withCredentials` doit rester à `false`) |
@@ -34,7 +34,8 @@ du domaine `events.terra-numerica.org`.
 ### Fraîcheur
 
 La réponse est mise en cache **5 minutes** (`Cache-Control: max-age=300`). Un événement créé
-ou un créneau devenu complet peut donc apparaître avec ce délai. Inutile de rafraîchir plus
+ou un créneau devenu complet (ou dont les inscriptions viennent
+d'ouvrir) peut donc apparaître avec ce délai. Inutile de rafraîchir plus
 souvent.
 
 ### CORS
@@ -51,8 +52,9 @@ La vérification préalable (`OPTIONS`) accepte les en-têtes envoyés par htmx 
 
 ## 3. Contenu : règles de sélection
 
-L'agenda liste les événements **ouverts à tous**, organisés par Terra Numerica avec inscription
-obligatoire :
+L'agenda liste les événements **ouverts à tous**, organisés par Terra Numerica, avec ou sans
+inscription (les créneaux sans inscription, par exemple ceux de la Fête de la science, sont
+listés à titre d'information) :
 
 - les événements privés (privatisations, commandes d'entreprises) et les accueils de classes
   sont exclus ;
@@ -80,7 +82,7 @@ div.tne-agenda
 │           │   ├── summary
 │           │   ├── p.tne-event__description       (optionnel)
 │           │   └── p.tne-event__see-also > a      (optionnel)
-│           └── p.tne-event__registration
+│           └── p.tne-event__registration          (absent si status = info)
 │               └── a.tne-event__register  OU  span.tne-event__status
 └── p.tne-agenda__empty                    (seulement si aucun mois)
 ```
@@ -141,9 +143,9 @@ Agenda vide :
 | `.tne-event__details` | Bloc repliable « En savoir plus » | Présent seulement si l'événement a une description ou un lien complémentaire. |
 | `.tne-event__description` | Texte de présentation | Informations complémentaires du **premier créneau du mois** qui en a (par exemple le programme d'une séance d'un événement récurrent), à défaut la description de l'événement. Retours à la ligne rendus par `<br>`. Longueur variable (peut faire plusieurs phrases). |
 | `.tne-event__see-also a` | Lien « Plus d'information » | URL externe, nouvel onglet. |
-| `.tne-event__registration` | Zone d'inscription | Toujours présente. Contient soit le lien, soit le statut. |
+| `.tne-event__registration` | Zone d'inscription | **Absente** si `status = info`. Sinon, contient soit le lien, soit le statut. |
 | `.tne-event__register` | Lien « S'inscrire » | Présent seulement si `status = open`. URL absolue vers la page des créneaux de l'événement dans tn-events (choix du créneau, places restantes, formulaire). Nouvel onglet. |
-| `.tne-event__status` | « Complet » ou « Inscriptions closes » | Présent seulement si `status ≠ open`. |
+| `.tne-event__status` | « Inscriptions ouvertes ultérieurement », « Complet » ou « Inscriptions closes » | Présent seulement si `status` vaut `upcoming`, `full` ou `closed`. |
 | `.tne-agenda__empty` | Message d'agenda vide | Seulement s'il n'y a aucun mois. |
 
 ### 4.4 Format des dates (`.tne-event__when`)
@@ -164,13 +166,17 @@ d'inscription dans les autres cas. Séparateurs : `·` (point médian) et `–` 
 
 ### 4.5 Statut (`data-status` et modificateur `tne-event--{status}`)
 
-Calculé sur les créneaux du mois :
+Calculé sur les créneaux du mois. Chaque créneau a une date d'ouverture des inscriptions,
+facultative (sans date : pas d'inscription), et une date limite. Les deux jours sont inclus.
+La première ligne du tableau qui s'applique donne le statut :
 
 | Valeur | Signification | Zone d'inscription |
 |---|---|---|
 | `open` | Au moins un créneau a des places et des inscriptions ouvertes | lien `S'inscrire` |
-| `closed` | Aucun créneau ouvert, et au moins un n'est pas complet mais a dépassé sa date limite d'inscription | `Inscriptions closes` |
-| `full` | Tous les créneaux sont complets | `Complet` |
+| `upcoming` | Aucun créneau ouvert, et au moins un ouvrira ses inscriptions plus tard | `Inscriptions ouvertes ultérieurement` |
+| `closed` | Sinon, au moins un créneau n'est pas complet mais a dépassé sa date limite d'inscription | `Inscriptions closes` |
+| `full` | Sinon, au moins un créneau est complet | `Complet` |
+| `info` | Aucun créneau du mois n'a d'inscription | aucune (ni lien ni texte) |
 
 Le nombre de places restantes n'est pas fourni dans le fragment (il est affiché sur la page
 d'inscription).
