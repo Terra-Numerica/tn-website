@@ -19,6 +19,9 @@
 }
 
 .keyword {
+  /* Stretches the pills so that each row is justified. */
+  flex: 1 1 auto;
+  text-align: center;
   border-radius: 9999px;
   background-color: var(--tn-paper);
   padding: 0.5rem 1rem;

@@ -1,14 +1,13 @@
 import type { Metadata } from "next";
 import { CalendarDays, Clock, House, MessagesSquare, PartyPopper, TrainFront, Users } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
-import { YouTubeLite } from "@/components/YouTubeLite";
 import { CtaBand } from "@/components/CtaBand";
 import { UpcomingEvents } from "@/components/UpcomingEvents";
 import { Button } from "@/components/ui/Button";
 import { FeatureCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { pageVideos, seasonThemes } from "@/content/site";
+import { seasonThemes } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
@@ -82,12 +81,9 @@ export default function PublicOffer() {
             </p>
           </div>
         </Reveal>
-        <Reveal className={styles.video}>
-          <YouTubeLite id={pageVideos.publicOffer} title="Terra Numerica Connect" />
-        </Reveal>
       </Section>
 
-      <CtaBand title={<>On vous garde <span className={effects.textGradient}>une place</span> ?</>} text="Écrivez-nous en indiquant le nom et le prénom de chaque participant.">
+      <CtaBand title={<>On vous garde <span className={effects.textGradient}>une place</span>&nbsp;?</>} text="Écrivez-nous en indiquant le nom et le prénom de chaque participant.">
         <Button href="/contact">Réserver</Button>
       </CtaBand>
     </>

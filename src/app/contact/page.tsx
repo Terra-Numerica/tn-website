@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <>
-      <PageHero eyebrow="Contact et mentions légales" title={<>Une question ? <span className={effects.textGradient}>Une demande ?</span></>} intro="Visite scolaire, événement d’entreprise, partenariat, presse : l’équipe vous répond rapidement." />
+      <PageHero eyebrow="Contact et mentions légales" title={<>Une question&nbsp;? <span className={effects.textGradient}>Une demande&nbsp;?</span></>} intro="Visite scolaire, événement d’entreprise, partenariat, presse : l’équipe vous répond rapidement." />
       <Section>
         <div className={styles.layout}>
           <Reveal className={styles.cards}>

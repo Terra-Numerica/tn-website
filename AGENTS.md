@@ -7,3 +7,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+## Compatibility with the main development machine
+
+The main development machine has an Intel CPU without AVX2 (i7-3770K). Prefer pure JavaScript build tools. A prebuilt native binary built for newer CPUs crashes there (exit code 132, SIGILL), so treat any new or upgraded native dependency as untested until it has run on that machine, even if it works elsewhere.

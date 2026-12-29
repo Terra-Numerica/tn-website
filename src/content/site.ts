@@ -221,14 +221,12 @@ export const {
       network: youtubeId,
       resources: youtubeId,
       offers: youtubeId,
-      publicOffer: youtubeId,
       teamBuilding: youtubeId,
       trainings: youtubeId,
       internships: youtubeId,
-      calendar: list(youtubeId),
     }),
     /** YouTube playlists, ids copied as is from the former site: to check if they do not load. */
-    playlists: object({ schools: text, media: text, partners: text, funders: text, keyFigures: text }),
+    playlists: object({ schools: text, media: text, partners: text, funders: text, keyFigures: text, calendar: text }),
     /** Embedded maps. */
     maps: object({ partnerSpaces: embed, sophia: embed }),
     /** TV reports: the source page only gives embedded players, no titles. */
