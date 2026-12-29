@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Briefcase, FlaskConical, Handshake, Megaphone, UserRound } from "@/components/icons";
+import { ArrowRight, Briefcase, FlaskConical, Handshake, Megaphone, Rocket, UserRound } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { YouTubeLite } from "@/components/YouTubeLite";
@@ -41,7 +41,7 @@ export default function Collective() {
             <SectionHeading
               eyebrow="Les membres passionnés"
               title="Un collectif aux profils multiples"
-              intro="Chercheurs, enseignants, étudiants, ingénieurs, salariés d’entreprises, personnels de collectivité, membres d’associations, retraités : une centaine de passionnés, salariés ou bénévoles, créent et animent les ateliers de Terra Numerica."
+              intro="Chercheurs, enseignants, étudiants, ingénieurs, salariés d’entreprises, personnels de collectivités, membres d’associations, retraités… Une centaine de personnes, salariées ou bénévoles, mettent en commun leurs compétences et leur enthousiasme pour concevoir et faire vivre les activités de Terra Numerica."
             />
           </div>
           <Reveal delay={0.1}>
@@ -71,11 +71,14 @@ export default function Collective() {
           <FeatureCard id="run-workshops" Icon={Megaphone} title="Animer des ateliers" delay={0.08}>
             Partagez votre passion lors des samedis, de la Fête de la science ou des visites scolaires.
           </FeatureCard>
+          <FeatureCard id="develop" Icon={Rocket} title="Développer Terra Numerica" delay={0.16}>
+            Mettez vos compétences au service du projet : organisation, communication, partenariats, outils numériques…
+          </FeatureCard>
         </div>
       </Section>
 
       <Section tone="white">
-        <SectionHeading eyebrow="Le collectif en détail" title="Qui fait Terra Numerica ?" />
+        <SectionHeading eyebrow="Le collectif en détail" title={<>Celles et ceux qui font Terra&nbsp;Numerica</>} />
         <ul className={styles.links}>
           {pages.map(({ Icon, href, title, text }, i) => (
             <Reveal as="li" key={href} delay={(i % 3) * 0.06}>
