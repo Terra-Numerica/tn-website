@@ -21,7 +21,7 @@ export default function Calendar() {
       <PageHero
         eyebrow="Agenda"
         title={<>Toute l’année, <span className={effects.textGradient}>de nouvelles aventures</span></>}
-        intro="Des samedis en famille, des soirées, des stages et des temps forts dans toute la région. Inscription en ligne, dans la limite des places disponibles."
+        intro="Des samedis en famille, des soirées, des stages et des temps forts dans toute la région. Quand une inscription est demandée, elle se fait en ligne, dans la limite des places disponibles."
       >
         <Button href="/contact">Réserver une session</Button>
       </PageHero>

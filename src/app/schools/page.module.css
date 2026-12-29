@@ -4,6 +4,10 @@
   margin-top: 3.5rem;
 }
 
+.slots {
+  margin-top: 3rem;
+}
+
 .combo {
   display: flex;
   flex-direction: column;
