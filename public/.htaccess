@@ -18,6 +18,9 @@
 
 ErrorDocument 404 /404.html
 
+# Former members page, merged into /collective/ (same rule in sws.toml).
+RedirectMatch 301 ^/members/?$ /collective/
+
 # Runtime configuration (tn-events URL…): always revalidated, so an edit applies immediately.
 <IfModule mod_headers.c>
   <Files "config.json">

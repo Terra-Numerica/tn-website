@@ -41,7 +41,7 @@ export default function Project() {
                 Terra Numerica émane du <strong className={styles.strong}>CNRS</strong>, d’<strong className={styles.strong}>Inria</strong> et d’
                 <strong className={styles.strong}>Université Côte d’Azur</strong>, et regroupe une cinquantaine de{" "}
                 <Link className={effects.accentLink} href="/partners">partenaires et financeurs</Link> comme l’Éducation nationale, ainsi qu’une{" "}
-                <Link className={effects.accentLink} href="/members">centaine de membres contributeurs</Link>.
+                <Link className={effects.accentLink} href="/collective#members">centaine de membres passionnés</Link>.
                 {" "}{typo("La Fondation Terra Numerica, sous l’égide de la Fondation Université Côte d’Azur, a été créée le 29 novembre 2026.")}
               </p>
               <p>

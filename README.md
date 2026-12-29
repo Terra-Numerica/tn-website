@@ -59,7 +59,7 @@ Le circuit cible (dépôt GitHub, pull requests, validation, publication automat
 
 ## Pages
 
-`/` · `/project` · `/key-figures` · `/venues` · `/resources` · `/collective` · `/members` · `/lab` · `/coordination` · `/partners` · `/jobs` · `/offers` · `/schools` · `/professionals` · `/public-offer` · `/calendar` · `/media` · `/newsletter-archive` · `/press` · `/tv-reports` · `/video-library` · `/contact`
+`/` · `/project` · `/key-figures` · `/venues` · `/resources` · `/collective` · `/lab` · `/coordination` · `/partners` · `/jobs` · `/offers` · `/schools` · `/professionals` · `/public-offer` · `/calendar` · `/media` · `/newsletter-archive` · `/press` · `/tv-reports` · `/video-library` · `/contact`
 
 Convention : identifiants, noms de fichiers et URL en anglais ; contenus affichés en français.
 

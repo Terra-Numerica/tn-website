@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, Briefcase, FlaskConical, Handshake, Megaphone, UserRound, Users } from "@/components/icons";
+import { ArrowRight, Briefcase, FlaskConical, Handshake, Megaphone, UserRound } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
 import { YouTubeLite } from "@/components/YouTubeLite";
@@ -13,12 +13,11 @@ import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  title: "Le collectif",
-  description: "Terra Numerica est portée par une centaine de membres et une cinquantaine de partenaires et financeurs. Rejoignez le collectif.",
+  title: "Le collectif et ses membres",
+  description: "Terra Numerica est portée par une centaine de membres passionnés et une cinquantaine de partenaires et financeurs. Rejoignez le collectif.",
 };
 
 const pages = [
-  { Icon: Users, href: "/members", title: "Les membres passionnés", text: "Une centaine de chercheurs, enseignants, étudiants, ingénieurs et autres profils, salariés ou bénévoles." },
   { Icon: FlaskConical, href: "/lab", title: "Lab Créativité Terra Numerica", text: "Les groupes de travail où naissent nos ressources." },
   { Icon: UserRound, href: "/coordination", title: "L’équipe de coordination", text: "Celles et ceux qui animent le collectif au quotidien." },
   { Icon: Handshake, href: "/partners", title: "Partenaires et financeurs", text: "Une cinquantaine de structures engagées à nos côtés." },
@@ -29,12 +28,27 @@ export default function Collective() {
   return (
     <>
       <PageHero
-        eyebrow="Le collectif"
+        eyebrow="Le collectif et ses membres"
         title={<>Une centaine de passionnés, <span className={effects.textGradient}>et pourquoi pas vous&nbsp;?</span></>}
-        intro="Terra Numerica est portée par une centaine de membres et une cinquantaine de partenaires et financeurs."
+        intro="Terra Numerica est portée par une centaine de membres passionnés et une cinquantaine de partenaires et financeurs."
       >
         <Button href={`mailto:${site.email}?subject=Rejoindre%20le%20collectif`}>Rejoindre le collectif</Button>
       </PageHero>
+
+      <Section tone="white" id="members">
+        <div className={styles.split}>
+          <div>
+            <SectionHeading
+              eyebrow="Les membres passionnés"
+              title="Un collectif aux profils multiples"
+              intro="Chercheurs, enseignants, étudiants, ingénieurs, salariés d’entreprises, personnels de collectivité, membres d’associations, retraités : une centaine de passionnés, salariés ou bénévoles, créent et animent les ateliers de Terra Numerica."
+            />
+          </div>
+          <Reveal delay={0.1}>
+            <YouTubeLite id={pageVideos.members} title="Les membres du collectif Terra Numerica" />
+          </Reveal>
+        </div>
+      </Section>
 
       <Section id="join">
         <div className={styles.split}>
