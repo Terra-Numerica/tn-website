@@ -445,18 +445,21 @@ function DomainLabel({ seg }: { seg: Seg }) {
   return (
     <g transform={`translate(${f(x)} ${f(y)})`} className={styles.passive}>
       <g data-upright>
-        <I x={-10} y={-24} width={20} height={20} color="#fff" strokeWidth={2} />
-        <text y={10} textAnchor="middle" fontSize={Math.max(...words.map((w) => w.length)) > 11 ? 9.5 : 12} fontWeight={600} fill="#fff">
-          {words.length > 1 && seg.d.short.length > 12 ? (
-            words.map((w, i) => (
-              <tspan key={i} x={0} dy={i === 0 ? 0 : 13}>
-                {w}
-              </tspan>
-            ))
-          ) : (
-            seg.d.short
-          )}
-        </text>
+        {/* A third line moves the whole label up to keep it centred. */}
+        <g transform={words.length > 2 ? "translate(0 -6)" : undefined}>
+          <I x={-10} y={-24} width={20} height={20} color="#fff" strokeWidth={2} />
+          <text y={10} textAnchor="middle" fontSize={Math.max(...words.map((w) => w.length)) > 11 ? 9.5 : 12} fontWeight={600} fill="#fff">
+            {words.length > 1 && seg.d.short.length > 12 ? (
+              words.map((w, i) => (
+                <tspan key={i} x={0} dy={i === 0 ? 0 : 13}>
+                  {w}
+                </tspan>
+              ))
+            ) : (
+              seg.d.short
+            )}
+          </text>
+        </g>
       </g>
     </g>
   );

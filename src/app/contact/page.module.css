@@ -64,6 +64,11 @@
   margin-bottom: 1rem;
 }
 
+.legalBody > p {
+  text-align: justify;
+  hyphens: auto;
+}
+
 .strong {
   color: var(--tn-navy);
 }

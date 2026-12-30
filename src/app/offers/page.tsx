@@ -74,7 +74,7 @@ export default function Offers() {
             <Link className={effects.accentLink} href="/venues#science-tour">En savoir plus</Link>
           </FeatureCard>
           <FeatureCard Icon={Hammer} title="Le Trophée des Makers du numérique" kicker="Avec Telecom Valley · sponsor Orange" delay={0.08}>
-            Chaque année, des équipes fabriquent l’atelier de médiation de demain.{" "}
+            Chaque année, des équipes conçoivent l’atelier de médiation de demain.{" "}
             <Link className={effects.accentLink} href="/resources/makers-trophy">En savoir plus</Link>
           </FeatureCard>
         </div>

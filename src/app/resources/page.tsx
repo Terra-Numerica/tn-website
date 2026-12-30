@@ -24,7 +24,7 @@ export default function Resources() {
       <PageHero
         eyebrow="Ressources ludiques"
         title={<><span className={effects.textGradient}>Nous partageons</span> tout ce que nous créons.</>}
-        intro="Créées au sein du Lab Créativité, nos ressources ludiques permettent de découvrir, explorer et expérimenter le numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
+        intro="Imaginées au sein du Lab Créativité, nos ressources ludiques permettent de découvrir, explorer et expérimenter le numérique : ses fondements, ses applications et usages, ses enjeux, ses métiers et son patrimoine."
       />
 
       <RosetteSection />
@@ -48,7 +48,7 @@ export default function Resources() {
       <Section tone="white">
         <div className={styles.extras}>
           <FeatureCard Icon={Hammer} title="Trophée des Makers du numérique" kicker="Avec Telecom Valley · sponsor Orange">
-            Chaque année, des équipes de 3 à 5 personnes fabriquent au SoFAB l’atelier de médiation de demain : IA, quantique, blockchain, santé, robotique, machine de Turing…{" "}
+            Chaque année, des équipes de 3 à 5 personnes conçoivent au SoFAB l’atelier de médiation de demain : IA, quantique, blockchain, santé, robotique, machine de Turing…{" "}
             <Link className={effects.accentLink} href="/resources/makers-trophy">En savoir plus</Link>
           </FeatureCard>
           <FeatureCard Icon={FlaskConical} title="Le Lab Créativité" kicker="Recherche & création" delay={0.08}>

@@ -9,7 +9,6 @@ import { videoArchive } from "@/content/archives";
 import { site } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import layout from "@/styles/layout.module.css";
-import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -41,35 +40,42 @@ export default function VideoLibrary() {
 
       <Section>
         <div className={styles.years}>
-          {videoArchive.map((y) => (
-            <Reveal key={y.year} className={styles.year}>
-              <h2 className={cx(styles.yearLabel, effects.textGradient)}>{y.year}</h2>
-              <ul className={styles.list}>
-                {y.items.map((v) => {
-                  const href = v.youtubeId ? `https://www.youtube.com/watch?v=${v.youtubeId}` : v.url;
-                  const inner = (
-                    <>
-                      <PlayCircle className={styles.cardIcon} aria-hidden />
-                      <span className={styles.cardBody}>
-                        <span className={styles.cardTitle}>{v.title}</span>
-                        <span className={styles.cardMeta}>
-                          {[v.date, ...v.tags].filter(Boolean).join(" · ")}
+          {videoArchive.map((y) => {
+            // "2022 et avant": only the year fits in the column in large type.
+            const [year, ...rest] = y.year.split(/\s+/);
+            return (
+              <Reveal key={y.year} className={styles.year}>
+                <h2 className={styles.yearLabel}>
+                  <span className={effects.textGradient}>{year}</span>
+                  {rest.length > 0 && <span className={styles.yearNote}> {rest.join(" ")}</span>}
+                </h2>
+                <ul className={styles.list}>
+                  {y.items.map((v) => {
+                    const href = v.youtubeId ? `https://www.youtube.com/watch?v=${v.youtubeId}` : v.url;
+                    const inner = (
+                      <>
+                        <PlayCircle className={styles.cardIcon} aria-hidden />
+                        <span className={styles.cardBody}>
+                          <span className={styles.cardTitle}>{v.title}</span>
+                          <span className={styles.cardMeta}>
+                            {[v.date, ...v.tags].filter(Boolean).join(" · ")}
+                          </span>
                         </span>
-                      </span>
-                      {href && <RowArrow />}
-                    </>
-                  );
-                  return (
-                    <li key={v.title + v.date}>
-                      <RowCard href={href} compact fill>
-                        {inner}
-                      </RowCard>
-                    </li>
-                  );
-                })}
-              </ul>
-            </Reveal>
-          ))}
+                        {href && <RowArrow />}
+                      </>
+                    );
+                    return (
+                      <li key={v.title + v.date}>
+                        <RowCard href={href} compact fill>
+                          {inner}
+                        </RowCard>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </Reveal>
+            );
+          })}
         </div>
       </Section>
     </>
