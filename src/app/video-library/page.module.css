@@ -23,6 +23,12 @@
   font-weight: 700;
 }
 
+.yearNote {
+  display: block;
+  font-size: 1rem;
+  color: var(--tn-muted);
+}
+
 .list {
   display: grid;
   gap: 0.75rem;

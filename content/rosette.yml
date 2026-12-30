@@ -102,7 +102,7 @@ domains:
         keywords: [apprentissage, intelligence artificielle, langage, ChatGPT, modèle]
   - id: interdisciplinarity
     label: Interdisciplinarité
-    short: Inter- disciplinarité
+    short: Inter- discipli- narité
     color: '#E08A0B'
     tint: '#FFD08A'
     pitch: Le numérique au service de toutes les autres sciences, et de l’art.

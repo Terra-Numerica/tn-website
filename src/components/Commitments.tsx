@@ -29,7 +29,7 @@ export function Commitments() {
         </Reveal>
         <Reveal delay={0.08}>
           <div className={cx(styles.card, styles.sdgCard)}>
-            <p className={cx(styles.cardLabel, styles.sdgLabel)}>Le numérique engagé · Objectifs de développement durable</p>
+            <p className={cx(styles.cardLabel, styles.sdgLabel)}>Le numérique engagé · Objectifs de développement durable de l’Organisation des Nations unies (ONU)</p>
             <ul className={styles.sdgs}>
               {sdgs.map((s) => (
                 <li key={s.n} className={styles.sdg}>
