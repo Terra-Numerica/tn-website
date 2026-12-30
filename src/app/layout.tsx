@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="fr" className={poppins.variable}>
+    <html lang="fr" className={poppins.variable} data-scroll-behavior="smooth">
       <body className={styles.body}>
         <a href="#content" className={styles.skipLink}>
           Aller au contenu
