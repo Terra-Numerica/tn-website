@@ -64,11 +64,6 @@
   margin-bottom: 1rem;
 }
 
-.legalBody > p {
-  text-align: justify;
-  hyphens: auto;
-}
-
 .strong {
   color: var(--tn-navy);
 }
@@ -94,6 +89,12 @@
 }
 
 @media (min-width: 40rem) {
+  /* Justified text leaves wide gaps in the narrow lines of a phone. */
+  .legalBody > p {
+    text-align: justify;
+    hyphens: auto;
+  }
+
   .imprint {
     grid-template-columns: max-content 1fr;
     row-gap: 0.75rem;
