@@ -166,8 +166,9 @@ d'inscription dans les autres cas. Séparateurs : `·` (point médian) et `–` 
 
 ### 4.5 Statut (`data-status` et modificateur `tne-event--{status}`)
 
-Calculé sur les créneaux du mois. Chaque créneau a une date d'ouverture des inscriptions,
-facultative (sans date : pas d'inscription), et une date limite. Les deux jours sont inclus.
+Calculé sur les créneaux du mois. Un créneau avec inscription a une date limite et une date
+d'ouverture, qui peut ne pas être encore connue (statut `upcoming`). Les deux jours sont
+inclus. Un créneau sans inscription a le statut `info`.
 La première ligne du tableau qui s'applique donne le statut :
 
 | Valeur | Signification | Zone d'inscription |

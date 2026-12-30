@@ -62,8 +62,9 @@ div.tne-schools
 
 `{status}` et `data-status` valent `open`, `upcoming`, `full`, `closed` ou `info`.
 
-- **Créneau**, dans cet ordre : `info` s'il n'a pas de date d'ouverture des inscriptions (créneau
-  listé à titre d'information), `upcoming` tant que cette date n'est pas atteinte, `full` quand
+- **Créneau**, dans cet ordre : `info` s'il n'a pas d'inscription (créneau listé à titre
+  d'information), `upcoming` tant que la date d'ouverture n'est pas atteinte ou pas connue
+  (`closed` si la date limite est déjà passée), `full` quand
   tous ses groupes sont pris, `closed` quand la date limite d'inscription est passée, `open`
   sinon.
 - **Événement** : le premier statut présent parmi ses créneaux du mois, dans l'ordre `open`,
