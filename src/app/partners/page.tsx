@@ -84,7 +84,12 @@ export default function Partners() {
         </div>
       </Section>
 
-      <CtaBand id="become-partner" title={<>Construisons <span className={effects.textGradient}>ensemble</span> la suite</>} text={typo("Un premier échange de 30 minutes suffit pour imaginer le partenariat qui vous ressemble.")}>
+      <CtaBand id="become-partner" title={<>Et si nous construisions quelque chose <span className={effects.textGradient}>ensemble</span>&nbsp;?</>}
+        text={typo(
+          "Vous souhaitez soutenir la culture scientifique, partager vos expertises ou imaginer de nouvelles actions avec Terra Numerica ? " +
+          "Échangeons sur vos projets et construisons ensemble un partenariat qui vous ressemble."
+        )}
+      >
         <Button href={mail}>Contacter l’équipe</Button>
       </CtaBand>
     </>
