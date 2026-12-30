@@ -67,6 +67,8 @@ Convention : identifiants, noms de fichiers et URL en anglais ; contenus affich�
 
 La branche `main` est protégée : toute modification passe par une pull request, vérifiée par la CI (`build`) et approuvée selon `.github/CODEOWNERS`. Réglages du dépôt : `docs/github-setup.md`.
 
+Avant d’ouvrir une pull request, `npm run check` lance en local les mêmes contrôles que la CI (sur les fichiers présents, sans réinstaller les dépendances).
+
 ## Build et déploiement (Clever Cloud, application « Static »)
 
 ```bash
