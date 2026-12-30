@@ -11,7 +11,13 @@ import styles from "./Footer.module.css";
 // Columns derived from the main menu, to keep a single source of truth.
 const cols = nav
   .filter((item) => "items" in item)
-  .map((item) => ({ title: item.label, links: item.items.map(({ label, href }) => ({ label, href })) }));
+  .map((item) => ({
+    title: item.label,
+    // Pages to come are left out.
+    links: item.items.flatMap(({ label, href }) => (href ? [{ label, href }] : [])),
+  }))
+  // A column of a single link is not worth it.
+  .filter((column) => column.links.length > 1);
 
 // Display size of the founders' logos, in rem per source pixel: one common
 // scale keeps their relative proportions, whatever their cropped dimensions.

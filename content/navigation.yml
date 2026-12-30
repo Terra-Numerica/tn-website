@@ -50,7 +50,13 @@ menu:
         href: /resources/search
         desc: Rechercher par mot-clé, type ou niveau
   - label: Agenda
-    href: /calendar
+    items:
+      - label: Agenda grand public
+        href: /calendar
+        desc: Les prochaines dates ouvertes à tous
+      # Sans « href », l'entrée est affichée grisée et ne mène nulle part.
+      - label: Les temps forts de l’année
+        desc: Bientôt disponible
   - label: Médias & contact
     items:
       - label: Médias

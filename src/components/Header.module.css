@@ -186,6 +186,22 @@
   color: #fff;
 }
 
+/* Entry of a page to come: dimmed, no hover. */
+.subLink.inactive {
+  background-color: transparent;
+  opacity: 0.45;
+}
+
+.mobileLink.inactive {
+  opacity: 0.45;
+}
+
+.mobileNote {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+}
+
 .mobileTopLink {
   display: block;
   border-bottom: 1px solid rgb(255 255 255 / 10%);
