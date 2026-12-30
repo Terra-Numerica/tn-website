@@ -117,22 +117,6 @@ collections:
                 widget: list
                 field: { name: name, label: Nom, widget: string }
 
-      - name: season-themes
-        label: Thèmes de la saison
-        file: content/season-themes.yml
-        fields:
-          - name: seasonThemes
-            label: Thèmes mensuels
-            label_singular: thème
-            widget: list
-            summary: "{{fields.month}} : {{fields.theme}}"
-            fields:
-              - name: month
-                label: Mois
-                widget: select
-                options: [Septembre, Octobre, Novembre, Décembre, Janvier, Février, Mars, Avril, Mai, Juin, Juillet, Août]
-              - { name: theme, label: Thème, widget: string }
-
       - name: home
         label: Page d’accueil
         file: content/home.yml

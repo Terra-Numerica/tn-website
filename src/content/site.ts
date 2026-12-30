@@ -12,7 +12,6 @@ import partnersData from "@content/partners.yml";
 import projectData from "@content/project.yml";
 import resourcesData from "@content/resources.yml";
 import schoolsData from "@content/schools.yml";
-import seasonThemesData from "@content/season-themes.yml";
 import siteData from "@content/site.yml";
 import venuesData from "@content/venues.yml";
 import embedOrigins from "@/lib/embed-origins.json";
@@ -117,13 +116,6 @@ export const { values, objectives } = load(
   "project.yml",
   projectData,
   object({ values: list(titleAndText), objectives: list(titleAndText) }),
-);
-
-/** Season themes (editorial content; the agenda itself comes from tn-events). */
-export const { seasonThemes } = load(
-  "season-themes.yml",
-  seasonThemesData,
-  object({ seasonThemes: list(object({ month: text, theme: text })) }),
 );
 
 export const { modules: schoolModules, flagshipEvents } = load(

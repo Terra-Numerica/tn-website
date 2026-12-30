@@ -1,19 +1,16 @@
 import type { Metadata } from "next";
-import { CalendarDays, Clock, House, MessagesSquare, PartyPopper, TrainFront, Users } from "@/components/icons";
+import { CalendarDays, MessagesSquare, PartyPopper, TrainFront } from "@/components/icons";
 import { PageHero } from "@/components/PageHero";
 import { CtaBand } from "@/components/CtaBand";
-import { UpcomingEvents } from "@/components/UpcomingEvents";
 import { Button } from "@/components/ui/Button";
 import { FeatureCard, Section } from "@/components/ui/Cards";
-import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { seasonThemes } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Offre pour le grand public",
-  description: "Vivez l’expérience du numérique chaque premier samedi du mois à Terra Numerica Sophia, dès 7 ans. Terra Numerica Connect, privatisation pour les particuliers.",
+  description: "Samedi à Terra Numerica chaque premier samedi du mois dès 7 ans, Terra Numerica Connect, privatisation pour les particuliers et événements régionaux et nationaux.",
 };
 
 export default function PublicOffer() {
@@ -21,70 +18,33 @@ export default function PublicOffer() {
     <>
       <PageHero
         eyebrow="Offre pour le grand public"
-        title={<>Vivez l’expérience du numérique <span className={effects.textGradient}>chaque premier samedi du mois</span></>}
-        intro="Le rendez-vous de divertissement et de partage autour du numérique à Terra Numerica Sophia. Jeune explorateur (dès 7 ans), jeune adulte, particulier ou professionnel : expérimentez le numérique à travers son histoire, ses fondements, ses enjeux, ses applications et ses innovations."
+        title={<>Vivez l’expérience du numérique <span className={effects.textGradient}>en vous amusant avec Terra Numerica</span></>}
+        intro="Ouverture de Terra Numerica Sophia chaque premier samedi du mois, rencontres Terra Numerica Connect, privatisation et bien d’autres manières d’expérimenter le numérique."
       >
         <Button href="/calendar">Voir l’agenda</Button>
         <Button href="/contact" variant="secondary">Réserver une session</Button>
       </PageHero>
 
       <Section>
-        <h2 className={effects.srOnly}>Infos pratiques</h2>
-        <div className={styles.tiers}>
-          {[
-            { Icon: CalendarDays, t: "1er samedi du mois", d: "Toute l’année, y compris l’été" },
-            { Icon: Clock, t: "14h–18h", d: "Créneaux 14h–16h ou 16h–18h, sur inscription" },
-            { Icon: Users, t: "Dès 7 ans", d: "Les parents jouent aussi !" },
-            { Icon: House, t: "Valbonne", d: "18 rue Frédéric Mistral" },
-          ].map(({ Icon, t, d }, i) => (
-            <FeatureCard key={t} Icon={Icon} title={t} delay={i * 0.06}>
-              {d}
-            </FeatureCard>
-          ))}
-        </div>
-        <p className={styles.note}>Les inscriptions ouvrent environ un mois avant chaque date.</p>
-      </Section>
-
-      <Section tone="white">
-        <SectionHeading eyebrow="Au programme cette saison" title="Un thème, une aventure" />
-        <ul className={styles.months}>
-          {seasonThemes.map((m, i) => (
-            <Reveal as="li" key={m.month} delay={i * 0.03}>
-              <span className={styles.month}>
-                <span className={styles.monthName}>{m.month}</span>
-                <span className={styles.monthTheme}>{m.theme}</span>
-              </span>
-            </Reveal>
-          ))}
-        </ul>
-        <div className={styles.upcoming}>
-          <UpcomingEvents />
-        </div>
-      </Section>
-
-      <Section>
-        <SectionHeading eyebrow="Et aussi" title="D’autres façons de nous retrouver" />
+        <SectionHeading title={<>Comment se retrouver&nbsp;?</>} />
         <div className={styles.extras}>
-          <FeatureCard Icon={MessagesSquare} title="Terra Numerica Connect" kicker="S’informer, partager et penser ensemble le numérique de demain">
+          <FeatureCard Icon={CalendarDays} title="Samedi à Terra Numerica">
+            Le rendez-vous de divertissement et de partage autour du numérique à Terra Numerica Sophia. Jeune explorateur (dès 7 ans), jeune adulte, particulier ou professionnel : expérimentez le numérique à travers son histoire, ses fondements, ses enjeux, ses applications et ses innovations. Une thématique différente chaque mois&nbsp;!
+          </FeatureCard>
+          <FeatureCard Icon={MessagesSquare} title="Terra Numerica Connect" delay={0.08} kicker="S’informer, partager et penser ensemble le numérique de demain">
             Venez à la rencontre de professionnels, chercheurs et citoyens. Des sujets multiples, abordés à travers des formats interactifs et ludiques tout au long de l’année, à Terra Numerica Sophia et dans les territoires de la région.
           </FeatureCard>
-          <FeatureCard Icon={PartyPopper} title="Privatisation de Terra Numerica Sophia" kicker="Pour les particuliers" delay={0.08}>
+          <FeatureCard Icon={PartyPopper} title="Privatisation de Terra Numerica Sophia" kicker="Pour les particuliers">
             Un parcours d’ateliers et/ou de conférences interactives personnalisé pour explorer le numérique, dont l’intelligence artificielle, en groupe, le temps d’une demi-journée ou d’une journée.
           </FeatureCard>
+          <FeatureCard Icon={TrainFront} title="Événements phares régionaux et nationaux" delay={0.08}>
+            Vous croiserez aussi Terra Numerica à la Fête de la science (participation à de nombreux villages des sciences de la région), aux Journées européennes du patrimoine, à la Semaine du numérique de Valbonne, et lors de bien d’autres événements.
+          </FeatureCard>
         </div>
-        <Reveal className={styles.outro}>
-          <div className={styles.outroPanel}>
-            <TrainFront className={styles.outroIcon} aria-hidden />
-            <p className={styles.outroText}>
-              Vous croiserez aussi Terra Numerica à la <strong className={styles.outroStrong}>Fête de la science</strong>, aux{" "}
-              <strong className={styles.outroStrong}>Journées européennes du patrimoine</strong> et dans de nombreux villages des sciences de la région.
-            </p>
-          </div>
-        </Reveal>
       </Section>
 
-      <CtaBand title={<>On vous garde <span className={effects.textGradient}>une place</span>&nbsp;?</>} text="Écrivez-nous en indiquant le nom et le prénom de chaque participant.">
-        <Button href="/contact">Réserver</Button>
+      <CtaBand title={<>Nous vous gardons <span className={effects.textGradient}>une place</span>&nbsp;?</>} text="Inscrivez-vous en ligne sans attendre.">
+        <Button href="/calendar">Réserver</Button>
       </CtaBand>
     </>
   );
