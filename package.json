@@ -9,7 +9,8 @@
     "dev": "next dev",
     "build": "node tools/check-files.mjs && next build && node tools/build-search-index.mjs && node -e \"require('fs').writeFileSync('out/.gitkeep', '')\"",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check": "eslint src tools && node tools/check-csp.mjs && node tools/check-editor.mjs && tsc --noEmit && npm run build"
   },
   "dependencies": {
     "motion": "^14.14.0",
