@@ -72,20 +72,28 @@ export function Header() {
                         className={styles.dropdown}
                       >
                         <ul className={styles.dropdownList}>
-                          {item.items.map((sub) => (
-                            <li key={sub.href}>
-                              <Link
-                                href={sub.href}
-                                className={styles.subLink}
-                              >
+                          {item.items.map((sub) => {
+                            const content = (
+                              <>
                                 <span className={styles.subLabel}>
                                   <span className={styles.subDot} aria-hidden />
                                   {sub.label}
                                 </span>
                                 <span className={styles.subDesc}>{sub.desc}</span>
-                              </Link>
-                            </li>
-                          ))}
+                              </>
+                            );
+                            return (
+                              <li key={sub.label}>
+                                {sub.href ? (
+                                  <Link href={sub.href} className={styles.subLink}>
+                                    {content}
+                                  </Link>
+                                ) : (
+                                  <span className={cx(styles.subLink, styles.inactive)}>{content}</span>
+                                )}
+                              </li>
+                            );
+                          })}
                         </ul>
                       </motion.div>
                     )}
@@ -137,10 +145,17 @@ export function Header() {
                     <p className={styles.groupTitle}>{item.label}</p>
                     <ul className={styles.groupList}>
                       {item.items.map((sub) => (
-                        <li key={sub.href}>
-                          <Link href={sub.href} className={styles.mobileLink}>
-                            {sub.label}
-                          </Link>
+                        <li key={sub.label}>
+                          {sub.href ? (
+                            <Link href={sub.href} className={styles.mobileLink}>
+                              {sub.label}
+                            </Link>
+                          ) : (
+                            <span className={cx(styles.mobileLink, styles.inactive)}>
+                              {sub.label}
+                              <span className={styles.mobileNote}>{sub.desc}</span>
+                            </span>
+                          )}
                         </li>
                       ))}
                     </ul>

@@ -57,7 +57,10 @@ export const { site } = load(
   }),
 );
 
-/** Main menu: a direct link, or a group of links with a short description. */
+/**
+ * Main menu: a direct link, or a group of links with a short description.
+ * An entry of a group without href announces a page to come.
+ */
 export const nav = load(
   "navigation.yml",
   navigationData,
@@ -65,7 +68,7 @@ export const nav = load(
     menu: list(
       either(
         object({ label: text, href: link }),
-        object({ label: text, items: list(object({ label: text, href: link, desc: text }), { min: 1 }) }),
+        object({ label: text, items: list(object({ label: text, href: optional(link), desc: text }), { min: 1 }) }),
         "a link (label, href) or a group (label, items)",
       ),
       { min: 1 },
