@@ -6,10 +6,13 @@ import { Button } from "@/components/ui/Button";
 import { CardIcon, RowArrow, RowCard, Section } from "@/components/ui/Cards";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { jobs, site } from "@/content/site";
+import { jobs } from "@/content/site";
 import effects from "@/styles/effects.module.css";
 import { cx } from "@/lib/cx";
 import styles from "./page.module.css";
+
+// Applications have their own mailbox, apart from the general one (site.email).
+const RECRUITMENT_EMAIL = "recrutement@terra-numerica.org";
 
 export const metadata: Metadata = {
   title: "Offres d’emploi",
@@ -17,13 +20,13 @@ export const metadata: Metadata = {
 };
 
 export default function Jobs() {
-  const spontaneous = `mailto:${site.email}?subject=Candidature%20spontan%C3%A9e`;
+  const spontaneous = `mailto:${RECRUITMENT_EMAIL}?subject=Candidature%20spontan%C3%A9e`;
   return (
     <>
       <PageHero
         eyebrow="Offres d’emploi"
         title={<>Travailler à <span className={effects.textGradient}>Terra Numerica</span></>}
-        intro="Nous vous invitons à envoyer vos candidatures spontanées à contact@terra-numerica.org."
+        intro={`Nous vous invitons à envoyer vos candidatures spontanées à ${RECRUITMENT_EMAIL}.`}
       >
         <Button href={spontaneous}>Candidature spontanée</Button>
       </PageHero>
