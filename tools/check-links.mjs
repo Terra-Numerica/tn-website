@@ -25,11 +25,11 @@ const video = (id) => `https://www.youtube.com/watch?v=${id}`;
 const playlist = (id) => `https://www.youtube.com/playlist?list=${id}`;
 
 // `group` is the enclosing `videos` or `playlists` field, whose values are bare
-// YouTube ids.
+// YouTube ids, possibly with a title beside them.
 function walk(value, file, key, group) {
   if (typeof value === "string") {
     if (/^https?:\/\/\S+$/.test(value)) add(value, file);
-    else if (key === "youtubeId" || key === "heroVideoId" || group === "videos") add(video(value), file);
+    else if (key === "youtubeId" || key === "heroVideoId" || (group === "videos" && key !== "title")) add(video(value), file);
     else if (group === "playlists") add(playlist(value), file);
   } else if (Array.isArray(value)) {
     for (const item of value) walk(item, file, key, group);
