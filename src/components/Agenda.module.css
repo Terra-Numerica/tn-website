@@ -2,6 +2,8 @@
  * Styles of the tn-events agenda fragment. The contract is the `tne-*` classes
  * and `data-status` (see docs/agenda-fragment.md); unknown elements that may be
  * added later must not break the layout.
+ *
+ * The yearly highlights (app/calendar/highlights) reuse the same classes.
  */
 
 .agenda {

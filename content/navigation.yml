@@ -54,9 +54,9 @@ menu:
       - label: Agenda grand public
         href: /calendar
         desc: Les prochaines dates ouvertes à tous
-      # Sans « href », l'entrée est affichée grisée et ne mène nulle part.
       - label: Les temps forts de l’année
-        desc: Bientôt disponible
+        href: /calendar/highlights
+        desc: Les grands rendez-vous de 2027
   - label: Médias & contact
     items:
       - label: Médias

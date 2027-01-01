@@ -3,6 +3,7 @@
  * time (see src/lib/schema.ts). Edit the YAML files, not this module.
  */
 import faqData from "@content/faq.yml";
+import highlightsData from "@content/highlights.yml";
 import homeData from "@content/home.yml";
 import jobsData from "@content/jobs.yml";
 import labData from "@content/lab.yml";
@@ -23,6 +24,7 @@ import {
   link,
   list,
   load,
+  matching,
   number,
   object,
   oneOf,
@@ -174,6 +176,23 @@ export const partnerSpaceDepartments = Object.entries(departmentNames)
   .map(([code, name]) => ({ code, name, count: partnerSpaces.filter((s) => s.department === code).length }))
   .filter((d) => d.count > 0)
   .sort((a, b) => b.count - a.count || a.code.localeCompare(b.code));
+
+const isoDate = matching(/^\d{4}-\d{2}-\d{2}$/, "a date (YYYY-MM-DD)");
+
+/** Yearly highlights, written by hand: one-day events have no `end`. */
+export const highlights = load(
+  "highlights.yml",
+  highlightsData,
+  object({
+    year: number,
+    events: list(
+      object({ start: isoDate, end: optional(isoDate), type: text, theme: optional(text), audience: text, place: text }),
+      { min: 1 },
+    ),
+  }),
+);
+
+export type Highlight = (typeof highlights.events)[number];
 
 export const { faqs } = load("faq.yml", faqData, object({ faqs: list(object({ q: text, a: text })) }));
 
