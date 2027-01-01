@@ -1,0 +1,102 @@
+# Les temps forts de l'année, affichés sur /calendar/highlights/, groupés par mois.
+# Un événement : start (AAAA-MM-JJ), end (dernier jour, seulement s'il y en a
+# plusieurs), type, theme (facultatif), audience, place. Les garder en ordre de date.
+year: 2027
+events:
+  - start: 2027-01-09
+    type: Samedi à Terra Numerica
+    theme: Orientation & Numérique
+    audience: Grand public
+    place: Terra Numerica Sophia
+  - start: 2027-01-11
+    end: 2027-01-15
+    type: Semaine NSI Marseille – Région Sud
+    audience: Scolaires et jeunes
+    place: Lycée polyvalent Jean Perrin, Marseille
+  - start: 2027-02-06
+    type: Samedi à Terra Numerica
+    theme: Citoyenneté & Numérique
+    audience: Grand public
+    place: Terra Numerica Sophia
+  - start: 2027-02-15
+    end: 2027-02-19
+    type: Stage de troisième
+    audience: Scolaires
+    place: Terra Numerica Sophia
+  - start: 2027-02-19
+    type: Terra Numerica Connect
+    theme: Citoyenneté & Numérique
+    audience: Grand public
+    place: Ferme Bermond, Valbonne
+  - start: 2027-03-06
+    type: Samedi à Terra Numerica
+    theme: Le numérique au féminin
+    audience: Grand public
+    place: Terra Numerica Sophia
+  - start: 2027-03-25
+    type: Formation Intelligence artificielle
+    audience: Enseignants
+    place: Terra Numerica Sophia
+  - start: 2027-04-01
+    type: Formation Intelligence artificielle
+    audience: Enseignants
+    place: Département du Var (lieu en cours de confirmation)
+  - start: 2027-04-03
+    type: Samedi à Terra Numerica
+    theme: Art & Numérique
+    audience: Grand public
+    place: Terra Numerica Sophia
+  - start: 2027-04-12
+    end: 2027-04-17
+    type: Semaine du numérique Valbonne Sophia Antipolis
+    audience: Scolaires et grand public
+    place: Terra Numerica Sophia
+  - start: 2027-04-26
+    end: 2027-04-27
+    type: Forum des maths de Porto-Vecchio
+    audience: Scolaires
+    place: Porto-Vecchio
+  - start: 2027-04-29
+    end: 2027-04-30
+    type: Numérique à Corte
+    audience: Scolaires et grand public
+    place: Corte
+  - start: 2027-05-08
+    type: Samedi à Terra Numerica
+    theme: Robotique
+    audience: Grand public
+    place: Terra Numerica Sophia
+  - start: 2027-06-05
+    type: Samedi à Terra Numerica
+    theme: Numérique & Éducation
+    audience: Grand public
+    place: Terra Numerica Sophia
+  - start: 2027-06-09
+    type: Remise des prix des Olympiades interacadémiques d’informatique
+    audience: Scolaires
+    place: Terra Numerica Sophia
+  - start: 2027-06-21
+    end: 2027-06-25
+    type: Stage de seconde Terra Numerica x Entreprises
+    audience: Scolaires
+    place: Terra Numerica Sophia
+  - start: 2027-07-03
+    type: Samedi à Terra Numerica
+    theme: Biodiversité & Numérique
+    audience: Grand public
+    place: Terra Numerica Sophia
+  - start: 2027-08-07
+    type: Samedi à Terra Numerica
+    theme: Vive les vacances
+    audience: Grand public
+    place: Terra Numerica Sophia
+  - start: 2027-09-18
+    type: Il était une fois le numérique
+    theme: Alphanum – Journées Européennes du patrimoine
+    audience: Grand public
+    place: Terra Numerica Sophia
+  - start: 2027-10-01
+    end: 2027-10-11
+    type: Fête de la science
+    audience: Scolaires et grand public
+    place: Villages des sciences au sein des territoires
