@@ -6,7 +6,7 @@ import { site } from "@/content/site";
 import { cx } from "@/lib/cx";
 import styles from "./ContactForm.module.css";
 
-const subjects = ["Visite scolaire", "Stage", "Privatisation pour les particuliers", "Événement d’entreprise", "Formation", "Partenariat / mécénat", "Presse", "Autre"];
+const subjects = ["Visite scolaire", "Stage", "Privatisation pour les particuliers", "Presse", "Événement d’entreprise", "Formation", "Partenariat / mécénat", "Autre"];
 
 /** Serverless form: prepares an e-mail in the visitor's mail client. */
 export function ContactForm() {
