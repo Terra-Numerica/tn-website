@@ -36,7 +36,7 @@ export default function Jobs() {
         <ul className={styles.list}>
           {jobs.map((j, i) => (
             <Reveal as="li" key={j.title} delay={i * 0.06}>
-              <RowCard href={j.url} hover smallRadius fill>
+              <RowCard href={j.url} smallRadius fill>
                 <CardIcon Icon={Briefcase} />
                 <div className={styles.row}>
                   <div>
