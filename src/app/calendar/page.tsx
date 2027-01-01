@@ -3,6 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { PageHero } from "@/components/PageHero";
 import { YouTubeLite } from "@/components/YouTubeLite";
 import { Agenda } from "@/components/Agenda";
+import { BookingButton } from "@/components/BookingButton";
 import { CtaBand } from "@/components/CtaBand";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Cards";
@@ -23,7 +24,8 @@ export default function Calendar() {
         title={<>Toute l’année, <span className={effects.textGradient}>de nouvelles aventures</span></>}
         intro="Des samedis en famille, des soirées, des stages et des temps forts dans toute la région. Quand une inscription est demandée, elle se fait en ligne, dans la limite des places disponibles."
       >
-        <Button href="/contact">Réserver une session</Button>
+        <BookingButton />
+        <Button href="/contact" variant="secondary">Faire une demande personnalisée</Button>
       </PageHero>
       <Section>
         <Agenda />
